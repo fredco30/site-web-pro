@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démo IA municipale en direct — GéoClic</title>
+    <meta name="description" content="Testez l'assistant IA GéoClic en direct sur le contenu réel d'une commune française. Démonstration sans installation.">
+    <meta name="robots" content="noindex, follow">
+
+    <meta property="og:title" content="Testez l'assistant IA GéoClic en direct">
+    <meta property="og:description" content="Posez vos questions à l'assistant IA municipal sur du contenu réel. 100% en ligne, aucune installation.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://geoclic.fr/demo-ia.html">
+    <meta property="og:image" content="https://geoclic.fr/screenshots/logo.png">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="keywords" content="démo assistant IA municipal, test chatbot mairie, démo widget IA collectivité, essayer assistant IA commune, démo en ligne IA municipale">
+    <link rel="canonical" href="https://geoclic.fr/demo-ia.html">
+
+    <link rel="icon" type="image/png" href="screenshots/logo.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://geoclic.fr/demo-ia.html",
+          "name": "Démo Assistant IA municipal en direct",
+          "description": "Testez en direct l'assistant IA GéoClic sur le contenu réel d'une commune française. Démonstration interactive sans installation ni inscription.",
+          "url": "https://geoclic.fr/demo-ia.html",
+          "isPartOf": { "@id": "https://geoclic.fr/#website" },
+          "primaryImageOfPage": "https://geoclic.fr/screenshots/logo.png",
+          "breadcrumb": { "@id": "https://geoclic.fr/demo-ia.html#breadcrumb" },
+          "mainEntity": { "@id": "https://geoclic.fr/demo-ia.html#demo" },
+          "inLanguage": "fr"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://geoclic.fr/demo-ia.html#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geoclic.fr/" },
+            { "@type": "ListItem", "position": 2, "name": "Tarifs Widget IA", "item": "https://geoclic.fr/tarifs-ia.html" },
+            { "@type": "ListItem", "position": 3, "name": "Démo en direct", "item": "https://geoclic.fr/demo-ia.html" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://geoclic.fr/demo-ia.html#demo",
+          "name": "Widget Assistant IA municipal — Démo",
+          "applicationCategory": "BusinessApplication",
+          "applicationSubCategory": "Chatbot RAG pour collectivités territoriales",
+          "operatingSystem": "Web",
+          "description": "Assistant conversationnel basé sur le contenu réel du site officiel d'une commune. Architecture RAG (Retrieval Augmented Generation) avec Mistral AI. Réponses sourcées avec liens vers les pages d'origine.",
+          "featureList": [
+            "Réponses basées sur le contenu réel du site municipal",
+            "Citation des sources (liens vers les pages)",
+            "Mode local (vie de la commune) + mode général (démarches France)",
+            "Hébergement souverain France",
+            "Conforme RGPD"
+          ],
+          "provider": { "@id": "https://geoclic.fr/#organization" },
+          "offers": {
+            "@type": "Offer",
+            "url": "https://geoclic.fr/tarifs-ia.html",
+            "price": "49",
+            "priceCurrency": "EUR",
+            "priceValidUntil": "2027-12-31",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --tenant-color: #2563eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text);
+        }
+        .logo img { width: 32px; height: 32px; }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a { color: var(--muted); font-size: 14px; }
+        .btn-cta {
+            background: var(--primary);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .btn-cta:hover { background: var(--primary-dark); text-decoration: none; }
+
+        .hero {
+            background: linear-gradient(135deg, var(--tenant-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 60px 24px 40px;
+            text-align: center;
+            transition: background 0.6s ease;
+        }
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+            max-width: 720px;
+            margin: 0 auto 8px;
+        }
+        .hero-source {
+            font-size: 13px;
+            opacity: 0.75;
+            font-style: italic;
+            margin-top: 12px;
+        }
+        /* Sélecteur affiché uniquement si plusieurs tenants démo */
+        .city-selector {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            margin-top: 24px;
+        }
+        .city-selector.hidden { display: none; }
+        .city-selector label {
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+        .city-selector select {
+            background: white;
+            color: var(--text);
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 220px;
+        }
+
+        .tutorial {
+            max-width: 960px;
+            margin: -30px auto 40px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+        .tutorial-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+        }
+        .tutorial-card h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .step {
+            text-align: center;
+            padding: 16px;
+        }
+        .step-num {
+            display: inline-flex;
+            width: 36px;
+            height: 36px;
+            background: var(--tenant-color);
+            color: white;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 12px;
+            transition: background 0.6s ease;
+        }
+        .step h3 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+        .step p { font-size: 13px; color: var(--muted); }
+
+        .questions {
+            max-width: 960px;
+            margin: 0 auto 60px;
+            padding: 0 24px;
+        }
+        .questions h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .question-chip {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 14px;
+            color: var(--text);
+            text-align: left;
+            font-family: inherit;
+            line-height: 1.5;
+        }
+        .question-chip:hover {
+            border-color: var(--tenant-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .cta-final {
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 60px 24px;
+            text-align: center;
+        }
+        .cta-final h2 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        .cta-final p {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 620px;
+            margin: 0 auto 28px;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary { background: var(--primary); color: white !important; }
+        .btn-primary:hover { background: var(--primary-dark); text-decoration: none; }
+        .btn-secondary {
+            background: white;
+            color: var(--primary) !important;
+            border: 1.5px solid var(--primary);
+        }
+        .btn-secondary:hover { background: #eff6ff; text-decoration: none; }
+
+        footer {
+            background: #0f172a;
+            color: rgba(255,255,255,0.7);
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+        footer a { color: rgba(255,255,255,0.85); }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 26px; }
+            .hero p { font-size: 15px; }
+            .city-selector { flex-direction: column; padding: 16px; width: calc(100% - 32px); }
+            .city-selector select { min-width: 100%; }
+            .tutorial-card { padding: 20px; }
+            .nav-links a:not(.btn-cta) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">
+        <img src="screenshots/logo.png" alt="GéoClic" onerror="this.style.display='none'">
+        <span>GéoClic Suite</span>
+    </a>
+    <nav class="nav-links">
+        <a href="fonctionnalites.html">Fonctionnalités</a>
+        <a href="video.html">🎬 Vidéo</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="creations-web.html" style="color: #FF6F00; font-weight: 600;">🌐 Sites &amp; Apps</a>
+        <a href="contact.html" class="btn-cta">Demander une démo</a>
+    </nav>
+</header>
+
+<section class="hero" id="hero">
+    <h1 id="hero-title">Testez l'assistant IA municipal en direct</h1>
+    <p>Posez vos questions à l'assistant IA sur du <strong>contenu officiel municipal réel</strong>. Aucune installation, aucun compte. Cliquez sur le bouton flottant en bas à droite.</p>
+    <p class="hero-source" id="hero-source">Démonstration basée sur le contenu d'une commune française anonymisée. Les sources cliquables restent visibles pour la transparence.</p>
+
+    <div class="city-selector hidden" id="city-selector-wrap">
+        <label for="city-select">Commune testée :</label>
+        <select id="city-select" aria-label="Choisir la commune à tester"></select>
+    </div>
+</section>
+
+<section class="tutorial">
+    <div class="tutorial-card">
+        <h2>Comment tester en 3 étapes</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Cliquez sur le bouton flottant</h3>
+                <p>En bas à droite : un bouton bleu apparaît pour ouvrir l'assistant.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>Posez votre question</h3>
+                <p>Horaires, démarches, événements municipaux, déchets, urbanisme…</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>Vérifiez les sources</h3>
+                <p>Chaque réponse cite les pages officielles utilisées. Cliquez pour les consulter.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="questions">
+    <h2 id="questions-title">Exemples de questions à poser</h2>
+    <div class="questions-grid" id="questions-grid">
+        <button class="question-chip" data-q="Quels sont les horaires d'ouverture de la mairie ?">⏰ Horaires d'ouverture de la mairie ?</button>
+        <button class="question-chip" data-q="Comment renouveler ma carte d'identité ?">🪪 Comment renouveler ma carte d'identité ?</button>
+        <button class="question-chip" data-q="Quels sont les événements à venir cette semaine ?">📅 Événements à venir cette semaine ?</button>
+        <button class="question-chip" data-q="Comment signaler un encombrant ?">🗑️ Comment signaler un encombrant ?</button>
+        <button class="question-chip" data-q="Quelles sont les aides au logement disponibles ?">🏠 Aides au logement disponibles ?</button>
+        <button class="question-chip" data-q="Quels sont les jours de marché ?">🛒 Quels sont les jours de marché ?</button>
+    </div>
+</section>
+
+<section class="cta-final">
+    <h2>Convaincu ? Discutons de votre projet.</h2>
+    <p>Votre commune peut intégrer ce widget IA en moins de 5 minutes. Vos citoyens auront un accès 24/7 à toutes les informations officielles, sans installer d'app.</p>
+    <div class="cta-buttons">
+        <a href="contact.html" class="btn-primary">Demander une démo personnalisée</a>
+        <a href="tarifs.html" class="btn-secondary">Voir les tarifs</a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 GéoClic Suite — <a href="index.html">Accueil</a> | <a href="fonctionnalites.html">Fonctionnalités</a> | <a href="contact.html">Contact</a> | <a href="mentions-legales.html">Mentions légales</a></p>
+</footer>
+
+<!-- Widget chargé sans data-tenant-id : init programmatique pour gérer mode neutre/révélé -->
+<script src="https://geoclic.fr/api/city/assistant/widget.js"></script>
+
+<script>
+(function() {
+    'use strict';
+
+    var API_BASE = 'https://geoclic.fr/api/city';
+    var select = document.getElementById('city-select');
+    var selectWrap = document.getElementById('city-selector-wrap');
+    var hero = document.getElementById('hero');
+    var heroTitle = document.getElementById('hero-title');
+    var heroSource = document.getElementById('hero-source');
+    var questionsTitle = document.getElementById('questions-title');
+    var stepNums = document.querySelectorAll('.step-num');
+    var tenants = [];
+
+    // Mode "reveal" : URL ?reveal=1 ou ?reveal=true → on affiche le vrai nom
+    // de la ville (pour démos commerciales avec accord du prospect).
+    // Sinon, mode neutre par défaut : nom de ville masqué.
+    var params = new URLSearchParams(window.location.search);
+    var revealMode = (params.get('reveal') === '1' || params.get('reveal') === 'true');
+    var requestedSlug = params.get('ville');
+
+    function lightenColor(hex, percent) {
+        var num = parseInt(hex.replace('#', ''), 16);
+        var amt = Math.round(2.55 * percent);
+        var r = Math.min(255, Math.max(0, (num >> 16) + amt));
+        var g = Math.min(255, Math.max(0, ((num >> 8) & 0xff) + amt));
+        var b = Math.min(255, Math.max(0, (num & 0xff) + amt));
+        return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+    }
+
+    function applyHeroStyle(color) {
+        document.documentElement.style.setProperty('--tenant-color', color);
+        hero.style.background = 'linear-gradient(135deg, ' + color + ' 0%, ' + lightenColor(color, -25) + ' 100%)';
+        stepNums.forEach(function(el) { el.style.background = color; });
+    }
+
+    function selectTenant(tenantId, updateUrl) {
+        var tenant = tenants.find(function(t) { return t.tenant_id === tenantId; });
+        if (!tenant) return;
+
+        if (revealMode) {
+            // Mode commercial ciblé : on assume le nom de la ville
+            applyHeroStyle(tenant.primary_color);
+            heroTitle.textContent = "Testez l'IA sur la ville de " + tenant.nom_collectivite;
+            heroSource.textContent = "Démonstration basée sur le contenu officiel de " + tenant.nom_collectivite + ".";
+            questionsTitle.textContent = "Exemples de questions pour " + tenant.nom_collectivite;
+        } else {
+            // Mode neutre par défaut : couleur Geoclic, titre générique
+            applyHeroStyle('#2563eb');
+            heroTitle.textContent = "Testez l'assistant IA municipal en direct";
+            heroSource.textContent = "Démonstration basée sur le contenu d'une commune française anonymisée. Les sources cliquables restent visibles pour la transparence.";
+            questionsTitle.textContent = "Exemples de questions à poser";
+        }
+
+        // Recharge le widget avec le bon tenant et le bon mode
+        if (window.GeoclicAssistant) {
+            if (window.GeoclicAssistant._initialized) {
+                window.GeoclicAssistant.setTenant(tenantId, !revealMode);
+            } else {
+                window.GeoclicAssistant.init({ tenantId: tenantId, neutral: !revealMode });
+            }
+        }
+
+        if (updateUrl && history.replaceState) {
+            var url = new URL(window.location.href);
+            url.searchParams.set('ville', tenant.slug);
+            if (revealMode) url.searchParams.set('reveal', '1');
+            history.replaceState({}, '', url);
+        }
+    }
+
+    function loadTenants() {
+        fetch(API_BASE + '/assistant/widget/demo-tenants')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                tenants = data.tenants || [];
+                if (tenants.length === 0) {
+                    heroTitle.textContent = 'Démo IA en cours de configuration';
+                    heroSource.textContent = '';
+                    return;
+                }
+
+                // Sélecteur : visible UNIQUEMENT en mode reveal ET s'il y a 2+ tenants
+                if (revealMode && tenants.length > 1) {
+                    select.innerHTML = tenants.map(function(t) {
+                        return '<option value="' + t.tenant_id + '" data-slug="' + t.slug + '">' +
+                               t.nom_collectivite + '</option>';
+                    }).join('');
+                    selectWrap.classList.remove('hidden');
+                } else {
+                    selectWrap.classList.add('hidden');
+                }
+
+                // Choisir le tenant initial : ?ville=X si fourni et trouvé, sinon le 1er
+                var initialTenant = tenants[0];
+                if (requestedSlug) {
+                    var match = tenants.find(function(t) { return t.slug === requestedSlug; });
+                    if (match) initialTenant = match;
+                }
+                if (revealMode) select.value = initialTenant.tenant_id;
+                selectTenant(initialTenant.tenant_id, false);
+            })
+            .catch(function(err) {
+                console.error('[demo-ia] Erreur chargement tenants:', err);
+                heroTitle.textContent = 'Service temporairement indisponible';
+            });
+    }
+
+    select.addEventListener('change', function(e) {
+        if (e.target.value) selectTenant(e.target.value, true);
+    });
+
+    document.querySelectorAll('.question-chip').forEach(function(chip) {
+        chip.addEventListener('click', function() {
+            if (!window.GeoclicAssistant || !window.GeoclicAssistant.ask) return;
+            window.GeoclicAssistant.ask(chip.getAttribute('data-q'));
+        });
+    });
+
+    loadTenants();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*~
+
+# Editor
+.vscode/
+.idea/
+
+# Local backups / archives temporaires
+*.bak
+*.zip
+*.tar.gz
