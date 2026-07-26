@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assistant IA mairie : chatbot municipal sourcé | GéoClic</title>
+<meta content="Assistant IA pour mairie : chatbot municipal connecté au site officiel, réponses sourcées, multilingue, RGPD et données hébergées en France." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://geoclic.fr/assistant-ia-mairie.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="https://geoclic.fr/assistant-ia-mairie.html" property="og:url"/>
+<meta content="Assistant IA mairie : chatbot municipal sourcé | GéoClic" property="og:title"/>
+<meta content="Assistant IA pour mairie : chatbot municipal connecté au site officiel, réponses sourcées, multilingue, RGPD et données hébergées en France." property="og:description"/>
+<meta content="https://geoclic.fr/screenshots/v14-module-ia.webp" property="og:image"/><meta content="fr_FR" property="og:locale"/>
+<link href="screenshots/logo.png?v=2026.07-logo" rel="icon" type="image/png"/>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://geoclic.fr/assistant-ia-mairie.html",
+          "name": "Assistant IA mairie : chatbot municipal pour site de commune",
+          "description": "Assistant IA pour mairie et collectivité : chatbot municipal connecté au site officiel de la commune, réponses sourcées, multilingue, RGPD et données hébergées en France.",
+          "url": "https://geoclic.fr/assistant-ia-mairie.html",
+          "isPartOf": { "@id": "https://geoclic.fr/#website" },
+          "breadcrumb": { "@id": "https://geoclic.fr/assistant-ia-mairie.html#breadcrumb" },
+          "mainEntity": { "@id": "https://geoclic.fr/assistant-ia-mairie.html#software" },
+          "inLanguage": "fr"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://geoclic.fr/assistant-ia-mairie.html#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geoclic.fr/" },
+            { "@type": "ListItem", "position": 2, "name": "Assistant IA mairie", "item": "https://geoclic.fr/assistant-ia-mairie.html" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://geoclic.fr/assistant-ia-mairie.html#software",
+          "name": "Assistant IA municipal GéoClic",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Chatbot IA municipal pour le site officiel d'une mairie : réponses aux questions des habitants, recherche dans le contenu de la commune, sources cliquables, multilingue et données hébergées en France.",
+          "brand": { "@id": "https://geoclic.fr/#organization" },
+          "audience": { "@type": "Audience", "audienceType": "Communes, intercommunalités, DGS, élus, services communication et services techniques" },
+          "offers": { "@type": "Offer", "priceCurrency": "EUR", "price": "49", "url": "https://geoclic.fr/tarifs-ia.html", "availability": "https://schema.org/InStock" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://geoclic.fr/assistant-ia-mairie.html#faq",
+          "mainEntity": [
+            { "@type": "Question", "name": "À quoi sert un assistant IA pour mairie ?", "acceptedAnswer": { "@type": "Answer", "text": "Un assistant IA pour mairie aide les habitants à trouver rapidement des informations pratiques : horaires, démarches, documents, événements, services municipaux ou contacts utiles. Il complète le site officiel sans remplacer les agents." } },
+            { "@type": "Question", "name": "Le chatbot répond-il à partir du site de la commune ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'assistant GéoClic peut utiliser le contenu du site officiel de la commune et afficher des sources cliquables afin que l'habitant puisse vérifier l'information." } },
+            { "@type": "Question", "name": "Les données sont-elles hébergées en France ?", "acceptedAnswer": { "@type": "Answer", "text": "GéoClic met en avant un hébergement des données en France et une approche adaptée aux collectivités territoriales françaises." } },
+            { "@type": "Question", "name": "Quelle différence avec une simple FAQ ?", "acceptedAnswer": { "@type": "Answer", "text": "Une FAQ est statique. Un assistant IA municipal permet de formuler une question en langage naturel et de rechercher une réponse dans plusieurs contenus du site de la commune." } }
+          ]
+        }
+      ]
+    }
+    </script>
+<link href="style.css?v=2026.06-v15" rel="stylesheet"/>
+<style>
+        :root { --blue:#0b63ce; --dark:#071b3a; --muted:#5f7395; --light:#f4f8ff; --border:#dbe7f7; --green:#16a34a; }
+        body { margin:0; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--dark); background:white; line-height:1.65; }
+        .seo-nav { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+        .nav-container { max-width:1180px; margin:auto; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+        .logo { display:flex; align-items:center; gap:10px; color:var(--dark); text-decoration:none; font-weight:900; }
+        .logo img { width:36px; height:36px; }
+        .nav-links { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+        .nav-links a { color:#17365f; text-decoration:none; font-weight:700; font-size:.95rem; }
+        .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:14px; font-weight:850; text-decoration:none; }
+        .btn-primary { background:linear-gradient(135deg,#0b63ce,#084b9f); color:white !important; box-shadow:0 14px 32px rgba(11,99,206,.25); }
+        .hero { background:radial-gradient(circle at 15% 0%, #e7f1ff 0, transparent 36%), linear-gradient(135deg,#f8fbff,#edf5ff); padding:96px 22px 72px; }
+        .hero-inner { max-width:1180px; margin:auto; display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center; }
+        .eyebrow { display:inline-flex; padding:7px 12px; border-radius:999px; background:#e6f0ff; color:var(--blue); font-weight:850; text-transform:uppercase; font-size:.78rem; letter-spacing:.06em; }
+        h1 { font-size:clamp(2.2rem,5vw,4.4rem); line-height:1.02; letter-spacing:-.06em; margin:18px 0; }
+        h1 span, h2 span { color:var(--blue); }
+        .lead { font-size:1.22rem; color:#26476f; max-width:740px; }
+        .hero-card { background:white; border:1px solid var(--border); border-radius:30px; padding:28px; box-shadow:0 28px 80px rgba(7,27,58,.14); }
+        .search-demo { border:1px solid var(--border); border-radius:18px; padding:14px 16px; background:#f8fbff; color:#17365f; font-weight:700; margin:16px 0; }
+        .answer { border-left:4px solid var(--green); background:#f2fbf6; padding:16px; border-radius:14px; color:#17422a; }
+        .source { margin-top:14px; color:var(--muted); font-size:.92rem; }
+        .section { padding:74px 22px; }
+        .section.alt { background:var(--light); }
+        .container { max-width:1120px; margin:auto; }
+        h2 { font-size:clamp(1.8rem,3vw,2.7rem); line-height:1.12; letter-spacing:-.035em; margin:0 0 18px; }
+        .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:26px; }
+        .card { background:white; border:1px solid var(--border); border-radius:22px; padding:24px; box-shadow:0 16px 40px rgba(7,27,58,.07); }
+        .card h3 { margin-top:0; color:var(--dark); }
+        .compare { overflow:auto; border-radius:22px; border:1px solid var(--border); background:white; margin-top:24px; }
+        table { width:100%; border-collapse:collapse; min-width:720px; }
+        th,td { padding:16px; border-bottom:1px solid var(--border); text-align:left; }
+        th { background:#eef5ff; color:var(--dark); }
+        .highlight { border-radius:24px; background:linear-gradient(135deg,#0b63ce,#063f91); color:white; padding:30px; margin-top:26px; }
+        .highlight p { color:rgba(255,255,255,.9); }
+        .internal-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+        .internal-links a { border:1px solid var(--border); background:white; color:var(--blue); text-decoration:none; padding:11px 14px; border-radius:999px; font-weight:800; }
+        details { background:white; border:1px solid var(--border); border-radius:16px; padding:18px 20px; margin:12px 0; }
+        summary { cursor:pointer; font-weight:850; }
+        .cta-section { text-align:center; background:linear-gradient(135deg,#0b63ce,#063f91); color:white; padding:62px 22px; }
+        .cta-section p { color:rgba(255,255,255,.88); }
+        footer { background:#071b3a; color:rgba(255,255,255,.75); text-align:center; padding:30px 22px; font-size:.92rem; }
+        footer a { color:white; }
+        @media(max-width:840px){ .hero-inner,.grid{grid-template-columns:1fr;} .nav-links a:not(.btn-primary){display:none;} }
+    </style>
+<link href="site.css?v=2026.07-nav" rel="stylesheet"/>
+<script defer="" src="animations.js?v=2026.06-mobile3"></script>
+</head>
+<body>
+<nav class="seo-nav">
+<div class="nav-container">
+<a class="logo" href="index.html"><img alt="" src="screenshots/logo.png?v=2026.07-logo"/>GéoClic Collectivités</a>
+<div class="nav-links">
+<a href="fonctionnalites.html">Fonctionnalités</a>
+<a href="video.html">Vidéos</a>
+<a href="demo.html">Démo</a>
+<a href="tarifs.html">Tarifs</a>
+<a href="conformite-reglementaire-erp-commune.html">Conformité</a>
+<a href="securite-commerces/">Alerte</a>
+<a href="assistant-ia-mairie.html">Assistant IA</a>
+<a href="conseils-terrain.html">Ressources</a><a class="btn btn-primary" href="contact.html">Demander une démo</a>
+</div>
+</div>
+</nav>
+<header class="hero">
+<div class="hero-inner">
+<div>
+<p class="eyebrow">IA municipale pour collectivités</p>
+<h1>Assistant IA pour mairie : aider les habitants 24h/24 avec des réponses sourcées</h1>
+<p class="lead">GéoClic ajoute à votre site officiel ou à votre application citoyenne un assistant IA capable d’orienter les habitants, de retrouver les bonnes pages et de citer ses sources.</p>
+<div class="internal-links"><a href="tarifs-ia.html">Voir les tarifs IA</a><a href="demo-ia.html">Tester la démo IA</a><a href="contact.html">Demander une démonstration</a></div>
+</div>
+<div aria-label="Exemple de réponse d'un assistant IA municipal" class="hero-card">
+<strong>Question citoyenne</strong>
+<div class="search-demo">« Quels sont les horaires de la mairie et comment demander un acte d’état civil ? »</div>
+<div class="answer"><strong>Réponse de l’assistant GéoClic</strong><br/>Je vous indique les horaires, la démarche à suivre et les liens utiles vers les pages officielles de la commune.</div>
+<p class="source">Sources affichées : page démarches, page contact, page état civil.</p>
+</div>
+</div>
+</header>
+<section class="section"><div class="container">
+<h2>Pourquoi ajouter un chatbot IA au site officiel d’une commune ?</h2>
+<p>Les habitants cherchent souvent les mêmes informations : horaires, démarches administratives, inscriptions, déchets, stationnement, événements, contacts ou documents à télécharger. Un assistant IA pour mairie facilite l’accès à ces informations sans obliger l’usager à parcourir tout le site.</p>
+<p>L’objectif n’est pas de remplacer l’accueil ou les agents municipaux. L’objectif est de réduire les questions répétitives, d’améliorer l’orientation des citoyens et de rendre le site de la commune plus utile, notamment en dehors des horaires d’ouverture.</p>
+<figure class="product-shot"><img alt="Illustration de l'assistant IA multilingue GéoClic pour les mairies" class="pillar-illustration" height="510" loading="lazy" src="screenshots/v14-module-ia.webp" style="max-width:560px;margin:0 auto;" width="691"/></figure>
+<div class="grid">
+<article class="card"><span aria-hidden="true" class="card-icon">🔗</span><h3>Réponses sourcées</h3><p>L’assistant peut citer les pages utilisées pour répondre, afin que l’habitant vérifie l’information sur le site officiel.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">🕐</span><h3>Disponible 24h/24</h3><p>Le chatbot municipal répond le soir, le week-end ou pendant les périodes de forte demande, quand l’accueil est fermé.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">🌍</span><h3>Multilingue</h3><p>Utile pour les communes touristiques, les nouveaux arrivants et les habitants qui ne maîtrisent pas parfaitement le français.</p></article>
+</div>
+</div></section>
+<section class="section alt"><div class="container">
+<h2>Un assistant IA relié à l’écosystème GéoClic Collectivités</h2>
+<p>Dans GéoClic, l’assistant IA municipal ne vit pas isolé. Il complète le portail citoyen, l’application GéoClic City, les signalements, les sondages QCM, la gestion des demandes et les services terrain.</p>
+<p>L’assistant IA complète les outils numériques de la collectivité : il oriente les habitants, facilite l’accès aux démarches, valorise les informations déjà publiées sur le site officiel et peut s’intégrer à l’application citoyenne.</p>
+<div class="product-duo">
+<figure class="product-shot"><img alt="Capture d'écran de l'assistant IA municipal GéoClic intégré au site d'une commune" height="917" loading="lazy" src="screenshots/assistant_ia.webp" width="1919"/><figcaption>Le widget assistant IA sur le site officiel de la commune.</figcaption></figure>
+<figure class="product-shot product-shot--phone"><img alt="Capture d'écran d'une réponse de l'assistant IA GéoClic avec sources cliquables" height="916" loading="lazy" src="screenshots/reponse-ia_assistant.webp" width="484"/><figcaption>Une réponse sourcée : l'habitant peut vérifier sur les pages officielles.</figcaption></figure>
+</div>
+<div class="compare"><table><thead><tr><th>Besoin</th><th>FAQ classique</th><th>Assistant IA GéoClic</th></tr></thead><tbody><tr><td>Répondre en langage naturel</td><td>Non</td><td>Oui</td></tr><tr><td>Citer les sources du site officiel</td><td>Non</td><td>Oui</td></tr><tr><td>Orienter vers une démarche</td><td>Partiel</td><td>Oui</td></tr><tr><td>Répondre en plusieurs langues</td><td>Rarement</td><td>Oui</td></tr><tr><td>S’intégrer à une application citoyenne</td><td>Non</td><td>Oui</td></tr></tbody></table></div>
+</div></section>
+<section class="section"><div class="container">
+<h2>Cas d’usage pour les mairies et intercommunalités</h2>
+<div class="grid">
+<article class="card"><span aria-hidden="true" class="card-icon">🗂️</span><h3>Démarches administratives</h3><p>Orienter vers les pages état civil, urbanisme, inscriptions scolaires, réservation de salle ou demande de document.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">📰</span><h3>Information locale</h3><p>Répondre sur les horaires, contacts, actualités, événements, travaux, alertes et services municipaux.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">🏖️</span><h3>Tourisme et saisonnalité</h3><p>Aider les touristes à trouver rapidement les informations pratiques de la commune, en plusieurs langues.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">🤝</span><h3>Relation citoyenne</h3><p>Guider vers le bon canal : portail citoyen, signalement, formulaire, service compétent ou application mobile.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">🚧</span><h3>Services techniques</h3><p>Orienter un habitant qui veut signaler un problème de voirie, propreté, éclairage ou espace vert.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">♿</span><h3>Accessibilité numérique</h3><p>Proposer une aide supplémentaire aux usagers qui ne savent pas où trouver l’information sur le site.</p></article>
+</div>
+<div class="highlight"><h3>Le point différenciant</h3><p>GéoClic n’est pas seulement un widget IA. C’est une plateforme pour communes qui relie assistant IA, portail citoyen, signalements, SIG communal, application citoyenne et gestion des services techniques.</p></div>
+<div class="internal-links"><a href="logiciel-portail-citoyen.html">Portail citoyen</a><a href="application-citoyenne-mairie.html">Application citoyenne mairie</a><a href="logiciel-gestion-requetes-citoyennes.html">Signalements citoyens</a><a href="tarifs-ia.html">Tarifs assistant IA</a></div>
+</div></section>
+<section class="section faq"><div class="container"><h2>Questions fréquentes sur l’assistant IA mairie</h2>
+<details><summary>À quoi sert un assistant IA pour mairie ?</summary><p>Il aide les habitants à trouver rapidement une information municipale, une démarche ou un contact, en langage naturel.</p></details>
+<details><summary>Le chatbot remplace-t-il les agents municipaux ?</summary><p>Non. Il oriente les usagers et réduit les demandes répétitives, mais les réponses sensibles ou les démarches complexes restent traitées par les services compétents.</p></details>
+<details><summary>Peut-on tester l’assistant IA ?</summary><p>Oui. Une page de démo permet de tester le comportement du widget IA avant une présentation personnalisée.</p></details>
+<details><summary>Est-ce adapté à une petite commune ?</summary><p>Oui, l’intérêt est justement de proposer une aide simple aux habitants sans imposer une infrastructure technique lourde.</p></details>
+</div></section>
+<section class="cta-section"><h2>Découvrez l’assistant IA municipal GéoClic</h2><p>Testez la démo ou demandez une présentation personnalisée pour votre commune.</p><a class="btn btn-primary" href="contact.html">Demander une démonstration</a></section>
+<footer>
+<p>© 2026 GéoClic Collectivités — Solution numérique pour communes et intercommunalités. | <a href="conseils-terrain.html">Conseils &amp; terrain</a></p>
+<p><a href="index.html">Accueil</a> | <a href="fonctionnalites.html">Fonctionnalités</a> | <a href="tarifs.html">Tarifs</a> | <a href="video.html">Vidéos</a> | <a href="contact.html">Contact</a> | <a href="mentions-legales.html">Mentions légales</a>
+<a href="accessibilite.html">Accessibilité</a></p>
+<p><a href="logiciel-mairie.html">Logiciel mairie</a> | <a href="logiciel-collectivite-territoriale.html">Logiciel collectivité</a> | <a href="logiciel-gestion-commune.html">Logiciel gestion commune</a> | <a href="logiciel-sig-commune.html">SIG commune</a> | <a href="logiciel-services-techniques-mairie.html">Services techniques mairie</a> | <a href="assistant-ia-agents-mairie.html">Assistant IA agents</a> | <a href="conformite-reglementaire-erp-commune.html">Conformité ERP commune</a></p>
+</footer>
+<script data-tenant-id="c011ea00-0000-4000-8000-000000000002" defer="" src="https://geoclic.fr/api/city/assistant/widget.js"></script>
+</body>
+</html>

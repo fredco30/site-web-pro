@@ -1,5 +1,5 @@
 /* ============================================================
-   GéoClic Suite — Animations & micro-interactions
+   GéoClic Collectivités — Animations & micro-interactions
    ============================================================ */
 
 (function () {
@@ -35,6 +35,18 @@
             '.innovation-card',
             '.cost-card',
             '.feature',
+            // Pages intérieures (piliers, tarifs-ia, demo-ia, video, contact)
+            '.grid > .card',
+            '.module-card',
+            '.price-card',
+            '.feature-card',
+            '.solution-card',
+            '.tutorial-card',
+            '.next-step-card',
+            '.step',
+            '.faq-item',
+            '.contact-card',
+            '.feature-block',
         ];
         selectors.forEach((sel) => {
             document.querySelectorAll(sel).forEach((el) => {
@@ -43,7 +55,7 @@
         });
 
         // Stagger sur les grilles
-        document.querySelectorAll('.pillars-grid, .advantages-grid, .pricing-cards, .innovations-grid').forEach((grid) => {
+        document.querySelectorAll('.pillars-grid, .advantages-grid, .pricing-cards, .innovations-grid, .grid, .pricing-grid, .questions-grid, .steps, .next-steps-grid, .faq-grid, .templates-grid, .pwa-grid, .savings-grid').forEach((grid) => {
             grid.classList.add('stagger');
             // Retire le reveal individuel pour éviter le double effet
             grid.querySelectorAll('.reveal').forEach((el) => el.classList.remove('reveal'));
@@ -147,6 +159,61 @@
         });
     }
 
+    // 7. Menu mobile (burger) — pages intérieures uniquement
+    function initMobileNav() {
+        // L'accueil (home-modern) a son propre burger via modern-home.js
+        if (document.body.classList.contains('home-modern')) return;
+        // N'activer que si site.css (qui stylise le menu déroulant) est chargé
+        if (!document.querySelector('link[href*="site.css"]')) return;
+
+        const navLinks = document.querySelector('.nav-links');
+        if (!navLinks || document.querySelector('.nav-toggle')) return;
+
+        const host = navLinks.parentElement;
+        if (!host) return;
+        host.classList.add('gc-mnav-host');
+        if (!navLinks.id) navLinks.id = 'gc-primary-nav';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-toggle';
+        btn.setAttribute('aria-label', 'Ouvrir le menu');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', navLinks.id);
+        btn.innerHTML = '<span class="nav-toggle-icon" aria-hidden="true">☰</span>';
+        host.insertBefore(btn, navLinks);
+
+        const icon = btn.querySelector('.nav-toggle-icon');
+        const setOpen = (open) => {
+            navLinks.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', String(open));
+            btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+            if (icon) icon.textContent = open ? '✕' : '☰';
+        };
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setOpen(!navLinks.classList.contains('is-open'));
+        });
+        navLinks.querySelectorAll('a').forEach((a) => {
+            a.addEventListener('click', () => setOpen(false));
+        });
+        document.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('is-open') &&
+                !navLinks.contains(e.target) && !btn.contains(e.target)) {
+                setOpen(false);
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 860 && navLinks.classList.contains('is-open')) {
+                setOpen(false);
+            }
+        });
+    }
+
     // Init au chargement
     function init() {
         autoTagReveal();
@@ -155,6 +222,7 @@
         initCounters();
         initTiltCards();
         initSmoothScroll();
+        initMobileNav();
     }
 
     if (document.readyState === 'loading') {

@@ -1,25 +1,22 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Démo IA municipale en direct — GéoClic</title>
-    <meta name="description" content="Testez l'assistant IA GéoClic en direct sur le contenu réel d'une commune française. Démonstration sans installation.">
-    <meta name="robots" content="noindex, follow">
-
-    <meta property="og:title" content="Testez l'assistant IA GéoClic en direct">
-    <meta property="og:description" content="Posez vos questions à l'assistant IA municipal sur du contenu réel. 100% en ligne, aucune installation.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://geoclic.fr/demo-ia.html">
-    <meta property="og:image" content="https://geoclic.fr/screenshots/logo.png">
-    <meta property="og:locale" content="fr_FR">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="keywords" content="démo assistant IA municipal, test chatbot mairie, démo widget IA collectivité, essayer assistant IA commune, démo en ligne IA municipale">
-    <link rel="canonical" href="https://geoclic.fr/demo-ia.html">
-
-    <link rel="icon" type="image/png" href="screenshots/logo.png">
-
-    <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Démo assistant IA mairie : chatbot municipal | GéoClic</title>
+<meta content="Testez l’assistant IA municipal GéoClic : chatbot pour mairie et site officiel de commune, réponses aux habitants, sources cliquables, multilingue et données hébergées en France." name="description"/>
+<meta content="noindex, follow" name="robots"/>
+<meta content="Testez l'assistant IA GéoClic en direct" property="og:title"/>
+<meta content="Posez vos questions à l'assistant IA municipal sur du contenu réel. 100% en ligne, aucune installation." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://geoclic.fr/demo-ia.html" property="og:url"/>
+<meta content="https://geoclic.fr/screenshots/logo.png" property="og:image"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://geoclic.fr/demo-ia.html" rel="canonical"/>
+<link href="screenshots/logo.png?v=2026.07-logo" rel="icon" type="image/png"/>
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -56,7 +53,7 @@
             "Réponses basées sur le contenu réel du site municipal",
             "Citation des sources (liens vers les pages)",
             "Mode local (vie de la commune) + mode général (démarches France)",
-            "Hébergement souverain France",
+            "Données hébergées en France",
             "Conforme RGPD"
           ],
           "provider": { "@id": "https://geoclic.fr/#organization" },
@@ -72,8 +69,7 @@
       ]
     }
     </script>
-
-    <style>
+<style>
         :root {
             --primary: #2563eb;
             --primary-dark: #1e40af;
@@ -81,7 +77,7 @@
             --text: #0f172a;
             --muted: #64748b;
             --border: #e2e8f0;
-            --tenant-color: #2563eb;
+            --tenant-color: #0b63ce;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -317,85 +313,79 @@
             .nav-links a:not(.btn-cta) { display: none; }
         }
     </style>
-</head>
+<link href="site.css?v=2026.07-nav" rel="stylesheet">
+<script defer="" src="animations.js?v=2026.06-mobile3"></script>
+</link></head>
 <body>
-
 <header>
-    <a href="/" class="logo">
-        <img src="screenshots/logo.png" alt="GéoClic" onerror="this.style.display='none'">
-        <span>GéoClic Suite</span>
-    </a>
-    <nav class="nav-links">
-        <a href="fonctionnalites.html">Fonctionnalités</a>
-        <a href="video.html">🎬 Vidéo</a>
-        <a href="tarifs.html">Tarifs</a>
-        <a href="creations-web.html" style="color: #FF6F00; font-weight: 600;">🌐 Sites &amp; Apps</a>
-        <a href="contact.html" class="btn-cta">Demander une démo</a>
-    </nav>
+<a class="logo" href="/">
+<img alt="GéoClic" onerror="this.style.display='none'" src="screenshots/logo.png?v=2026.07-logo"/>
+<span>GéoClic Collectivités</span>
+</a>
+<nav class="nav-links">
+<a href="fonctionnalites.html">Fonctionnalités</a>
+<a href="video.html">Vidéos</a>
+<a href="demo.html">Démo</a>
+<a href="tarifs.html">Tarifs</a>
+<a class="btn-cta" href="contact.html">Demander une démo</a>
+</nav>
 </header>
-
 <section class="hero" id="hero">
-    <h1 id="hero-title">Testez l'assistant IA municipal en direct</h1>
-    <p>Posez vos questions à l'assistant IA sur du <strong>contenu officiel municipal réel</strong>. Aucune installation, aucun compte. Cliquez sur le bouton flottant en bas à droite.</p>
-    <p class="hero-source" id="hero-source">Démonstration basée sur le contenu d'une commune française anonymisée. Les sources cliquables restent visibles pour la transparence.</p>
-
-    <div class="city-selector hidden" id="city-selector-wrap">
-        <label for="city-select">Commune testée :</label>
-        <select id="city-select" aria-label="Choisir la commune à tester"></select>
-    </div>
+<h1 id="hero-title">Testez l'assistant IA municipal en direct</h1>
+<p>Posez vos questions à l'assistant IA sur du <strong>contenu officiel municipal réel</strong>. Aucune installation, aucun compte. Cliquez sur le bouton flottant en bas à droite.</p>
+<p class="hero-source" id="hero-source">Démonstration basée sur le contenu d'une commune française anonymisée. Les sources cliquables restent visibles pour la transparence.</p>
+<div class="city-selector hidden" id="city-selector-wrap">
+<label for="city-select">Commune testée :</label>
+<select aria-label="Choisir la commune à tester" id="city-select"></select>
+</div>
 </section>
-
 <section class="tutorial">
-    <div class="tutorial-card">
-        <h2>Comment tester en 3 étapes</h2>
-        <div class="steps">
-            <div class="step">
-                <div class="step-num">1</div>
-                <h3>Cliquez sur le bouton flottant</h3>
-                <p>En bas à droite : un bouton bleu apparaît pour ouvrir l'assistant.</p>
-            </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <h3>Posez votre question</h3>
-                <p>Horaires, démarches, événements municipaux, déchets, urbanisme…</p>
-            </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <h3>Vérifiez les sources</h3>
-                <p>Chaque réponse cite les pages officielles utilisées. Cliquez pour les consulter.</p>
-            </div>
-        </div>
-    </div>
+<div class="tutorial-card">
+<h2>Comment tester en 3 étapes</h2>
+<div class="steps">
+<div class="step">
+<div class="step-num">1</div>
+<h3>Cliquez sur le bouton flottant</h3>
+<p>En bas à droite : un bouton bleu apparaît pour ouvrir l'assistant.</p>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<h3>Posez votre question</h3>
+<p>Horaires, démarches, événements municipaux, déchets, urbanisme…</p>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<h3>Vérifiez les sources</h3>
+<p>Chaque réponse cite les pages officielles utilisées. Cliquez pour les consulter.</p>
+</div>
+</div>
+</div>
 </section>
-
 <section class="questions">
-    <h2 id="questions-title">Exemples de questions à poser</h2>
-    <div class="questions-grid" id="questions-grid">
-        <button class="question-chip" data-q="Quels sont les horaires d'ouverture de la mairie ?">⏰ Horaires d'ouverture de la mairie ?</button>
-        <button class="question-chip" data-q="Comment renouveler ma carte d'identité ?">🪪 Comment renouveler ma carte d'identité ?</button>
-        <button class="question-chip" data-q="Quels sont les événements à venir cette semaine ?">📅 Événements à venir cette semaine ?</button>
-        <button class="question-chip" data-q="Comment signaler un encombrant ?">🗑️ Comment signaler un encombrant ?</button>
-        <button class="question-chip" data-q="Quelles sont les aides au logement disponibles ?">🏠 Aides au logement disponibles ?</button>
-        <button class="question-chip" data-q="Quels sont les jours de marché ?">🛒 Quels sont les jours de marché ?</button>
-    </div>
+<h2 id="questions-title">Exemples de questions à poser</h2>
+<div class="questions-grid" id="questions-grid">
+<button class="question-chip" data-q="Quels sont les horaires d'ouverture de la mairie ?">⏰ Horaires d'ouverture de la mairie ?</button>
+<button class="question-chip" data-q="Comment renouveler ma carte d'identité ?">🪪 Comment renouveler ma carte d'identité ?</button>
+<button class="question-chip" data-q="Quels sont les événements à venir cette semaine ?">📅 Événements à venir cette semaine ?</button>
+<button class="question-chip" data-q="Comment signaler un encombrant ?">🗑️ Comment signaler un encombrant ?</button>
+<button class="question-chip" data-q="Quelles sont les aides au logement disponibles ?">🏠 Aides au logement disponibles ?</button>
+<button class="question-chip" data-q="Quels sont les jours de marché ?">🛒 Quels sont les jours de marché ?</button>
+</div>
 </section>
-
 <section class="cta-final">
-    <h2>Convaincu ? Discutons de votre projet.</h2>
-    <p>Votre commune peut intégrer ce widget IA en moins de 5 minutes. Vos citoyens auront un accès 24/7 à toutes les informations officielles, sans installer d'app.</p>
-    <div class="cta-buttons">
-        <a href="contact.html" class="btn-primary">Demander une démo personnalisée</a>
-        <a href="tarifs.html" class="btn-secondary">Voir les tarifs</a>
-    </div>
+<h2>Convaincu ? Discutons de votre projet.</h2>
+<p>Votre commune peut intégrer ce widget IA en moins de 5 minutes. Vos citoyens auront un accès 24/7 à toutes les informations officielles, sans installer d'app.</p>
+<div class="cta-buttons">
+<a class="btn-primary" href="contact.html">Demander une démo personnalisée</a>
+<a class="btn-secondary" href="tarifs.html">Voir les tarifs</a>
+</div>
 </section>
-
 <footer>
-    <p>&copy; 2026 GéoClic Suite — <a href="index.html">Accueil</a> | <a href="fonctionnalites.html">Fonctionnalités</a> | <a href="contact.html">Contact</a> | <a href="mentions-legales.html">Mentions légales</a></p>
+<p>© 2026 GéoClic Collectivités — <a href="index.html">Accueil</a> | <a href="fonctionnalites.html">Fonctionnalités</a> | <a href="contact.html">Contact</a> | <a href="mentions-legales.html">Mentions légales</a>
+<a href="accessibilite.html">Accessibilité</a> | <a href="conseils-terrain.html">Conseils &amp; terrain</a></p>
 </footer>
-
 <!-- Widget chargé sans data-tenant-id : init programmatique pour gérer mode neutre/révélé -->
 <script src="https://geoclic.fr/api/city/assistant/widget.js"></script>
-
 <script>
 (function() {
     'use strict';
@@ -444,7 +434,7 @@
             questionsTitle.textContent = "Exemples de questions pour " + tenant.nom_collectivite;
         } else {
             // Mode neutre par défaut : couleur Geoclic, titre générique
-            applyHeroStyle('#2563eb');
+            applyHeroStyle('#0b63ce');
             heroTitle.textContent = "Testez l'assistant IA municipal en direct";
             heroSource.textContent = "Démonstration basée sur le contenu d'une commune française anonymisée. Les sources cliquables restent visibles pour la transparence.";
             questionsTitle.textContent = "Exemples de questions à poser";
@@ -518,6 +508,5 @@
     loadTenants();
 })();
 </script>
-
 </body>
 </html>

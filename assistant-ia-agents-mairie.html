@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assistant IA pour agents de mairie | GéoClic</title>
+<meta content="Assistant IA pour agents de collectivité : l'IA remplit le formulaire du back-office à la place de l'agent, qui valide toujours. IA française, données hébergées en France." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://geoclic.fr/assistant-ia-agents-mairie.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="https://geoclic.fr/assistant-ia-agents-mairie.html" property="og:url"/>
+<meta content="Assistant IA pour agents de mairie | GéoClic" property="og:title"/>
+<meta content="L'IA qui remplit le formulaire du back-office à la place de l'agent municipal — l'agent valide toujours. IA française, données hébergées en France." property="og:description"/>
+<meta content="https://geoclic.fr/screenshots/v14-module-demandes.webp" property="og:image"/><meta content="fr_FR" property="og:locale"/>
+<link href="screenshots/logo.png?v=2026.07-logo" rel="icon" type="image/png"/>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://geoclic.fr/assistant-ia-agents-mairie.html",
+          "name": "Assistant IA pour agents de mairie : l'IA remplit le formulaire",
+          "description": "Assistant IA pour les agents de collectivité : l'IA pilote le back-office en langage naturel, remplit le formulaire d'une demande ou d'une intervention, et s'arrête avant l'enregistrement — l'agent valide toujours. IA française, données hébergées en France.",
+          "url": "https://geoclic.fr/assistant-ia-agents-mairie.html",
+          "isPartOf": { "@id": "https://geoclic.fr/#website" },
+          "breadcrumb": { "@id": "https://geoclic.fr/assistant-ia-agents-mairie.html#breadcrumb" },
+          "mainEntity": { "@id": "https://geoclic.fr/assistant-ia-agents-mairie.html#software" },
+          "inLanguage": "fr"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://geoclic.fr/assistant-ia-agents-mairie.html#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geoclic.fr/" },
+            { "@type": "ListItem", "position": 2, "name": "Assistant IA pour agents", "item": "https://geoclic.fr/assistant-ia-agents-mairie.html" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://geoclic.fr/assistant-ia-agents-mairie.html#software",
+          "name": "Assistant IA agents GéoClic (« Fait pour moi »)",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Assistant IA intégré au back-office GéoClic : l'agent municipal décrit sa demande en langage naturel, l'IA remplit le formulaire et s'arrête avant l'enregistrement. L'agent valide. IA française (Mistral), données hébergées en France.",
+          "brand": { "@id": "https://geoclic.fr/#organization" },
+          "audience": { "@type": "Audience", "audienceType": "Agents municipaux, services techniques, DST, back-office des collectivités territoriales françaises" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://geoclic.fr/assistant-ia-agents-mairie.html#faq",
+          "mainEntity": [
+            { "@type": "Question", "name": "Qu'est-ce que le « Fait pour moi » de GéoClic ?", "acceptedAnswer": { "@type": "Answer", "text": "C'est un assistant IA intégré au back-office : l'agent décrit une demande ou une intervention en langage naturel (au clavier ou à la voix), et l'IA remplit le formulaire à sa place — catégorie, description, priorité, localisation, déclarant. L'IA s'arrête avant l'enregistrement : c'est toujours l'agent qui valide." } },
+            { "@type": "Question", "name": "L'IA enregistre-t-elle des demandes toute seule ?", "acceptedAnswer": { "@type": "Answer", "text": "Non, jamais. L'IA prépare et remplit le formulaire, puis s'arrête. L'agent relit, corrige si besoin et valide lui-même l'enregistrement. Aucune écriture n'est faite sans validation humaine." } },
+            { "@type": "Question", "name": "Est-ce risqué pour les données ou les actions sensibles ?", "acceptedAnswer": { "@type": "Answer", "text": "Les actions sensibles (suppressions, changements de droits, boutons critiques) sont neutralisées pour l'IA : elle ne peut pas les déclencher. L'IA française (Mistral) est utilisée avec des données hébergées en France, qui ne sont pas réutilisées pour entraîner le modèle." } },
+            { "@type": "Question", "name": "En quoi est-ce différent d'un chatbot classique ?", "acceptedAnswer": { "@type": "Answer", "text": "Un chatbot répond à des questions. Le « Fait pour moi » agit dans le logiciel : il navigue dans le back-office et remplit réellement le formulaire à la place de l'agent, directement dans l'outil métier, sans copier-coller ni ressaisie." } },
+            { "@type": "Question", "name": "Que se passe-t-il si la demande est ambiguë ?", "acceptedAnswer": { "@type": "Answer", "text": "L'IA pose une question à l'agent plutôt que de deviner. Par exemple, si la catégorie n'est pas claire, elle demande une précision avant de remplir le champ." } }
+          ]
+        }
+      ]
+    }
+    </script>
+<link href="style.css?v=2026.06-v15" rel="stylesheet"/>
+<style>
+        :root { --blue:#0b63ce; --dark:#071b3a; --muted:#5f7395; --light:#f4f8ff; --border:#dbe7f7; --green:#16a34a; }
+        body { margin:0; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--dark); background:white; line-height:1.65; }
+        .seo-nav { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+        .nav-container { max-width:1180px; margin:auto; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+        .logo { display:flex; align-items:center; gap:10px; color:var(--dark); text-decoration:none; font-weight:900; }
+        .logo img { width:36px; height:36px; }
+        .nav-links { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+        .nav-links a { color:#17365f; text-decoration:none; font-weight:700; font-size:.95rem; }
+        .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:14px; font-weight:850; text-decoration:none; }
+        .btn-primary { background:linear-gradient(135deg,#0b63ce,#084b9f); color:white !important; box-shadow:0 14px 32px rgba(11,99,206,.25); }
+        .hero { background:radial-gradient(circle at 15% 0%, #e7f1ff 0, transparent 36%), linear-gradient(135deg,#f8fbff,#edf5ff); padding:96px 22px 72px; }
+        .hero-inner { max-width:1180px; margin:auto; display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center; }
+        .eyebrow { display:inline-flex; padding:7px 12px; border-radius:999px; background:#e6f0ff; color:var(--blue); font-weight:850; text-transform:uppercase; font-size:.78rem; letter-spacing:.06em; }
+        h1 { font-size:clamp(2.2rem,5vw,4.4rem); line-height:1.02; letter-spacing:-.06em; margin:18px 0; }
+        h1 span, h2 span { color:var(--blue); }
+        .lead { font-size:1.22rem; color:#26476f; max-width:740px; }
+        .hero-card { background:white; border:1px solid var(--border); border-radius:30px; padding:28px; box-shadow:0 28px 80px rgba(7,27,58,.14); }
+        .search-demo { border:1px solid var(--border); border-radius:18px; padding:14px 16px; background:#f8fbff; color:#17365f; font-weight:700; margin:16px 0; }
+        .answer { border-left:4px solid var(--green); background:#f2fbf6; padding:16px; border-radius:14px; color:#17422a; }
+        .answer ul { margin:8px 0 0; padding-left:18px; }
+        .source { margin-top:14px; color:var(--muted); font-size:.92rem; }
+        .section { padding:74px 22px; }
+        .section.alt { background:var(--light); }
+        .container { max-width:1120px; margin:auto; }
+        h2 { font-size:clamp(1.8rem,3vw,2.7rem); line-height:1.12; letter-spacing:-.035em; margin:0 0 18px; }
+        .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:26px; }
+        .card { background:white; border:1px solid var(--border); border-radius:22px; padding:24px; box-shadow:0 16px 40px rgba(7,27,58,.07); }
+        .card h3 { margin-top:0; color:var(--dark); }
+        .steps { counter-reset:step; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin-top:26px; }
+        .step { background:white; border:1px solid var(--border); border-radius:22px; padding:24px; box-shadow:0 16px 40px rgba(7,27,58,.07); position:relative; }
+        .step::before { counter-increment:step; content:counter(step); display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--blue); color:white; font-weight:900; margin-bottom:12px; }
+        .step h3 { margin:0 0 6px; font-size:1.05rem; }
+        .step p { margin:0; color:var(--muted); font-size:.95rem; }
+        .compare { overflow:auto; border-radius:22px; border:1px solid var(--border); background:white; margin-top:24px; }
+        table { width:100%; border-collapse:collapse; min-width:720px; }
+        th,td { padding:16px; border-bottom:1px solid var(--border); text-align:left; }
+        th { background:#eef5ff; color:var(--dark); }
+        .highlight { border-radius:24px; background:linear-gradient(135deg,#0b63ce,#063f91); color:white; padding:30px; margin-top:26px; }
+        .highlight p { color:rgba(255,255,255,.9); }
+        .internal-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+        .internal-links a { border:1px solid var(--border); background:white; color:var(--blue); text-decoration:none; padding:11px 14px; border-radius:999px; font-weight:800; }
+        details { background:white; border:1px solid var(--border); border-radius:16px; padding:18px 20px; margin:12px 0; }
+        summary { cursor:pointer; font-weight:850; }
+        .cta-section { text-align:center; background:linear-gradient(135deg,#0b63ce,#063f91); color:white; padding:62px 22px; }
+        .cta-section p { color:rgba(255,255,255,.88); }
+        footer { background:#071b3a; color:rgba(255,255,255,.75); text-align:center; padding:30px 22px; font-size:.92rem; }
+        footer a { color:white; }
+        @media(max-width:840px){ .hero-inner,.grid,.steps{grid-template-columns:1fr;} .nav-links a:not(.btn-primary){display:none;} }
+    </style>
+<link href="site.css?v=2026.07-nav" rel="stylesheet"/>
+<script defer="" src="animations.js?v=2026.06-mobile3"></script>
+</head>
+<body>
+<nav class="seo-nav">
+<div class="nav-container">
+<a class="logo" href="index.html"><img alt="" src="screenshots/logo.png?v=2026.07-logo"/>GéoClic Collectivités</a>
+<div class="nav-links">
+<a href="fonctionnalites.html">Fonctionnalités</a>
+<a href="video.html">Vidéos</a>
+<a href="demo.html">Démo</a>
+<a href="tarifs.html">Tarifs</a>
+<a href="conformite-reglementaire-erp-commune.html">Conformité</a>
+<a href="securite-commerces/">Alerte</a>
+<a href="assistant-ia-mairie.html">Assistant IA</a>
+<a href="conseils-terrain.html">Ressources</a><a class="btn btn-primary" href="contact.html">Demander une démo</a>
+</div>
+</div>
+</nav>
+<header class="hero">
+<div class="hero-inner">
+<div>
+<p class="eyebrow">IA pour les agents · Back-office</p>
+<h1>« Fait pour moi » : l'IA qui remplit le formulaire <span>à la place de l'agent</span></h1>
+<p class="lead">Dans le back-office GéoClic, l'agent décrit sa demande en langage naturel — au clavier ou à la voix. L'IA remplit le formulaire à sa place et s'arrête avant l'enregistrement. <strong>C'est toujours l'agent qui valide.</strong></p>
+<div class="internal-links"><a href="contact.html">Voir une démonstration</a><a href="logiciel-services-techniques-mairie.html">Services techniques</a><a href="logiciel-gestion-commune.html">La plateforme</a></div>
+</div>
+<div aria-label="Exemple d'utilisation de l'assistant IA agent GéoClic" class="hero-card">
+<strong>L'agent dicte ou tape</strong>
+<div class="search-demo">« Crée une demande : lampadaire cassé rue Victor Hugo, signalé par M. Martin ce matin, c'est urgent. »</div>
+<div class="answer"><strong>L'IA prépare le formulaire</strong>
+<ul>
+<li>Catégorie : Éclairage public</li>
+<li>Priorité : Urgente</li>
+<li>Localisation : rue Victor Hugo (sur la carte)</li>
+<li>Déclarant : M. Martin</li>
+</ul>
+</div>
+<p class="source">L'IA s'arrête ici. Vous relisez et cliquez « Enregistrer » — rien n'est créé sans vous.</p>
+</div>
+</div>
+</header>
+<section class="section"><div class="container">
+<h2>Pourquoi une IA qui <span>agit dans le logiciel</span>, et pas juste un chatbot ?</h2>
+<p>La plupart des assistants IA « pour collectivités » répondent à des questions ou génèrent un document. C'est utile, mais l'agent doit ensuite ressaisir l'information dans son logiciel. Le temps perdu sur la saisie répétitive reste entier.</p>
+<p>Le « Fait pour moi » de GéoClic prend le problème par l'autre bout : l'IA <strong>remplit réellement le formulaire dans le back-office</strong> — la demande citoyenne, l'intervention, la fiche. L'agent décrit la situation avec ses mots ; l'IA classe, extrait, localise et remplit les champs. Puis elle rend la main pour la validation.</p>
+<div class="grid">
+<article class="card"><span aria-hidden="true" class="card-icon">🗣️</span><h3>Langage naturel</h3><p>L'agent parle ou tape comme il le dirait à un collègue. Pas de formulaire à connaître par cœur, pas de champ oublié.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">⌨️</span><h3>Moins de saisie</h3><p>Catégorie, priorité, description, déclarant, localisation : l'IA remplit les champs à partir de la description, sans copier-coller.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">✅</span><h3>L'humain valide</h3><p>L'IA s'arrête avant d'enregistrer. L'agent relit, corrige et valide. Aucune écriture automatique.</p></article>
+</div>
+</div></section>
+<section class="section alt"><div class="container">
+<h2>Comment fonctionne le « Fait pour moi »</h2>
+<div class="steps">
+<div class="step"><h3>Décrire</h3><p>L'agent décrit la demande en langage naturel, au clavier ou à la voix.</p></div>
+<div class="step"><h3>Remplir</h3><p>L'IA navigue dans le back-office et remplit les bons champs, en routant chaque information au bon endroit.</p></div>
+<div class="step"><h3>Clarifier</h3><p>En cas d'ambiguïté, l'IA pose une question plutôt que de deviner.</p></div>
+<div class="step"><h3>Valider</h3><p>Elle s'arrête avant l'enregistrement. L'agent relit et valide lui-même.</p></div>
+</div>
+<div class="highlight"><h3>Un vrai dialogue, pas un bouton magique</h3><p>L'objectif n'est pas de retirer l'agent de la boucle, mais de lui enlever la corvée de saisie. L'agent garde le contrôle et la responsabilité : l'IA prépare, l'humain décide.</p></div>
+</div></section>
+<section class="section"><div class="container">
+<h2>Conçu pour la <span>confiance</span> et la <span>souveraineté</span></h2>
+<div class="grid">
+<article class="card"><span aria-hidden="true" class="card-icon">🛑</span><h3>Jamais d'enregistrement automatique</h3><p>L'IA prépare le formulaire mais ne valide jamais à votre place. La décision finale reste humaine, à chaque fois.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">🔒</span><h3>Actions sensibles neutralisées</h3><p>Suppressions, changements de droits, boutons critiques : l'IA ne peut pas les déclencher. Elle est cantonnée aux tâches de saisie.</p></article>
+<article class="card"><span aria-hidden="true" class="card-icon">🇫🇷</span><h3>IA française, données en France</h3><p>L'assistant s'appuie sur une IA française (Mistral). Les données sont hébergées en France et ne sont pas réutilisées pour entraîner le modèle.</p></article>
+</div>
+<div class="compare"><table><thead><tr><th>Besoin de l'agent</th><th>Chatbot classique</th><th>« Fait pour moi » GéoClic</th></tr></thead><tbody>
+<tr><td>Répondre à une question</td><td>Oui</td><td>Oui</td></tr>
+<tr><td>Remplir le formulaire dans le logiciel</td><td>Non</td><td>Oui</td></tr>
+<tr><td>Router l'info au bon champ</td><td>Non</td><td>Oui</td></tr>
+<tr><td>Demander une précision si ambigu</td><td>Rarement</td><td>Oui</td></tr>
+<tr><td>Laisser l'agent valider avant d'écrire</td><td>—</td><td>Oui, toujours</td></tr>
+<tr><td>Bloquer les actions sensibles</td><td>—</td><td>Oui</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="section alt"><div class="container">
+<h2>Ce qui rend GéoClic différent</h2>
+<p>Il existe des assistants IA pour collectivités qui pré-remplissent des <strong>documents</strong> administratifs (courriers, arrêtés, délibérations). Le « Fait pour moi » de GéoClic est d'une autre nature : il agit <strong>directement dans le logiciel métier opérationnel</strong> — la gestion des demandes citoyennes et des interventions des services techniques — et remplit le formulaire réel que l'agent aurait rempli à la main.</p>
+<p>Surtout, il n'est pas isolé : il vit dans une plateforme intégrée qui relie le portail citoyen, le SIG communal, les services techniques et le terrain. L'IA travaille donc sur des données déjà reliées entre elles.</p>
+<div class="internal-links"><a href="logiciel-services-techniques-mairie.html">Logiciel services techniques</a><a href="logiciel-gestion-commune.html">Logiciel gestion commune</a><a href="assistant-ia-mairie.html">Assistant IA côté habitants</a><a href="contact.html">Demander une démonstration</a></div>
+</div></section>
+<section class="section faq"><div class="container"><h2>Questions fréquentes</h2>
+<details><summary>Qu'est-ce que le « Fait pour moi » de GéoClic ?</summary><p>Un assistant IA intégré au back-office : l'agent décrit une demande ou une intervention en langage naturel, l'IA remplit le formulaire à sa place (catégorie, description, priorité, localisation, déclarant), puis s'arrête avant l'enregistrement. C'est toujours l'agent qui valide.</p></details>
+<details><summary>L'IA enregistre-t-elle des demandes toute seule ?</summary><p>Non, jamais. Elle prépare le formulaire et s'arrête. L'agent relit, corrige si besoin et valide lui-même. Aucune écriture n'est faite sans validation humaine.</p></details>
+<details><summary>Est-ce risqué pour les actions sensibles ?</summary><p>Les actions sensibles (suppressions, changements de droits, boutons critiques) sont neutralisées pour l'IA. L'assistant s'appuie sur une IA française (Mistral) avec des données hébergées en France, qui ne sont pas réutilisées pour entraîner le modèle.</p></details>
+<details><summary>En quoi est-ce différent d'un chatbot ?</summary><p>Un chatbot répond à des questions. Le « Fait pour moi » agit dans le logiciel : il navigue dans le back-office et remplit réellement le formulaire, directement dans l'outil métier, sans ressaisie.</p></details>
+<details><summary>Et si la demande est ambiguë ?</summary><p>L'IA pose une question plutôt que de deviner. Par exemple, si la catégorie n'est pas claire, elle demande une précision avant de remplir le champ.</p></details>
+</div></section>
+<section class="cta-section"><h2>Voyez le « Fait pour moi » en action</h2><p>Demandez une démonstration personnalisée : l'IA prépare une demande devant vous, vous validez.</p><a class="btn btn-primary" href="contact.html">Demander une démonstration</a></section>
+<footer>
+<p>© 2026 GéoClic Collectivités — Solution numérique pour communes et intercommunalités. | <a href="conseils-terrain.html">Conseils &amp; terrain</a></p>
+<p><a href="index.html">Accueil</a> | <a href="fonctionnalites.html">Fonctionnalités</a> | <a href="tarifs.html">Tarifs</a> | <a href="video.html">Vidéos</a> | <a href="contact.html">Contact</a> | <a href="mentions-legales.html">Mentions légales</a>
+<a href="accessibilite.html">Accessibilité</a></p>
+<p><a href="logiciel-mairie.html">Logiciel mairie</a> | <a href="logiciel-collectivite-territoriale.html">Logiciel collectivité</a> | <a href="logiciel-gestion-commune.html">Logiciel gestion commune</a> | <a href="logiciel-services-techniques-mairie.html">Services techniques mairie</a> | <a href="assistant-ia-mairie.html">Assistant IA habitants</a> | <a href="assistant-ia-agents-mairie.html">Assistant IA agents</a></p>
+</footer>
+<script data-tenant-id="c011ea00-0000-4000-8000-000000000002" defer="" src="https://geoclic.fr/api/city/assistant/widget.js"></script>
+</body>
+</html>

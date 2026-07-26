@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Déclaration d'accessibilité — GéoClic Collectivités</title>
+<meta content="Déclaration d'accessibilité RGAA 4.1 de la GéoClic Suite : état de conformité, résultats de l'auto-évaluation, contenus non accessibles, contact et voies de recours." name="description"/>
+<link href="https://geoclic.fr/accessibilite.html" rel="canonical"/>
+<meta content="noindex, follow" name="robots"/>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Déclaration d'accessibilité GéoClic Collectivités",
+      "url": "https://geoclic.fr/accessibilite.html",
+      "isPartOf": { "@id": "https://geoclic.fr/#website" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geoclic.fr/" },
+          { "@type": "ListItem", "position": 2, "name": "Déclaration d'accessibilité", "item": "https://geoclic.fr/accessibilite.html" }
+        ]
+      }
+    }
+    </script>
+<style>
+        :root {
+            --primary: #1565C0;
+            --primary-dark: #0D47A1;
+            --secondary: #37474F;
+            --accent: #FF6F00;
+            --background: #FAFAFA;
+            --surface: #FFFFFF;
+            --text: #212121;
+            --text-light: #757575;
+            --border: #E0E0E0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        nav {
+            background: var(--surface);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .content {
+            max-width: 800px;
+            margin: 100px auto 60px;
+            padding: 40px;
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .content h1 {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .content h2 {
+            font-size: 1.3em;
+            color: var(--secondary);
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        .content h3 {
+            font-size: 1.05em;
+            color: var(--secondary);
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        .content p, .content li {
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .content ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .content a {
+            color: var(--primary);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #FFF3E0;
+            color: #9a3412;
+            border: 1px solid #FFB74D;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .standards-box {
+            background: #F1F8E9;
+            border: 1px solid #AED581;
+            border-left: 4px solid #689F38;
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 20px 0 30px;
+        }
+        .standards-box h2 {
+            margin-top: 0;
+            border: none;
+            padding: 0;
+        }
+        .standards-box ul { margin-bottom: 0; }
+        .standards-box .std-note {
+            color: #33691E;
+            font-size: 0.92em;
+            margin: 10px 0 0;
+        }
+
+        .conformity-visual { margin: 24px 0 28px; }
+        .cv-badge-row { position: relative; height: 32px; }
+        .cv-badge {
+            position: absolute; bottom: 0; transform: translateX(-50%);
+            background: #2E7D32; color: #fff; font-weight: 700; font-size: 0.85em;
+            padding: 4px 11px; border-radius: 6px; white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .cv-badge::after {
+            content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            border: 5px solid transparent; border-top-color: #2E7D32;
+        }
+        .cv-bar {
+            position: relative; height: 22px; border-radius: 11px;
+            background: linear-gradient(to right, #E57373 0%, #FFB74D 42%, #FFF176 52%, #AED581 72%, #66BB6A 100%);
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+        }
+        .cv-threshold {
+            position: absolute; top: -5px; bottom: -5px; width: 0;
+            border-left: 2px dashed #37474F; transform: translateX(-1px);
+        }
+        .cv-cursor {
+            position: absolute; top: 50%; width: 16px; height: 16px;
+            background: #1B5E20; border: 3px solid #fff; border-radius: 50%;
+            transform: translate(-50%, -50%); box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+        .cv-ends {
+            display: flex; justify-content: space-between;
+            font-size: 0.78em; color: var(--text-light); margin-top: 4px;
+        }
+        .cv-foot { position: relative; height: 38px; margin-top: 2px; }
+        .cv-foot-50 {
+            position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+            text-align: center; font-size: 0.76em; color: #37474F; font-weight: 600;
+            line-height: 1.25; max-width: 170px;
+        }
+
+        .toc-anchors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .toc-anchors a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        .toc-anchors a:hover { text-decoration: underline; }
+
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 30px 0 15px;
+            margin-top: 60px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+
+        .footer-bottom a { color: white; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .content { margin: 80px 15px 30px; padding: 25px; }
+            .content h1 { font-size: 1.5em; }
+        }
+    </style>
+<!-- Design moderne 2026 -->
+<link href="style.css?v=2026.06-v15" rel="stylesheet"/>
+<script defer="" src="animations.js?v=2026.06-mobile3"></script>
+<link href="site.css?v=2026.07-nav" rel="stylesheet"/>
+</head>
+<body>
+<nav>
+<div class="nav-container">
+<a class="nav-logo" href="index.html">GéoClic Collectivités</a>
+<div class="nav-links">
+<a href="fonctionnalites.html">Fonctionnalités</a>
+<a href="video.html">Vidéos</a>
+<a href="demo.html">Démo</a>
+<a href="tarifs.html">Tarifs</a>
+<a href="conformite-reglementaire-erp-commune.html">Conformité</a>
+<a href="securite-commerces/">Alerte</a>
+<a href="assistant-ia-mairie.html">Assistant IA</a>
+<a href="conseils-terrain.html">Ressources</a><a class="btn btn-primary" href="contact.html">Demander une démo</a>
+</div>
+</div>
+</nav>
+<main class="content" id="main-content">
+<h1>Déclaration d'accessibilité</h1>
+<nav aria-label="Sommaire de la déclaration d'accessibilité" class="toc-anchors">
+<a href="#etat">1. État de conformité</a>
+<a href="#resultats">2. Résultats des tests</a>
+<a href="#non-accessibles">3. Contenus non accessibles</a>
+<a href="#etablissement">4. Établissement de la déclaration</a>
+<a href="#contact">5. Retour d'information et contact</a>
+<a href="#recours">6. Voies de recours</a>
+<a href="#collectivites">7. Collectivités utilisatrices</a>
+</nav>
+<p><strong>GéoClic</strong> (Frédéric Lopez EI) s'engage à rendre ses services numériques
+accessibles, conformément à l'esprit de l'article 47 de la loi n° 2005‑102 du 11 février 2005 et
+du référentiel général d'amélioration de l'accessibilité (RGAA).</p>
+<p>Cette déclaration s'applique à la plateforme <strong>GéoClic Suite</strong> : portail citoyen de
+signalement, gestion des demandes, système d'information géographique (SIG), gestion des services
+techniques et du patrimoine, applications mobiles de relevé terrain et back‑office d'administration.</p>
+<div class="standards-box">
+<h2 id="standards">Conformité avec les standards</h2>
+<p>GéoClic conçoit ses applications dans le respect des standards du web et de l'accessibilité numérique :</p>
+<ul>
+<li><strong>RGAA 4.1</strong> — le référentiel général d'amélioration de l'accessibilité est la grille de
+référence appliquée à la conception et aux contrôles.</li>
+<li><strong>HTML5</strong> — le code des pages suit la spécification HTML5 (structure sémantique, points de
+repère, formulaires étiquetés).</li>
+<li><strong>CSS3</strong> — les styles suivent la spécification CSS3.</li>
+</ul>
+<p class="std-note">L'état de conformité précis au RGAA, mesuré par auto‑évaluation, est détaillé ci‑dessous.</p>
+</div>
+<h2 id="etat">1. État de conformité</h2>
+<p>La plateforme <strong>GéoClic Suite</strong> est
+<span class="status-badge">partiellement conforme</span> avec le référentiel général d'amélioration
+de l'accessibilité (RGAA), version 4.1, en raison des non‑conformités énumérées ci‑dessous.</p>
+<h2 id="resultats">2. Résultats des tests</h2>
+<p>L'évaluation de conformité a été réalisée en <strong>juin 2026 par l'éditeur de la solution</strong>,
+sous forme d'une <strong>auto‑évaluation par revue de code systématique</strong> des critères RGAA 4.1
+applicables, suivie d'une campagne de corrections menée en plusieurs phases.
+<strong>Taux de conformité estimé : environ 83 %.</strong></p>
+<div aria-hidden="true" class="conformity-visual">
+<div class="cv-badge-row"><span class="cv-badge" style="left:83%;">GéoClic ≈ 83 %</span></div>
+<div class="cv-bar"><span class="cv-threshold" style="left:50%;"></span><span class="cv-cursor" style="left:83%;"></span></div>
+<div class="cv-ends"><span>0 %</span><span>100 %</span></div>
+<div class="cv-foot"><span class="cv-foot-50" style="left:50%;">50 %<br/>seuil minimal pour être « partiellement conforme »</span></div>
+</div>
+<p><strong>Ce que signifie « partiellement conforme ».</strong> Le RGAA distingue trois niveaux de
+conformité : <em>totalement conforme</em> (100 % des critères respectés), <em>partiellement conforme</em>
+(au moins 50 % des critères respectés) et <em>non conforme</em> (moins de 50 % des critères respectés, ou
+absence d'audit). <strong>Le minimum réglementaire pour qu'un service soit considéré « partiellement
+conforme » — et non « non conforme » — est donc de 50 %.</strong> Avec un taux estimé à environ
+<strong>83 %</strong>, la plateforme GéoClic Suite se situe <strong>33 points au‑dessus de ce seuil
+minimal de 50 %</strong> et se rapproche de la conformité totale. Pour un outil aussi riche et
+cartographique, en amélioration continue, « partiellement conforme » correspond donc à un
+<strong>bon niveau d'accessibilité</strong> — et non à un défaut majeur.</p>
+<p>📄 Le détail de cette évaluation — méthodologie, taux par application, conformités vérifiées et
+non‑conformités avec leurs alternatives — est présenté dans le
+<a href="rapport-audit-accessibilite.html">rapport d'audit d'accessibilité</a> (consultable et imprimable).</p>
+<p>Cet état repose sur une auto‑évaluation interne. Un <strong>audit automatisé avec axe‑core 4.10</strong>
+(axe DevTools) a été réalisé le <strong>23 juin 2026</strong> : <strong>aucune violation</strong> n'a été
+détectée sur les écrans audités (portail de signalement, SIG cartographique, module Conformité et la
+présente page d'accessibilité). Cette évaluation repose sur une auto‑évaluation interne, ce que la
+réglementation autorise — le RGAA n'impose pas le recours à un organisme tiers. Des contrôles
+complémentaires avec des technologies d'assistance (lecteurs d'écran NVDA, VoiceOver) pourront, le cas
+échéant, l'affiner.</p>
+<h2 id="non-accessibles">3. Contenus non accessibles</h2>
+<h3>Non‑conformités</h3>
+<ul>
+<li><strong>Cartes interactives</strong> (composant tiers Leaflet) : le rendu cartographique visuel
+n'a pas d'équivalent textuel exhaustif au sein de la carte. Une <strong>liste accessible des
+éléments</strong> (navigable au clavier, dont chaque ligne sélectionne l'élément et recentre la carte)
+est proposée dans le SIG ; le portail citoyen propose une <strong>recherche d'adresse</strong> comme
+alternative au pointage ; les listes et fiches restituent les informations essentielles en texte.</li>
+<li><strong>Placement d'un point sur la carte</strong> : le placement ou la modification d'un point
+peut nécessiter une interaction à la souris ; pour le portail citoyen, la saisie d'adresse reste
+disponible comme alternative entièrement au clavier (critère 7.3).</li>
+<li><strong>Fenêtres modales</strong> : elles portent les attributs <code>role="dialog"</code> et
+<code>aria-modal="true"</code>, mais le maintien systématique du focus à l'intérieur et sa restitution
+à la fermeture ne sont pas encore généralisés.</li>
+<li><strong>Champs de recherche à suggestions</strong> (adresses, filtres) : ils ne suivent pas
+intégralement le motif de conception ARIA « combobox » ; la saisie au clavier reste fonctionnelle et
+les résultats sont annoncés aux lecteurs d'écran.</li>
+<li><strong>Graphiques statistiques</strong> (composant tiers Chart.js) : ces représentations n'ont
+pas d'équivalent textuel exhaustif ; les données sources sont disponibles en
+<strong>export PDF / Excel</strong> et en tableaux.</li>
+<li><strong>Contenus saisis par la collectivité</strong> (libellés de catégories, descriptions,
+photos importées) : leur structure et leurs alternatives peuvent présenter des défauts ponctuels.</li>
+</ul>
+<h3>Dérogations pour charge disproportionnée</h3>
+<ul>
+<li><strong>Tracé et édition de géométrie à main levée dans le SIG</strong> (module professionnel) :
+le dessin vectoriel sommet par sommet d'une ligne ou d'un polygone n'est pas réalisable sans dispositif
+de pointage. Alternatives accessibles fournies : import de fichiers géographiques (GeoJSON, Shapefile,
+GeoPackage), édition des attributs séparée de la géométrie, et liste accessible des éléments pour la
+consultation et la sélection.</li>
+</ul>
+<h3>Contenus non soumis à l'obligation d'accessibilité</h3>
+<ul>
+<li>Fonds de carte et services cartographiques fournis par des tiers (OpenStreetMap, IGN
+Géoplateforme, Base Adresse Nationale), qui relèvent de la responsabilité de leurs éditeurs.</li>
+<li>Contenus de sites tiers ouverts depuis la plateforme (liens externes, navigation GPS).</li>
+</ul>
+<h2 id="etablissement">4. Établissement de cette déclaration</h2>
+<p>Cette déclaration a été établie le <strong>23 juin 2026</strong>.</p>
+<ul>
+<li><strong>Technologies utilisées</strong> pour la réalisation de la plateforme : HTML5, CSS,
+JavaScript (Vue.js 3), ARIA, Leaflet.</li>
+<li><strong>Méthode d'évaluation</strong> : auto‑évaluation par revue de code des critères RGAA 4.1
+applicables, complétée par un audit automatisé avec axe‑core 4.10 (réalisé le 23 juin 2026, aucune
+violation sur les écrans audités).</li>
+<li><strong>Environnements de test</strong> : navigation au clavier seul, zoom 200 %, vérification
+des contrastes et de la structure. La validation manuelle par lecteurs d'écran (NVDA, VoiceOver) n'a pas été menée à ce stade.</li>
+<li><strong>Écrans vérifiés</strong> : signalement et suivi (portail citoyen), carte des
+signalements, liste et détail des demandes, carte SIG, tableau de bord, relevé terrain mobile,
+écrans d'administration.</li>
+</ul>
+<h2 id="contact">5. Retour d'information et contact</h2>
+<p>Si vous n'arrivez pas à accéder à un contenu ou à un service, contactez‑nous pour être orienté
+vers une alternative accessible ou obtenir le contenu sous une autre forme :</p>
+<ul>
+<li>Email : <a href="mailto:contact@geoclic.ovh">contact@geoclic.ovh</a></li>
+<li>Ou via le <a href="contact.html">formulaire de contact</a>.</li>
+</ul>
+<p>Nous nous engageons à vous répondre dans les meilleurs délais.</p>
+<h2 id="recours">6. Voies de recours</h2>
+<p>Si vous constatez un défaut d'accessibilité vous empêchant d'accéder à un contenu ou une
+fonctionnalité, que vous nous le signalez et que vous ne parvenez pas à obtenir une réponse
+satisfaisante, vous êtes en droit de :</p>
+<ul>
+<li>Écrire un message au <strong>Défenseur des droits</strong> :
+<a href="https://formulaire.defenseurdesdroits.fr/" rel="noopener" target="_blank">formulaire en ligne</a></li>
+<li>Contacter le délégué du Défenseur des droits dans votre région :
+<a href="https://www.defenseurdesdroits.fr/saisir/delegues" rel="noopener" target="_blank">liste des délégués</a></li>
+<li>Envoyer un courrier (gratuit, sans affranchissement) : Défenseur des droits,
+Libre réponse 71120, 75342 Paris CEDEX 07.</li>
+</ul>
+<h2 id="collectivites">7. Collectivités utilisatrices</h2>
+<p>Chaque collectivité qui déploie GéoClic met à disposition un service numérique sous sa propre
+responsabilité. À ce titre, elle publie <strong>sa propre déclaration d'accessibilité</strong>,
+personnalisée (coordonnées de contact, URL du service, date d'évaluation). Des modèles prêts à
+l'emploi pour la Suite, l'application citoyenne <em>City</em> et le dispositif <em>Alerte</em> sont
+fournis aux collectivités clientes.</p>
+<p style="margin-top: 30px; font-size: 0.85em; color: var(--text-light);">Dernière mise à jour : 22 juin 2026.</p>
+</main>
+<footer>
+<div class="footer-bottom">
+<p>© 2026 GéoClic Collectivités - <a href="index.html">Accueil</a> | <a href="mentions-legales.html">Mentions légales</a> | <a href="accessibilite.html">Accessibilité</a> | <a href="contact.html">Contact</a> | <a href="conseils-terrain.html">Conseils &amp; terrain</a></p>
+<p style="margin-top: 8px; font-size: 0.8em; opacity: 0.6;"><a href="logiciel-mairie.html" style="color: inherit;">Logiciel mairie</a> | <a href="logiciel-collectivite-territoriale.html" style="color: inherit;">Logiciel collectivité</a> | <a href="logiciel-gestion-commune.html" style="color: inherit;">Logiciel gestion commune</a> | <a href="logiciel-gestion-requetes-citoyennes.html" style="color: inherit;">Gestion requêtes citoyennes</a> | <a href="logiciel-sig-commune.html" style="color: inherit;">SIG commune</a> | <a href="application-citoyenne-mairie.html" style="color: inherit;">Application citoyenne mairie</a> | <a href="logiciel-services-techniques-mairie.html" style="color: inherit;">Services techniques mairie</a></p>
+</div>
+</footer>
+<script data-tenant-id="c011ea00-0000-4000-8000-000000000002" defer="" src="https://geoclic.fr/api/city/assistant/widget.js"></script>
+</body>
+</html>

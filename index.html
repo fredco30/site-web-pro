@@ -1,1331 +1,704 @@
 <!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GéoClic Suite - Logiciel gestion collectivités territoriales | SIG, signalements citoyens, terrain</title>
-    <meta name="description" content="GéoClic Suite : le logiciel tout-en-un pour les collectivités territoriales. Portail citoyen, SIG cartographique, gestion des signalements, relevé terrain mobile. Utilisateurs illimités, dès 199 €/mois. Hébergement France.">
-    <link rel="canonical" href="https://geoclic.fr/">
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://geoclic.fr/">
-    <meta property="og:title" content="GéoClic Suite - Logiciel gestion collectivités territoriales">
-    <meta property="og:description" content="La solution tout-en-un pour les communes : portail citoyen, SIG patrimoine, gestion des signalements, app terrain mobile. Dès 199 €/mois, utilisateurs illimités.">
-    <meta property="og:image" content="https://geoclic.fr/screenshots/logo.png">
-    <meta property="og:locale" content="fr_FR">
-    <meta property="og:site_name" content="GéoClic Suite">
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="GéoClic Suite - Logiciel gestion collectivités territoriales">
-    <meta name="twitter:description" content="Portail citoyen, SIG, gestion des signalements, terrain mobile. La suite tout-en-un pour les communes françaises.">
-    <meta name="twitter:image" content="https://geoclic.fr/screenshots/logo.png">
-    <!-- SEO complémentaire -->
-    <meta name="keywords" content="logiciel gestion collectivités, logiciel gestion de commune, logiciel commune, signalement citoyen commune, SIG cartographie patrimoine communal, application terrain agent municipal, portail citoyen mairie, gestion requêtes citoyennes, gestion relation citoyenne, logiciel citoyens, solution citoyen, logiciel gestion agglomération, GéoClic, GéoClic Suite">
-    <meta name="robots" content="index, follow">
-    <meta name="author" content="GéoClic Suite">
-    <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json">
+<meta charset="utf-8"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GéoClic, Logiciel commune, portail citoyen &amp; SIG</title>
+<meta content="Logiciel de ville intelligente pour communes : portail citoyen, SIG communal, signalements, services techniques, app citoyenne et IA. Données hébergées en France." name="description"/>
+<link href="https://geoclic.fr/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="https://geoclic.fr/" property="og:url"/>
+<meta content="GéoClic, Logiciel commune, portail citoyen &amp; SIG" property="og:title"/>
+<meta content="Logiciel de ville intelligente pour communes : portail citoyen, SIG communal, signalements, services techniques, app citoyenne et IA. Données hébergées en France." property="og:description"/>
+<meta content="https://geoclic.fr/screenshots/dashboard.png" property="og:image"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="GéoClic Collectivités" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="GéoClic Collectivités, Logiciel commune, portail citoyen &amp; SIG" name="twitter:title"/>
+<meta content="Logiciel de ville intelligente pour communes : portail citoyen, SIG communal, signalements, services techniques, app citoyenne et IA. Données hébergées en France." name="twitter:description"/>
+<meta content="https://geoclic.fr/screenshots/dashboard.png" name="twitter:image"/>
+<meta content="index, follow" name="robots"/>
+<meta content="GéoClic Collectivités" name="author"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://geoclic.fr/#organization",
+      "name": "GéoClic Collectivités",
+      "alternateName": [
+        "GéoClic Suite",
+        "GéoClic"
+      ],
+      "url": "https://geoclic.fr",
+      "logo": "https://geoclic.fr/screenshots/logo.png",
+      "image": "https://geoclic.fr/screenshots/logo.png",
+      "description": "Éditeur de logiciels pour collectivités territoriales françaises : portail citoyen, signalement citoyen, SIG cartographique, gestion du patrimoine communal, interventions terrain, application mobile mairie, assistant IA et conformité réglementaire. Données hébergées en France.",
+      "email": "contact@geoclic.ovh",
+      "telephone": "+33756132665",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "184 rue des Merisiers",
+        "addressLocality": "Le Grau-du-Roi",
+        "postalCode": "30240",
+        "addressRegion": "Gard",
+        "addressCountry": "FR"
+      },
+      "areaServed": [
         {
-          "@type": ["Organization", "LocalBusiness"],
-          "@id": "https://geoclic.fr/#organization",
-          "name": "GéoClic Suite",
-          "alternateName": "GéoClic Suite – Logiciel Smart City Collectivités",
-          "url": "https://geoclic.fr",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://geoclic.fr/screenshots/logo.png"
-          },
-          "image": "https://geoclic.fr/screenshots/logo.png",
-          "description": "Éditeur de logiciels Smart City pour les collectivités territoriales françaises : signalement citoyen, SIG cartographie, gestion patrimoine communal, application mobile mairie, gestion agents terrain. Hérault, Gard, Occitanie. RGPD, hébergement souverain France.",
-          "email": "contact@geoclic.ovh",
-          "telephone": "+33756132665",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "184 rue des Merisiers",
-            "addressLocality": "Le Grau-du-Roi",
-            "postalCode": "30240",
-            "addressRegion": "Gard",
-            "addressCountry": "FR"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 43.5365,
-            "longitude": 4.1391
-          },
-          "areaServed": [
-            { "@type": "AdministrativeArea", "name": "Occitanie" },
-            { "@type": "State", "name": "Hérault" },
-            { "@type": "State", "name": "Gard" },
-            { "@type": "Country", "name": "France" }
-          ],
-          "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "09:00",
-            "closes": "18:00"
-          },
-          "priceRange": "199€ – 799€/mois",
-          "sameAs": [
-            "https://www.linkedin.com/in/fr%C3%A9d%C3%A9ric-lopez-9435543b9"
-          ],
-          "knowsLanguage": "fr"
+          "@type": "AdministrativeArea",
+          "name": "Occitanie"
         },
         {
-          "@type": "SoftwareApplication",
-          "@id": "https://geoclic.fr/#software",
-          "name": "GéoClic Suite",
-          "applicationCategory": "BusinessApplication",
-          "applicationSubCategory": "Logiciel de gestion pour collectivités territoriales",
-          "operatingSystem": "Web, Android, iOS (PWA)",
-          "description": "Suite logicielle tout-en-un pour les collectivités territoriales : portail citoyen, SIG cartographique, gestion des signalements, relevé terrain mobile, app communication citoyenne. 8 applications intégrées.",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "Essentiel",
-              "description": "Communes de moins de 1 000 habitants",
-              "price": "199",
-              "priceCurrency": "EUR",
-              "priceValidUntil": "2027-12-31",
-              "availability": "https://schema.org/InStock"
-            },
-            {
-              "@type": "Offer",
-              "name": "Standard",
-              "description": "Communes de 1 000 à 3 500 habitants",
-              "price": "299",
-              "priceCurrency": "EUR",
-              "priceValidUntil": "2027-12-31",
-              "availability": "https://schema.org/InStock"
-            },
-            {
-              "@type": "Offer",
-              "name": "Premium",
-              "description": "Communes de 3 500 à 10 000 habitants",
-              "price": "449",
-              "priceCurrency": "EUR",
-              "priceValidUntil": "2027-12-31",
-              "availability": "https://schema.org/InStock"
-            },
-            {
-              "@type": "Offer",
-              "name": "Métropole",
-              "description": "Communes de 10 000 à 25 000 habitants",
-              "price": "649",
-              "priceCurrency": "EUR",
-              "priceValidUntil": "2027-12-31",
-              "availability": "https://schema.org/InStock"
-            },
-            {
-              "@type": "Offer",
-              "name": "Suite + IA inclus",
-              "description": "GéoClic Suite + Widget IA municipal pour communes de 3 500 à 25 000 habitants. Économie de 50 €/mois vs Suite + Widget IA séparément.",
-              "price": "499",
-              "priceCurrency": "EUR",
-              "priceValidUntil": "2027-12-31",
-              "availability": "https://schema.org/InStock"
-            }
-          ],
-          "featureList": [
-            "Portail citoyen pour signalements",
-            "SIG cartographique patrimoine communal",
-            "Gestion des demandes citoyennes",
-            "Application terrain mobile PWA",
-            "Back-office demandes avec tchat",
-            "Dashboard dirigeant avec statistiques",
-            "Application communication citoyenne",
-            "Utilisateurs illimités sans surcoût"
-          ],
-          "screenshot": "https://geoclic.fr/screenshots/sig-web.png",
-          "provider": {
-            "@id": "https://geoclic.fr/#organization"
-          },
-          "knowsAbout": [
-            "smart city",
-            "ville intelligente",
-            "signalement citoyen",
-            "SIG cartographie",
-            "géomatique",
-            "patrimoine communal",
-            "collectivités territoriales",
-            "application mobile mairie",
-            "portail citoyen",
-            "logiciel mairie",
-            "gestion voirie",
-            "espaces verts",
-            "mobilier urbain",
-            "éclairage public",
-            "intercommunalité",
-            "tableau de bord élu",
-            "agents de terrain",
-            "téléservices",
-            "e-administration",
-            "RGPD",
-            "hébergement souverain"
-          ]
+          "@type": "State",
+          "name": "Hérault"
         },
         {
-          "@type": "WebSite",
-          "@id": "https://geoclic.fr/#website",
-          "name": "GéoClic Suite",
-          "url": "https://geoclic.fr",
-          "publisher": {
-            "@id": "https://geoclic.fr/#organization"
-          },
-          "inLanguage": "fr"
+          "@type": "State",
+          "name": "Gard"
         },
         {
-          "@type": "WebPage",
-          "@id": "https://geoclic.fr/",
-          "url": "https://geoclic.fr/",
-          "name": "GéoClic Suite - Logiciel gestion collectivités territoriales",
-          "description": "La solution tout-en-un pour les communes : portail citoyen, SIG patrimoine, gestion des signalements, app terrain mobile.",
-          "isPartOf": {
-            "@id": "https://geoclic.fr/#website"
+          "@type": "Country",
+          "name": "France"
+        }
+      ],
+      "priceRange": "199€ – 649€/mois",
+      "legalName": "Frédéric Lopez, GéoClic Suite",
+      "disambiguatingDescription": "GéoClic Collectivités est la plateforme logicielle pour communes et intercommunalités éditée par GéoClic Suite.",
+      "founder": {
+        "@id": "https://geoclic.fr/a-propos-geoclic.html#frederic-lopez"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "RCS Nîmes",
+        "value": "104 096 177"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://geoclic.fr/a-propos-geoclic.html#frederic-lopez",
+      "name": "Frédéric Lopez",
+      "jobTitle": "Responsable de services techniques et fondateur de GéoClic Suite",
+      "url": "https://geoclic.fr/a-propos-geoclic.html#frederic-lopez",
+      "worksFor": {
+        "@id": "https://geoclic.fr/#organization"
+      },
+      "knowsAbout": [
+        "collectivités territoriales",
+        "services municipaux",
+        "services techniques",
+        "gestion des interventions",
+        "outils numériques pour collectivités"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://geoclic.fr/#software",
+      "name": "GéoClic Collectivités",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Logiciel de gestion pour collectivités territoriales",
+      "operatingSystem": "Web, Android, iOS (PWA)",
+      "description": "Logiciel de ville intelligente et plateforme tout-en-un pour communes et intercommunalités : portail citoyen, SIG cartographique, gestion des signalements, relevé terrain mobile, app citoyenne, assistant IA, sondages QCM, GéoClic Alerte et module conformité réglementaire.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Essentiel",
+          "description": "Communes de moins de 1 000 habitants",
+          "price": "199",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Standard",
+          "description": "Communes de 1 000 à 3 500 habitants",
+          "price": "299",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Premium",
+          "description": "Communes de 3 500 à 10 000 habitants",
+          "price": "449",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Métropole",
+          "description": "Communes de 10 000 à 25 000 habitants",
+          "price": "649",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      ],
+      "featureList": [
+        "Portail citoyen pour signalements géolocalisés",
+        "Gestion des demandes et requêtes citoyennes",
+        "SIG cartographique du patrimoine communal",
+        "Application terrain mobile PWA pour agents municipaux",
+        "Back-office mairie avec affectation et suivi des interventions",
+        "Application citoyenne GéoClic City",
+        "Assistant IA municipal multilingue",
+        "Sondages citoyens QCM anonymes",
+        "Module Expert Conformité réglementaire",
+        "GéoClic Alerte pour commerces et accueils municipaux"
+      ],
+      "screenshot": "https://geoclic.fr/screenshots/dashboard.png",
+      "provider": {
+        "@id": "https://geoclic.fr/#organization"
+      },
+      "knowsAbout": [
+        "logiciel commune",
+        "logiciel mairie",
+        "ville intelligente",
+        "signalement citoyen",
+        "portail citoyen",
+        "gestion relation citoyenne",
+        "gestion des requêtes citoyennes",
+        "SIG cartographie",
+        "patrimoine communal",
+        "collectivités territoriales",
+        "application mobile mairie",
+        "agents de terrain",
+        "gestion voirie",
+        "éclairage public",
+        "espaces verts",
+        "mobilier urbain",
+        "intercommunalité",
+        "tableau de bord élu",
+        "RGPD",
+        "données hébergées en France"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://geoclic.fr/#website",
+      "name": "GéoClic Collectivités",
+      "url": "https://geoclic.fr",
+      "publisher": {
+        "@id": "https://geoclic.fr/#organization"
+      },
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://geoclic.fr/",
+      "url": "https://geoclic.fr/",
+      "name": "GéoClic Collectivités - Logiciel de ville intelligente, portail citoyen, SIG et gestion technique",
+      "description": "La solution tout-en-un pour communes et intercommunalités : logiciel de ville intelligente, portail citoyen, SIG communal, signalements citoyens, gestion technique, application terrain mobile, IA municipale et conformité réglementaire.",
+      "isPartOf": {
+        "@id": "https://geoclic.fr/#website"
+      },
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://geoclic.fr/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "GéoClic est-il un logiciel de gestion de commune ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. GéoClic centralise les signalements citoyens, les demandes internes, les interventions terrain, la cartographie SIG, l'application citoyenne, l'IA municipale et le suivi de conformité."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le tarif dépend-il de la taille de la commune ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Les formules GéoClic Collectivités sont liées à la strate de population de la commune, avec utilisateurs illimités et applications incluses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les données sont-elles hébergées en France ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le site présente GéoClic comme une solution avec données hébergées en France, adaptée aux besoins des communes et intercommunalités."
           }
         }
       ]
     }
-    </script>
-    <style>
-        :root {
-            --primary: #1565C0;
-            --primary-dark: #0D47A1;
-            --primary-light: #1976D2;
-            --secondary: #37474F;
-            --accent: #FF6F00;
-            --success: #2E7D32;
-            --background: #FAFAFA;
-            --surface: #FFFFFF;
-            --text: #212121;
-            --text-light: #757575;
-            --border: #E0E0E0;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--background);
-        }
-
-        /* Navigation */
-        nav {
-            background: var(--surface);
-            padding: 15px 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.5em;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .logo img { height: 40px; width: auto; }
-        .logo span { color: var(--secondary); }
-
-        .nav-links { display: flex; gap: 30px; align-items: center; }
-        .nav-links a { color: var(--secondary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--primary); }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            cursor: pointer;
-            border: none;
-            font-size: 1em;
-        }
-
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-primary:hover { background: var(--primary-dark); }
-        .btn-outline { background: transparent; border: 2px solid var(--secondary); color: var(--secondary); }
-        .btn-outline:hover { background: var(--secondary); color: white; }
-        .btn-accent { background: var(--accent); color: white; }
-        .btn-accent:hover { background: #E65100; }
-        .btn-large { padding: 15px 40px; font-size: 1.1em; }
-
-        /* Hero - layout texte gauche / devices droite */
-        .hero {
-            background: linear-gradient(180deg, #EDF2F7 0%, #FAFAFA 100%);
-            padding: 110px 20px 50px;
-        }
-
-        .hero-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .hero-text .badge {
-            display: inline-block;
-            font-size: 0.85em;
-            color: var(--secondary);
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-
-        .hero-text h1 {
-            font-size: 2.6em;
-            font-weight: 800;
-            line-height: 1.15;
-            color: var(--secondary);
-            margin-bottom: 20px;
-        }
-
-        .hero-text .subtitle {
-            font-size: 1.1em;
-            color: var(--text-light);
-            margin-bottom: 30px;
-            line-height: 1.7;
-        }
-
-        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
-
-        /* Device mockups */
-        .hero-devices {
-            position: relative;
-            min-height: 380px;
-        }
-
-        /* Laptop mockup */
-        .device-laptop {
-            position: relative;
-            width: 100%;
-            max-width: 520px;
-            margin-left: auto;
-        }
-
-        .laptop-screen {
-            background: #1a1a2e;
-            border-radius: 8px 8px 0 0;
-            padding: 6px 6px 0;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
-        }
-
-        .laptop-screen img {
-            width: 100%;
-            border-radius: 4px 4px 0 0;
-            display: block;
-        }
-
-        .laptop-base {
-            background: linear-gradient(180deg, #d4d4d8, #c0c0c4);
-            height: 14px;
-            border-radius: 0 0 8px 8px;
-            position: relative;
-        }
-
-        .laptop-base::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: #b0b0b4;
-            border-radius: 0 0 4px 4px;
-        }
-
-        /* Phone mockup */
-        .device-phone {
-            position: absolute;
-            bottom: -10px;
-            right: -15px;
-            width: 130px;
-            z-index: 10;
-        }
-
-        .phone-frame {
-            background: #1a1a2e;
-            border-radius: 18px;
-            padding: 8px 5px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-
-        .phone-frame img {
-            width: 100%;
-            border-radius: 12px;
-            display: block;
-        }
-
-        /* Barre stats + navigation ancres */
-        .anchor-bar {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 0;
-        }
-
-        .anchor-bar-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .stats-row {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            padding: 20px 20px 0;
-            flex-wrap: wrap;
-        }
-
-        .stat-item { text-align: center; }
-
-        .stat-number {
-            font-size: 1.8em;
-            font-weight: 700;
-            color: var(--primary);
-            line-height: 1;
-        }
-
-        .stat-label {
-            font-size: 0.8em;
-            color: var(--text-light);
-            margin-top: 2px;
-        }
-
-        .nav-anchors {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            padding: 15px 20px 18px;
-            flex-wrap: wrap;
-        }
-
-        .nav-anchor {
-            display: inline-block;
-            padding: 8px 20px;
-            background: #E3F2FD;
-            color: var(--primary);
-            border-radius: 20px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9em;
-            transition: all 0.3s;
-        }
-
-        .nav-anchor:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Hero SIG - texte gauche / devices droite */
-        .hero-sig {
-            background: linear-gradient(180deg, #FAFAFA 0%, #EDF2F7 100%);
-            padding: 60px 20px;
-        }
-
-        .hero-sig-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .hero-sig-text h2 {
-            font-size: 2.2em;
-            font-weight: 800;
-            line-height: 1.15;
-            color: var(--secondary);
-            margin-bottom: 18px;
-        }
-
-        .hero-sig-text h2 span {
-            color: var(--text-light);
-            font-weight: 400;
-        }
-
-        .hero-sig-text .sig-desc {
-            font-size: 1.05em;
-            color: var(--text-light);
-            margin-bottom: 20px;
-            line-height: 1.7;
-        }
-
-        .hero-sig-text .sig-badge {
-            font-size: 0.85em;
-            color: var(--secondary);
-            font-weight: 500;
-        }
-
-        /* Desktop + Tablet mockup */
-        .sig-devices {
-            position: relative;
-            min-height: 320px;
-        }
-
-        .device-desktop {
-            position: relative;
-            width: 85%;
-        }
-
-        .desktop-screen {
-            background: #e8e8ec;
-            border-radius: 10px 10px 0 0;
-            padding: 8px 8px 0;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
-        }
-
-        .desktop-screen img {
-            width: 100%;
-            border-radius: 4px 4px 0 0;
-            display: block;
-        }
-
-        .desktop-stand {
-            width: 40%;
-            height: 30px;
-            margin: 0 auto;
-            background: linear-gradient(180deg, #d4d4d8, #c0c0c4);
-            clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
-        }
-
-        .desktop-base {
-            width: 55%;
-            height: 6px;
-            margin: 0 auto;
-            background: #b8b8bc;
-            border-radius: 0 0 4px 4px;
-        }
-
-        /* Tablet mockup */
-        .device-tablet {
-            position: absolute;
-            bottom: 10px;
-            right: 0;
-            width: 160px;
-            z-index: 10;
-        }
-
-        .tablet-frame {
-            background: #2a2a3e;
-            border-radius: 12px;
-            padding: 8px 6px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.18);
-        }
-
-        .tablet-frame img {
-            width: 100%;
-            border-radius: 6px;
-            display: block;
-        }
-
-        /* Sections */
-        .section { padding: 70px 20px; }
-        .section-container { max-width: 1100px; margin: 0 auto; }
-        .section-title { text-align: center; margin-bottom: 40px; }
-        .section-title h2 { font-size: 2em; color: var(--secondary); margin-bottom: 12px; }
-        .section-title p { color: var(--text-light); font-size: 1.05em; max-width: 700px; margin: 0 auto; }
-
-        /* 3 Piliers */
-        .pillars-section { background: var(--surface); }
-
-        .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .pillar-card {
-            background: var(--background);
-            border-radius: 12px;
-            padding: 30px 24px;
-            border: 2px solid var(--border);
-            transition: all 0.3s;
-        }
-
-        .pillar-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
-
-        .pillar-icon { font-size: 2.2em; margin-bottom: 12px; }
-        .pillar-card h3 { color: var(--primary); font-size: 1.2em; margin-bottom: 6px; }
-        .pillar-card .pillar-tagline { color: var(--accent); font-weight: 600; font-size: 0.85em; margin-bottom: 12px; }
-        .pillar-card p { color: var(--text-light); font-size: 0.9em; margin-bottom: 12px; }
-        .pillar-card ul { list-style: none; padding: 0; }
-        .pillar-card li { padding: 4px 0; color: var(--text); font-size: 0.88em; }
-        .pillar-card li::before { content: "\2713 "; color: var(--success); font-weight: bold; }
-
-        /* Cost comparison */
-        .cost-section { background: var(--secondary); color: white; }
-        .cost-section .section-title h2 { color: white; }
-        .cost-section .section-title p { color: rgba(255,255,255,0.8); }
-
-        .cost-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 35px;
-            align-items: center;
-            max-width: 950px;
-            margin: 0 auto;
-        }
-
-        .cost-card {
-            background: rgba(255,255,255,0.08);
-            border-radius: 12px;
-            padding: 28px;
-            text-align: center;
-        }
-
-        .cost-card h3 { margin-bottom: 12px; font-size: 1.05em; }
-        .cost-card .cost-line { padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.9em; display: flex; justify-content: space-between; }
-        .cost-card .cost-line:last-child { border-bottom: none; }
-        .cost-card .cost-total { margin-top: 12px; padding-top: 12px; border-top: 2px solid rgba(255,255,255,0.3); }
-        .cost-card .cost-total .amount { font-size: 1.7em; font-weight: 700; }
-
-        .cost-card.geoclic { background: rgba(46, 125, 50, 0.2); border: 2px solid rgba(46, 125, 50, 0.5); }
-        .cost-card.geoclic .cost-total .amount { color: #a4e400; }
-        .cost-card.others .cost-total .amount { color: #FF8A80; }
-
-        .cost-vs { font-size: 2em; font-weight: 700; opacity: 0.5; }
-
-        /* Advantages */
-        .advantages { background: var(--surface); }
-        .advantages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .advantage-item { display: flex; gap: 15px; align-items: flex-start; }
-        .advantage-icon { width: 48px; height: 48px; background: #E3F2FD; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4em; flex-shrink: 0; }
-        .advantage-item h3 { color: var(--secondary); font-size: 1em; margin-bottom: 4px; }
-        .advantage-item p { color: var(--text-light); font-size: 0.88em; }
-
-        /* Pricing preview */
-        .pricing-preview { background: #F5F7FA; }
-
-        .pricing-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 18px;
-            max-width: 1050px;
-            margin: 0 auto;
-        }
-
-        .pricing-card {
-            background: var(--surface);
-            border-radius: 12px;
-            padding: 24px 18px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-            border: 2px solid transparent;
-            transition: all 0.3s;
-        }
-
-        .pricing-card:hover { transform: translateY(-3px); }
-        .pricing-card.featured { border-color: var(--primary); position: relative; }
-        .pricing-card.featured::before { content: "Populaire"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.8em; font-weight: 600; }
-
-        .pricing-card h3 { color: var(--secondary); font-size: 1.05em; margin-bottom: 4px; }
-        .pricing-card .commune-size { color: var(--text-light); font-size: 0.78em; margin-bottom: 8px; }
-        .pricing-card .price { font-size: 2em; font-weight: 700; color: var(--primary); }
-        .pricing-card .price span { font-size: 0.35em; color: var(--text-light); font-weight: 400; }
-        .pricing-card .annual { color: var(--success); font-size: 0.78em; margin-top: 4px; }
-
-        /* CTA */
-        .cta-section {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            text-align: center;
-            padding: 60px 20px;
-        }
-        .cta-section h2 { font-size: 1.8em; margin-bottom: 12px; }
-        .cta-section p { font-size: 1.05em; opacity: 0.95; margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto; }
-
-        /* Footer */
-        footer {
-            background: var(--secondary);
-            color: white;
-            padding: 35px 20px 20px;
-        }
-
-        .footer-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
-        }
-
-        .footer-section h4 { margin-bottom: 12px; font-size: 1em; }
-        .footer-section ul { list-style: none; padding: 0; }
-        .footer-section li { margin-bottom: 7px; }
-        .footer-section a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; }
-        .footer-section a:hover { color: white; }
-        .footer-bottom { text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); font-size: 0.85em; }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .hero-grid { grid-template-columns: 1fr; text-align: center; }
-            .hero-buttons { justify-content: center; }
-            .hero-devices { min-height: 300px; max-width: 500px; margin: 0 auto; }
-            .device-phone { width: 100px; right: -5px; }
-            .hero-text h1 { font-size: 2em; }
-            .hero-sig-grid { grid-template-columns: 1fr; text-align: center; }
-            .hero-sig-text h2 { font-size: 1.8em; }
-            .sig-devices { max-width: 500px; margin: 0 auto; }
-            .device-tablet { width: 120px; }
-        }
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .pillars-grid { grid-template-columns: 1fr; }
-            .cost-grid { grid-template-columns: 1fr; }
-            .cost-vs { transform: rotate(90deg); }
-            .stats-row { gap: 25px; }
-            .stat-number { font-size: 1.4em; }
-            .pricing-cards { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 500px) {
-            .pricing-cards { grid-template-columns: 1fr; }
-            .stats-row { gap: 20px; }
-        }
-    </style>
-    <!-- Design moderne 2026 — overrides + animations -->
-    <link rel="stylesheet" href="style.css?v=2026.04">
-    <script src="animations.js?v=2026.04" defer></script>
+  ]
+}
+</script>
+<link href="style.css?v=2026.06-v15" rel="stylesheet"/>
+<link href="modern-home.css?v=2026.07-footer" rel="stylesheet"/>
+<script defer="" src="modern-home.js?v=2026.06-v3"></script>
 </head>
-<body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="logo"><img src="screenshots/logo.png" alt="GéoClic">GéoClic<span>Suite</span></a>
-            <div class="nav-links">
-                <a href="fonctionnalites.html">Fonctionnalités</a>
-                <a href="video.html">🎬 Vidéo</a>
-                <a href="comparatif.html">Comparatif</a>
-                <a href="tarifs.html">Tarifs</a>
-                <a href="demo-ia.html" style="color: var(--success); font-weight: 600;">🤖 Démo IA en direct</a>
-                <a href="creations-web.html" style="color: #FF6F00; font-weight: 600;">🌐 Sites &amp; Apps</a>
-                <a href="contact.html" class="btn btn-primary">Demander une démo</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-grid">
-            <div class="hero-text">
-                <div class="badge">Technologie souveraine &amp; Hébergement certifié France</div>
-                <h1>Une ville mieux gérée, des citoyens écoutés.</h1>
-                <p class="subtitle">GéoClic réunit le signalement citoyen et la gestion technique dans une seule interface. Pour une fraction du prix des solutions séparées.</p>
-            </div>
-
-            <div class="hero-devices">
-                <div class="device-laptop">
-                    <div class="laptop-screen">
-                        <img src="screenshots/dashboard.png" alt="Dashboard GéoClic - Tableau de bord des demandes citoyennes">
-                    </div>
-                    <div class="laptop-base"></div>
-                </div>
-                <div class="device-phone">
-                    <div class="phone-frame">
-                        <img src="screenshots/portail.png" alt="Portail citoyen GéoClic sur mobile">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hero SIG - Patrimoine -->
-    <section class="hero-sig">
-        <div class="hero-sig-grid">
-            <div class="hero-sig-text">
-                <h2>Maîtrisez votre patrimoine communal,<br><span>du bureau au terrain.</span></h2>
-                <p class="sig-desc">Fini les fichiers Excel dispersés et les plans papier. Centralisez la gestion de votre voirie, de votre mobilier urbain et de vos espaces verts sur une carte unique, toujours à jour.</p>
-                <div class="sig-badge">Données hébergées en France, sur votre serveur dédié</div>
-            </div>
-
-            <div class="sig-devices">
-                <div class="device-desktop">
-                    <div class="desktop-screen">
-                        <img src="screenshots/sig-web.png" alt="SIG Web GéoClic - Cartographie du patrimoine communal">
-                    </div>
-                    <div class="desktop-stand"></div>
-                    <div class="desktop-base"></div>
-                </div>
-                <div class="device-tablet">
-                    <div class="tablet-frame">
-                        <img src="screenshots/mobile-pwa.png" alt="Relevé terrain mobile GéoClic - Inventaire sur smartphone">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== Hero City — Communication citoyenne ====== -->
-    <section class="hero-city" id="city-hero">
-        <div class="hero-city-grid">
-            <div class="hero-city-text">
-                <div class="badge-nouveau">✨ GéoClic City — Nouveautés 2026</div>
-                <h2>L'app de votre commune, <span>dans la poche de vos citoyens.</span></h2>
-                <p class="city-desc">Une app mobile personnalisée à vos couleurs : actualités, agenda, signalements, notifications ciblées, sondages anonymes, <strong>assistant IA multilingue 24/7</strong> et <strong>bouton urgence Police municipale</strong>. Vos citoyens ouvrent l'app, ils savent tout ce qui se passe dans leur ville.</p>
-
-                <ul class="hero-city-features">
-                    <li>Notifications push par quartier</li>
-                    <li>Actualités &amp; agenda communal</li>
-                    <li>Sondages citoyens QCM anonymes</li>
-                    <li>Assistant IA multilingue (6 langues)</li>
-                    <li>Bouton urgence Police municipale</li>
-                    <li>Tuiles personnalisables</li>
-                    <li>Météo temps réel</li>
-                    <li>PWA + App native iOS/Android</li>
-                </ul>
-
-                <div class="hero-city-quickbadges">
-                    <a href="#innovations" class="quick-badge ia"><span class="qb-icon">🤖</span> Assistant IA inclus</a>
-                    <a href="#innovations" class="quick-badge poll"><span class="qb-icon">🗳️</span> Sondages RGPD</a>
-                    <a href="contact.html" class="quick-badge"><span class="qb-icon">📱</span> Voir une démo</a>
-                </div>
-            </div>
-
-            <div class="city-phone-stage">
-                <div class="city-phone">
-                    <div class="city-phone-frame">
-                        <img src="screenshots/city_pwa.png" alt="GéoClic City — App mobile citoyenne avec notifications, sondages et assistant IA">
-                    </div>
-                </div>
-                <div class="city-callout callout-notif">
-                    <span class="callout-dot"></span>
-                    Notifications push ciblées
-                </div>
-                <div class="city-callout callout-poll">
-                    <span class="callout-dot"></span>
-                    Sondages anonymes RGPD
-                </div>
-                <div class="city-callout callout-ai">
-                    <span class="callout-dot"></span>
-                    Assistant IA multilingue 24/7
-                </div>
-                <div class="city-callout callout-tiles">
-                    <span class="callout-dot"></span>
-                    Tuiles personnalisables
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA buttons centrés -->
-    <section style="text-align: center; padding: 35px 20px 25px; background: var(--background);">
-        <div class="hero-buttons" style="justify-content: center;">
-            <a href="contact.html" class="btn btn-accent btn-large">Voir une démo live</a>
-            <a href="comparatif.html" class="btn btn-outline">Comparer les tarifs</a>
-        </div>
-    </section>
-
-    <!-- ═══ NOUVEAU : Bannière Widget IA municipal ═══ -->
-    <section style="background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%); color: white; padding: 50px 20px; text-align: center; position: relative; overflow: hidden;">
-        <div style="max-width: 1100px; margin: 0 auto; position: relative; z-index: 2;">
-            <div style="display: inline-block; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.3);">
-                🚀 NOUVEAU — Conçu pour les DSI débordées
-            </div>
-            <h2 style="font-size: 2em; margin-bottom: 15px; line-height: 1.2;">
-                L'assistant IA municipal pour le site officiel de votre commune
-            </h2>
-            <p style="font-size: 1.1em; opacity: 0.95; max-width: 800px; margin: 0 auto 30px; line-height: 1.5;">
-                Aucune infrastructure à provisionner, aucun modèle IA à entraîner, aucune politique
-                RGPD à rédiger : <strong>notre équipe a fait le travail complexe en amont</strong>.
-                Votre webmaster intègre l'IA en quelques minutes via un snippet HTML prêt à l'emploi.
-                Vos équipes IT restent concentrées sur leurs vrais sujets. À partir de <strong>49&nbsp;€/mois HT</strong>.
-            </p>
-            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-                <a href="demo-ia.html" style="background: white; color: #1565C0; padding: 14px 30px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 1em; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-                    🤖 Tester l'IA en direct (sans inscription)
-                </a>
-                <a href="tarifs-ia.html" style="background: rgba(255,255,255,0.15); color: white; padding: 14px 30px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 1em; border: 1.5px solid rgba(255,255,255,0.5); display: inline-block;">
-                    Voir les tarifs Widget IA →
-                </a>
-            </div>
-            <p style="margin-top: 24px; font-size: 0.85em; opacity: 0.85;">
-                <strong>18 mois d'ingénierie</strong> derrière cette simplicité
-                <span style="margin: 0 12px;">•</span>
-                <strong>Inclus à -50%</strong> pour les clients GéoClic Suite
-                <span style="margin: 0 12px;">•</span>
-                Sans engagement
-            </p>
-        </div>
-    </section>
-
-    <!-- Barre chiffres chocs + navigation ancres -->
-    <section class="anchor-bar">
-        <div class="anchor-bar-inner">
-            <div class="stats-row">
-                <div class="stat-item">
-                    <div class="stat-number">8</div>
-                    <div class="stat-label">applications int&eacute;gr&eacute;es</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">0 &euro;</div>
-                    <div class="stat-label">par utilisateur</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">-80%</div>
-                    <div class="stat-label">vs solutions séparées</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">hébergé en France</div>
-                </div>
-            </div>
-            <div class="nav-anchors">
-                <a href="#piliers" class="nav-anchor">Les 3 piliers</a>
-                <a href="#couts" class="nav-anchor">Coût réel comparé</a>
-                <a href="#avantages" class="nav-anchor">Pourquoi GéoClic</a>
-                <a href="#tarifs" class="nav-anchor">Tarifs</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3 Piliers -->
-    <section class="section pillars-section" id="piliers">
-        <div class="section-container">
-            <div class="section-title">
-                <h2>Une seule solution, quatre dimensions</h2>
-                <p>Participation citoyenne, communication communale, gestion du patrimoine et pilotage terrain dans un &eacute;cosyst&egrave;me unifi&eacute;.</p>
-            </div>
-
-            <div class="pillars-grid">
-                <div class="pillar-card">
-                    <div class="pillar-icon">🏛️</div>
-                    <h3>Participation citoyenne</h3>
-                    <div class="pillar-tagline">Le citoyen devient acteur de sa commune</div>
-                    <p>Vos administrés signalent un nid-de-poule, un lampadaire en panne ou un dépôt sauvage en quelques clics. Ils suivent le traitement en temps réel.</p>
-                    <ul>
-                        <li>Portail public aux couleurs de la ville</li>
-                        <li>Signalement géolocalisé avec photos</li>
-                        <li>Suivi transparent pour le citoyen</li>
-                        <li>Notifications email automatiques</li>
-                        <li>Carte interactive des signalements</li>
-                    </ul>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">🗺️</div>
-                    <h3>SIG et relevé terrain</h3>
-                    <div class="pillar-tagline">Autonome, sans prestataire externe</div>
-                    <p>Inventoriez votre patrimoine (mobilier urbain, voirie, espaces verts, réseaux) directement depuis le terrain avec un smartphone. Les données s'affichent sur votre SIG en temps réel.</p>
-                    <ul>
-                        <li>SIG Web avec fonds IGN (Plan, Ortho, Cadastre)</li>
-                        <li>Relevé terrain mobile hors-ligne (PWA)</li>
-                        <li>Champs dynamiques conditionnels</li>
-                        <li>Import Shapefile, GeoJSON, CSV</li>
-                        <li>Zones hiérarchiques (Commune &gt; Quartier &gt; Secteur)</li>
-                    </ul>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">📊</div>
-                    <h3>Pilotage et interventions</h3>
-                    <div class="pillar-tagline">Des résultats concrets pour les élus</div>
-                    <p>Affectez les demandes aux bons services, planifiez les interventions, communiquez avec le terrain par tchat interne. Le dashboard donne les chiffres pour piloter et rendre compte.</p>
-                    <ul>
-                        <li>Back-office de gestion des demandes</li>
-                        <li>Affectation aux services et agents</li>
-                        <li>Planification d'interventions terrain</li>
-                        <li>Tchat interne back-office / terrain</li>
-                        <li>Dashboard dirigeant avec KPI</li>
-                    </ul>
-                </div>
-                <div class="pillar-card">
-                    <div class="pillar-icon">📱</div>
-                    <h3>Communication citoyenne</h3>
-                    <div class="pillar-tagline">L'app de votre commune dans la poche</div>
-                    <p>Informez vos habitants en temps r&eacute;el : actualit&eacute;s, agenda, alertes push cibl&eacute;es par quartier. L'application mobile personnalis&eacute;e aux couleurs de votre commune.</p>
-                    <ul>
-                        <li>App mobile personnalisable (G&eacute;oClic City)</li>
-                        <li>Actualit&eacute;s et agenda communal</li>
-                        <li>Notifications push cibl&eacute;es par quartier</li>
-                        <li>Tuiles de navigation personnalisables</li>
-                        <li>M&eacute;t&eacute;o temps r&eacute;el de la commune</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== Innovations 2026 ====== -->
-    <section class="innovations-section" id="innovations">
-        <div class="innovations-container">
-            <div class="innovations-header">
-                <div class="innovations-badge">✨ Nouveautés 2026</div>
-                <h2>L'intelligence au service de votre commune</h2>
-                <p>Nos dernières innovations transforment la relation citoyen-collectivité et la gestion du patrimoine. Disponibles dans votre formule, sans surcoût.</p>
-            </div>
-
-            <div class="innovations-grid">
-                <!-- Assistant IA -->
-                <article class="innovation-card ia">
-                    <div class="innovation-icon">🤖</div>
-                    <span class="innovation-tag">Nouveau</span>
-                    <h3>Assistant IA municipal</h3>
-                    <p>Un chatbot 24/7 dans votre app citoyenne. Il apprend de votre site web et répond aux questions des habitants : horaires, démarches, événements.</p>
-                    <ul class="innovation-details">
-                        <li>IA Mistral souveraine française</li>
-                        <li>Crawl auto du site de la mairie</li>
-                        <li>Démarches administratives nationales</li>
-                        <li>Sources cliquables sur chaque réponse</li>
-                    </ul>
-                </article>
-
-                <!-- Multilingue (Phase 38d) -->
-                <article class="innovation-card multilingue">
-                    <div class="innovation-icon">🌍</div>
-                    <span class="innovation-tag">Nouveau · IA</span>
-                    <h3>Assistant IA multilingue</h3>
-                    <p>L'assistant Géo répond automatiquement dans la langue du citoyen. Touristes, expatriés, nouveaux arrivants : tout le monde est à l'aise.</p>
-                    <ul class="innovation-details">
-                        <li>🇫🇷 Français · 🇬🇧 English · 🇩🇪 Deutsch</li>
-                        <li>🇮🇹 Italiano · 🇪🇸 Español · 🇳🇱 Nederlands</li>
-                        <li>Détection auto ou choix manuel (drapeaux)</li>
-                        <li>Démarches admin avec disclaimer légal</li>
-                    </ul>
-                </article>
-
-                <!-- Bouton Urgence Police municipale (Phase 38e) -->
-                <article class="innovation-card urgence">
-                    <div class="innovation-icon">🚨</div>
-                    <span class="innovation-tag">Nouveau · Sécurité</span>
-                    <h3>Bouton Urgence Police municipale</h3>
-                    <p>Un bouton rouge sur l'accueil de l'app. Au 1<sup>er</sup> tap : géolocalisation + lecture vocale de votre adresse pour la communiquer aux secours. Au 2<sup>e</sup> tap : appel de la Police municipale. Pensé pour être utilisable en situation de stress.</p>
-                    <ul class="innovation-details">
-                        <li>Géolocalisation automatique à l'ouverture</li>
-                        <li>Lecture vocale de l'adresse (utile sous stress)</li>
-                        <li>Numéro Police municipale configurable</li>
-                        <li>Désactivable par le citoyen depuis le menu</li>
-                    </ul>
-                </article>
-
-                <!-- Sondages citoyens -->
-                <article class="innovation-card sondage">
-                    <div class="innovation-icon">🗳️</div>
-                    <span class="innovation-tag">Nouveau</span>
-                    <h3>Sondages citoyens QCM</h3>
-                    <p>Consultez vos administrés en quelques clics. Création en 2 minutes, vote 100 % anonyme, ciblage par quartier.</p>
-                    <ul class="innovation-details">
-                        <li>Anonymat garanti (RGPD natif)</li>
-                        <li>Notification push à la publication</li>
-                        <li>Résultats temps réel + export CSV</li>
-                        <li>Ciblage géographique par zone</li>
-                    </ul>
-                </article>
-
-                <!-- Points chauds patrimoine -->
-                <article class="innovation-card hotspot">
-                    <div class="innovation-icon">🔥</div>
-                    <span class="innovation-tag">Nouveau</span>
-                    <h3>Points chauds patrimoine</h3>
-                    <p>Identifiez en un coup d'œil les équipements qui posent le plus de problèmes. Halos colorés sur la carte, dashboard Top N, vue heatmap.</p>
-                    <ul class="innovation-details">
-                        <li>Score pondéré par priorité</li>
-                        <li>Halos sur points / lignes / zones</li>
-                        <li>Distinction réparation / remplacement</li>
-                        <li>Historique d'actions par équipement</li>
-                    </ul>
-                </article>
-
-                <!-- Mode papier -->
-                <article class="innovation-card papier">
-                    <div class="innovation-icon">📋</div>
-                    <span class="innovation-tag">Nouveau</span>
-                    <h3>Mode papier intervention</h3>
-                    <p>Pour les communes qui n'équipent pas leurs agents en smartphones. Imprimez une fiche PDF, l'agent la remplit, le chef saisit le compte-rendu en 1 clic.</p>
-                    <ul class="innovation-details">
-                        <li>Fiche A4 prête à imprimer</li>
-                        <li>Photo + description + zones vierges</li>
-                        <li>Saisie compte-rendu rapide</li>
-                        <li>Mixte papier / PWA possible</li>
-                    </ul>
-                </article>
-            </div>
-
-            <p style="text-align: center; margin-top: 30px; color: var(--text-light); font-size: 0.95em;">
-                Toutes ces fonctionnalités sont incluses, quelle que soit votre formule. <a href="contact.html" style="color: var(--primary); font-weight: 600;">Demander une démo →</a>
-            </p>
-        </div>
-    </section>
-
-    <!-- Co&ucirc;t r&eacute;el compar&eacute; -->
-    <section class="section cost-section" id="couts">
-        <div class="section-container">
-            <div class="section-title">
-                <h2>Le vrai coût des solutions séparées</h2>
-                <p>Pour couvrir les m&ecirc;mes besoins que G&eacute;oClic, il faut aujourd'hui empiler 3 &agrave; 4 contrats distincts.</p>
-            </div>
-
-            <div class="cost-grid">
-                <div class="cost-card others">
-                    <h3>Solutions séparées (coût annuel)</h3>
-                    <div class="cost-line"><span>App signalements citoyens</span> <span>3 000 - 5 000 &euro;</span></div>
-                    <div class="cost-line"><span>Relev&eacute; terrain + app communication</span> <span>6 000 &euro; + install.</span></div>
-                    <div class="cost-line"><span>Logiciel SIG patrimoine</span> <span>3 000 - 8 000 &euro;</span></div>
-                    <div class="cost-total">
-                        <div style="opacity: 0.7; font-size: 0.85em;">Total annuel estimé</div>
-                        <div class="amount">12 000 - 22 000 &euro;</div>
-                        <div style="opacity: 0.6; font-size: 0.8em; margin-top: 5px;">3 contrats, 3 interlocuteurs, données cloisonnées</div>
-                    </div>
-                </div>
-
-                <div class="cost-vs">VS</div>
-
-                <div class="cost-card geoclic">
-                    <h3>GéoClic Suite (coût annuel)</h3>
-                    <div class="cost-line"><span>SIG + Signalements + Terrain + City</span> <span>Tout inclus</span></div>
-                    <div class="cost-line"><span>8 applications int&eacute;gr&eacute;es</span> <span>Tout inclus</span></div>
-                    <div class="cost-line"><span>Utilisateurs illimités</span> <span>Tout inclus</span></div>
-                    <div class="cost-total">
-                        <div style="opacity: 0.7; font-size: 0.85em;">À partir de</div>
-                        <div class="amount">1 990 &euro; / an*</div>
-                        <div style="opacity: 0.6; font-size: 0.8em; margin-top: 5px;">1 contrat, 1 interlocuteur, données interconnectées</div>
-                    </div>
-                </div>
-            </div>
-
-            <p style="text-align: center; margin-top: 25px; opacity: 0.7; font-size: 0.82em;">*Prix 1&egrave;re ann&eacute;e (2 mois offerts). Estimations concurrents bas&eacute;es sur les tarifs publics (2025-2026).</p>
-        </div>
-    </section>
-
-    <!-- Module Conformité -->
-    <section class="section" id="conformite" style="background: linear-gradient(135deg, #E8EAF6 0%, #F3E5F5 100%);">
-        <div class="section-container">
-            <div class="section-title">
-                <span style="display: inline-block; background: #1a237e; color: white; padding: 5px 16px; border-radius: 16px; font-size: 0.8em; font-weight: 600; margin-bottom: 12px;">MODULE EXPERT</span>
-                <h2>Conformit&eacute; r&eacute;glementaire</h2>
-                <p>Suivi des contr&ocirc;les p&eacute;riodiques obligatoires de vos b&acirc;timents. IA fran&ccedil;aise + L&eacute;gifrance.</p>
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center;">
-                <div>
-                    <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 25px rgba(26,35,126,0.12);">
-                        <img src="screenshots/dashboard_conformite.png" alt="Dashboard conformit&eacute;" style="width: 100%; display: block;">
-                    </div>
-                </div>
-                <div>
-                    <h3 style="color: #1a237e; font-size: 1.4em; margin-bottom: 15px;">Le maire est p&eacute;nalement responsable</h3>
-                    <p style="color: #555; margin-bottom: 20px;">Un d&eacute;faut de contr&ocirc;le p&eacute;riodique dans un ERP engage la responsabilit&eacute; personnelle du maire. G&eacute;oClic Conformit&eacute; automatise le suivi pour ne rien oublier.</p>
-                    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
-                        <div style="display: flex; gap: 10px; align-items: start;"><span style="color: #1a237e; font-size: 1.3em;">&#x1F916;</span><div><strong>IA Mistral</strong> (fran&ccedil;aise) analyse vos rapports PDF en 30 secondes</div></div>
-                        <div style="display: flex; gap: 10px; align-items: start;"><span style="color: #1a237e; font-size: 1.3em;">&#x1F4DC;</span><div><strong>L&eacute;gifrance</strong> (API officielle de l'&Eacute;tat) pour une veille fiable</div></div>
-                        <div style="display: flex; gap: 10px; align-items: start;"><span style="color: #1a237e; font-size: 1.3em;">&#127467;&#127479;</span><div><strong>100% souverain</strong> : IA + donn&eacute;es + h&eacute;bergement en France</div></div>
-                    </div>
-                    <div style="display: flex; gap: 12px; align-items: center;">
-                        <span style="background: #1a237e; color: white; padding: 8px 20px; border-radius: 8px; font-size: 1.2em; font-weight: 700;">+99 &euro; <span style="font-size: 0.7em; font-weight: 400;">HT/mois</span></span>
-                        <a href="contact.html" class="btn btn-accent">Demander une d&eacute;mo</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Avantages -->
-    <section class="section advantages" id="avantages">
-        <div class="section-container">
-            <div class="section-title">
-                <h2>Pourquoi choisir GéoClic ?</h2>
-            </div>
-
-            <div class="advantages-grid">
-                <div class="advantage-item">
-                    <div class="advantage-icon">🏛️</div>
-                    <div>
-                        <h3>Argument politique fort</h3>
-                        <p>Le portail citoyen montre que votre commune est à l'écoute. Vos administrés deviennent acteurs, pas simples spectateurs.</p>
-                    </div>
-                </div>
-                <div class="advantage-item">
-                    <div class="advantage-icon">🗺️</div>
-                    <div>
-                        <h3>SIG et terrain intégrés</h3>
-                        <p>Le relev&eacute; mobile est inclus nativement dans chaque formule, avec mode hors-ligne.</p>
-                    </div>
-                </div>
-                <div class="advantage-item">
-                    <div class="advantage-icon">📦</div>
-                    <div>
-                        <h3>Tout-en-un, un seul tarif</h3>
-                        <p>8 applications incluses pour un prix unique. Modules experts en option. Pas de co&ucirc;t par utilisateur.</p>
-                    </div>
-                </div>
-                <div class="advantage-item">
-                    <div class="advantage-icon">🇫🇷</div>
-                    <div>
-                        <h3>100% français et souverain</h3>
-                        <p>Hébergement OVH en France, conforme RGPD, serveur dédié par collectivité.</p>
-                    </div>
-                </div>
-                <div class="advantage-item">
-                    <div class="advantage-icon">📱</div>
-                    <div>
-                        <h3>Aucun App Store requis</h3>
-                        <p>Applications PWA installables depuis le navigateur. Pas de frais Apple/Google, pas de gestion de flotte mobile.</p>
-                    </div>
-                </div>
-                <div class="advantage-item">
-                    <div class="advantage-icon">📊</div>
-                    <div>
-                        <h3>Des résultats à montrer</h3>
-                        <p>Dashboard avec KPI, délais de traitement, volume de signalements. Les chiffres pour le conseil municipal.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tarifs -->
-    <section class="section pricing-preview" id="tarifs">
-        <div class="section-container">
-            <div class="section-title">
-                <h2>Un tarif adapté à votre commune</h2>
-                <p>Tout inclus, utilisateurs illimités. Le prix varie uniquement selon la taille de votre collectivité.</p>
-            </div>
-
-            <div class="pricing-cards">
-                <div class="pricing-card">
-                    <h3>Essentiel</h3>
-                    <div class="commune-size">&lt; 1 000 hab.</div>
-                    <div class="price">199 &euro;<span> HT/mois</span></div>
-                    <div class="annual">soit 1 990 &euro; la 1&egrave;re ann&eacute;e</div>
-                </div>
-
-                <div class="pricing-card">
-                    <h3>Standard</h3>
-                    <div class="commune-size">1 000 - 3 500 hab.</div>
-                    <div class="price">299 &euro;<span> HT/mois</span></div>
-                    <div class="annual">soit 2 990 &euro; la 1&egrave;re ann&eacute;e</div>
-                </div>
-
-                <div class="pricing-card featured">
-                    <h3>Premium</h3>
-                    <div class="commune-size">3 500 - 10 000 hab.</div>
-                    <div class="price">449 &euro;<span> HT/mois</span></div>
-                    <div class="annual">soit 4 490 &euro; la 1&egrave;re ann&eacute;e</div>
-                </div>
-
-                <div class="pricing-card">
-                    <h3>M&eacute;tropole</h3>
-                    <div class="commune-size">10 000 - 25 000 hab.</div>
-                    <div class="price">649 &euro;<span> HT/mois</span></div>
-                    <div class="annual">soit 6 490 &euro; la 1&egrave;re ann&eacute;e</div>
-                </div>
-            </div>
-            <p style="text-align: center; margin-top: 22px;"><a href="tarifs.html" class="btn btn-primary">Voir le détail des tarifs</a></p>
-        </div>
-    </section>
-
-    <!-- Demo sandbox -->
-    <section class="section" id="demo" style="background: linear-gradient(135deg, #E8F5E9, #F1F8E9);">
-        <div class="section-container">
-            <div class="section-title">
-                <h2>Testez par vous-même</h2>
-                <p>Accédez à notre instance de démonstration pré-remplie avec des données fictives réalistes. Aucune inscription requise.</p>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 30px;">
-                <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
-                    <div style="font-size: 1.5em; margin-bottom: 8px;">🏛️</div>
-                    <h3 style="font-size: 1em; color: var(--secondary); margin-bottom: 4px;">Administration</h3>
-                    <p style="font-size: 0.85em; color: var(--text-light); margin-bottom: 10px;">Gérez les catégories, services, utilisateurs et paramètres.</p>
-                    <div style="font-size: 0.82em; color: var(--text-light); background: #F5F5F5; padding: 8px; border-radius: 6px;">
-                        <strong>admin@demo.geoclic.fr</strong><br>demo2026!
-                    </div>
-                </div>
-                <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
-                    <div style="font-size: 1.5em; margin-bottom: 8px;">📋</div>
-                    <h3 style="font-size: 1em; color: var(--secondary); margin-bottom: 4px;">Back-office demandes</h3>
-                    <p style="font-size: 0.85em; color: var(--text-light); margin-bottom: 10px;">Traitez les signalements, communiquez avec le terrain.</p>
-                    <div style="font-size: 0.82em; color: var(--text-light); background: #F5F5F5; padding: 8px; border-radius: 6px;">
-                        <strong>admin@demo.geoclic.fr</strong><br>demo2026!
-                    </div>
-                </div>
-                <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
-                    <div style="font-size: 1.5em; margin-bottom: 8px;">🔧</div>
-                    <h3 style="font-size: 1em; color: var(--secondary); margin-bottom: 4px;">Agent terrain</h3>
-                    <p style="font-size: 0.85em; color: var(--text-light); margin-bottom: 10px;">Prenez en charge les interventions sur le terrain.</p>
-                    <div style="font-size: 0.82em; color: var(--text-light); background: #F5F5F5; padding: 8px; border-radius: 6px;">
-                        <strong>voirie@demo.geoclic.fr</strong><br>demo2026!
-                    </div>
-                </div>
-            </div>
-
-            <p style="text-align: center; color: var(--text-light); font-size: 0.85em; margin-bottom: 20px;">12 signalements fictifs, 4 services municipaux, 15 catégories. Données autour de Montpellier.</p>
-            <div style="text-align: center;">
-                <a href="contact.html" class="btn btn-primary btn-large">Demander l'accès démo</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section" id="contact">
-        <h2>Prêt à transformer la relation avec vos administrés ?</h2>
-        <p>Démonstration personnalisée gratuite de 30 minutes. Nous vous montrerons GéoClic en action avec vos données.</p>
-        <a href="contact.html" class="btn btn-accent btn-large">Demander une démonstration gratuite</a>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <h4>GéoClic Suite</h4>
-                <p style="opacity: 0.8; font-size: 0.9em;">Solution française tout-en-un pour les collectivités : participation citoyenne, SIG et gestion terrain.</p>
-            </div>
-            <div class="footer-section">
-                <h4>Produit</h4>
-                <ul>
-                    <li><a href="fonctionnalites.html">Fonctionnalités</a></li>
-                    <li><a href="comparatif.html">Comparatif</a></li>
-                    <li><a href="tarifs.html">Tarifs</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Contact</h4>
-                <ul>
-                    <li><a href="mailto:contact@geoclic.ovh">contact@geoclic.ovh</a></li>
-                    <li><a href="tel:+33756132665">07 56 13 26 65</a></li>
-                    <li><a href="contact.html">Formulaire de contact</a></li>
-                    <li><a href="contact.html">Demander une démo</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 GéoClic Suite - Solution française pour les collectivités - <a href="mentions-legales.html" style="color: rgba(255,255,255,0.7);">Mentions légales</a> | <a href="contact.html" style="color: rgba(255,255,255,0.7);">Contact</a></p>
-            <p style="margin-top: 8px; font-size: 0.8em;"><a href="logiciel-gestion-commune.html" style="color: rgba(255,255,255,0.5);">Logiciel gestion commune</a> | <a href="logiciel-gestion-requetes-citoyennes.html" style="color: rgba(255,255,255,0.5);">Gestion requêtes citoyennes</a> | <a href="fonctionnalites.html" style="color: rgba(255,255,255,0.5);">Fonctionnalités</a> | <a href="comparatif.html" style="color: rgba(255,255,255,0.5);">Comparatif</a> | <a href="tarifs.html" style="color: rgba(255,255,255,0.5);">Tarifs</a></p>
-        </div>
-    </footer>
-
-    <!-- Widget Assistant IA GéoClic — assistant commercial pour prospects.
-         Indexé sur geoclic.fr/*.html, répond aux questions tarifs/fonctionnalités
-         des DST/élus visitant le site. Pour la démo IA citoyenne sur du vrai
-         contenu communal, voir la page dédiée /demo-ia.html. -->
-    <script src="https://geoclic.fr/api/city/assistant/widget.js"
-            data-tenant-id="c011ea00-0000-4000-8000-000000000002"></script>
+<body class="home-modern">
+<nav aria-label="Navigation principale" class="site-nav">
+<div class="nav-container">
+<a aria-label="Accueil GéoClic Collectivités" class="logo" href="index.html">
+<img alt="" height="40" src="screenshots/logo-nav.webp?v=2026.07-logo" width="40"/>
+<span class="brand-wordmark">GéoClic <strong>Collectivités</strong></span>
+</a>
+<button aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" type="button">☰</button>
+<div class="nav-links" id="main-menu">
+<a href="fonctionnalites.html">Fonctionnalités</a>
+<a href="video.html">Vidéos</a>
+<a href="demo.html">Démo</a>
+<a href="tarifs.html">Tarifs</a>
+<a href="#conformite">Conformité</a>
+<a href="securite-commerces/">Alerte</a>
+<a href="assistant-ia-mairie.html">Assistant IA</a>
+<a href="conseils-terrain.html">Ressources</a><a class="btn btn-primary" href="contact.html">Demander une démo</a>
+</div>
+</div>
+</nav>
+<main>
+<section class="modern-hero" id="accueil">
+<div class="hero-glow hero-glow-a"></div>
+<div class="hero-glow hero-glow-b"></div>
+<div class="modern-hero__inner">
+<div class="modern-hero__copy reveal-on-load">
+<p class="eyebrow">La plateforme numérique des communes et intercommunalités</p>
+<h1>L’outil numérique qui relie <span>citoyens, mairie et terrain</span></h1>
+<p class="hero-lead">Une commune plus proche de ses citoyens, des services plus efficaces au quotidien.</p>
+<p class="hero-text">GéoClic est le logiciel de ville intelligente pour communes et intercommunalités qui réunit portail citoyen, SIG communal, signalements citoyens et gestion des services techniques dans une seule interface, pour une fraction du prix des solutions séparées.</p>
+<div class="hero-actions">
+<a class="btn btn-primary btn-large" href="contact.html">Demander une démo <span aria-hidden="true">→</span></a>
+<a class="btn btn-soft btn-large" href="#modules">Voir les modules</a>
+<a class="btn btn-soft btn-large" href="video.html">Voir la vidéo</a>
+</div>
+<div aria-label="Bénéfices principaux" class="hero-mini-proof">
+<span>8 outils connectés</span>
+<span>0 € par utilisateur</span>
+<span>Données hébergées en France</span>
+</div>
+</div>
+<div aria-label="Aperçu animé du parcours GéoClic" class="hero-product">
+<div class="product-mockup product-dashboard">
+<div class="mockup-topbar"><span></span><span></span><span></span></div>
+<div class="mockup-body">
+<div class="dashboard-sidebar">
+<strong>GéoClic</strong>
+<span>Demandes</span>
+<span>Carte</span>
+<span>Agents</span>
+<span>Indicateurs</span>
+</div>
+<div class="dashboard-main">
+<div class="dashboard-head">
+<div>
+<small>Tableau de bord</small>
+<strong>Demandes citoyennes</strong>
+</div>
+<span class="status-pill status-live">En direct</span>
+</div>
+<div class="kpi-row">
+<div><strong>128</strong><span>Nouvelles</span></div>
+<div><strong>56</strong><span>En cours</span></div>
+<div><strong>243</strong><span>Traitées</span></div>
+</div>
+<div class="map-card">
+<img alt="Carte SIG GéoClic" height="1080" src="screenshots/sig-web.webp" width="1920"/>
+<span class="map-pin pin-one"></span>
+<span class="map-pin pin-two"></span>
+<span class="map-pin pin-three"></span>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="product-phone">
+<div class="phone-notch"></div>
+<div class="phone-screen phone-screen--image">
+<img alt="Aperçu de l'application citoyenne GéoClic City sur mobile" height="920" src="screenshots/hero-mobile-city.webp" width="568"/>
+</div>
+</div>
+<div aria-label="Animation du parcours GéoClic" class="hero-flow-steps">
+<div class="flow-card flow-card--citizen" data-flow-step="0">
+<span>1</span>
+<strong>Citoyen</strong>
+<p>Signalement envoyé</p>
+</div>
+<div class="flow-card flow-card--mairie" data-flow-step="1">
+<span>2</span>
+<strong>Mairie</strong>
+<p>Demande qualifiée</p>
+</div>
+<div class="flow-card flow-card--agent" data-flow-step="2">
+<span>3</span>
+<strong>Agent terrain</strong>
+<p>Intervention assignée</p>
+</div>
+<div class="flow-card flow-card--done" data-flow-step="3">
+<span>4</span>
+<strong>Élu / DST</strong>
+<p>Indicateurs à jour</p>
+</div>
+</div>
+</div>
+</div>
+<div class="internal-links"><a href="logiciel-grc-mairie.html">Logiciel de gestion de la relation citoyen (GRC)</a></div></section>
+<section aria-label="Chiffres clés GéoClic" class="proof-strip">
+<div class="proof-strip__inner">
+<div><span class="proof-icon">▦</span><strong>8 outils</strong><small>intégrées</small></div>
+<div><span class="proof-icon">👥</span><strong>0 €</strong><small>par utilisateur</small></div>
+<div><span class="proof-icon">🇫🇷</span><strong>Données</strong><small>hébergées en France</small></div>
+<div><span class="proof-icon">🚀</span><strong>Déploiement</strong><small>rapide</small></div>
+</div>
+</section>
+<section class="modern-section uses" id="usages">
+<div class="section-heading">
+<p class="eyebrow">Une lecture simple pour les élus et les services</p>
+<h2>4 usages essentiels, un seul outil pour la commune</h2>
+</div>
+<div class="uses-grid">
+<a class="use-card use-card--green card-link" href="logiciel-portail-citoyen.html">
+<figure class="card-media"><img alt="Illustration du portail citoyen GéoClic pour signaler un problème" height="510" loading="lazy" src="screenshots/v14-use-signaler.webp" width="691"/></figure>
+<h3>Signaler</h3>
+<p>Les citoyens signalent facilement un problème depuis leur mobile : photo, description, géolocalisation et suivi. Nouveau : l'assistant IA « Géo » remplit même le formulaire à la voix.</p>
+<span class="card-cta">Découvrir le portail citoyen →</span>
+</a>
+<a class="use-card use-card--orange card-link" href="logiciel-gestion-requetes-citoyennes.html">
+<figure class="card-media"><img alt="Illustration de la gestion des demandes dans GéoClic" height="510" loading="lazy" src="screenshots/v14-use-traiter.webp" width="691"/></figure>
+<h3>Traiter</h3>
+<p>La mairie qualifie, affecte et suit chaque demande jusqu’à résolution, sans multiplier les mails et fichiers Excel.</p>
+<span class="card-cta">Découvrir la gestion des demandes →</span>
+</a>
+<a class="use-card use-card--blue card-link" href="logiciel-sig-commune.html">
+<figure class="card-media"><img alt="Illustration de la cartographie SIG et du relevé terrain dans GéoClic" height="510" loading="lazy" src="screenshots/v14-use-cartographier.webp" width="691"/></figure>
+<h3>Cartographier</h3>
+<p>Les services visualisent le patrimoine, les signalements et les interventions sur une carte SIG commune.</p>
+<span class="card-cta">Découvrir le SIG communal →</span>
+</a>
+<a class="use-card use-card--purple card-link" href="application-citoyenne-mairie.html">
+<figure class="card-media"><img alt="Illustration de l'information aux habitants dans l'application citoyenne GéoClic" height="510" loading="lazy" src="screenshots/v14-use-informer.webp" width="691"/></figure>
+<h3>Informer</h3>
+<p>La commune communique en temps réel avec ses habitants : actualités, agenda, notifications, sondages et IA.</p>
+<span class="card-cta">Découvrir l’application citoyenne →</span>
+</a>
+</div>
+</section>
+<section class="modern-section journey" id="parcours">
+<div class="section-heading">
+<p class="eyebrow">Du signalement au pilotage</p>
+<h2>Un parcours simple, du citoyen jusqu’à l’élu</h2>
+<p>Un signalement citoyen devient une intervention suivie, cartographiée et pilotée.</p>
+</div>
+<div class="journey-track">
+<a class="journey-card card-link" href="logiciel-portail-citoyen.html">
+<span class="journey-number">01</span>
+<figure class="card-media card-media--journey"><img alt="Illustration d'un citoyen qui signale un problème dans GéoClic" height="889" loading="lazy" src="screenshots/v14-journey-citoyen.webp" width="394"/></figure>
+<h3>Citoyen</h3>
+<p>Je signale un problème en quelques clics.</p>
+<span class="card-cta">Voir le point d’entrée citoyen →</span>
+</a>
+<a class="journey-card card-link" href="logiciel-gestion-requetes-citoyennes.html">
+<span class="journey-number">02</span>
+<figure class="card-media card-media--journey"><img alt="Illustration du traitement des demandes par la mairie dans GéoClic" height="889" loading="lazy" src="screenshots/v14-journey-mairie.webp" width="394"/></figure>
+<h3>Mairie</h3>
+<p>La demande est reçue, qualifiée et assignée.</p>
+<span class="card-cta">Voir le pilotage mairie →</span>
+</a>
+<a class="journey-card card-link" href="fonctionnalites.html#terrain-pwa">
+<span class="journey-number">03</span>
+<figure class="card-media card-media--journey"><img alt="Illustration de l'intervention d'un agent terrain avec GéoClic" height="889" loading="lazy" src="screenshots/v14-journey-agent.webp" width="394"/></figure>
+<h3>Agent terrain</h3>
+<p>J’interviens sur place et je mets à jour le statut.</p>
+<span class="card-cta">Voir les outils terrain →</span>
+</a>
+<a class="journey-card card-link" href="logiciel-services-techniques-mairie.html">
+<span class="journey-number">04</span>
+<figure class="card-media card-media--journey"><img alt="Illustration du pilotage par les élus et la direction avec GéoClic" height="889" loading="lazy" src="screenshots/v14-journey-direction.webp" width="394"/></figure>
+<h3>Élu / Direction</h3>
+<p>Je dispose de tableaux de bord et d’indicateurs en temps réel.</p>
+<span class="card-cta">Voir les indicateurs →</span>
+</a>
+</div>
+</section>
+<section class="modern-section modules" id="modules">
+<div class="section-heading">
+<p class="eyebrow">Modules connectés</p>
+<h2>Des modules clés pour répondre à tous vos besoins</h2>
+</div>
+<div class="module-grid">
+<a class="module-card card-link" href="logiciel-portail-citoyen.html">
+<figure class="card-media card-media--module"><img alt="Illustration du portail citoyen GéoClic" height="510" loading="lazy" src="screenshots/v14-module-portail.webp" width="691"/></figure>
+<h3>Portail citoyen</h3>
+<p>Un espace simple pour signaler, suivre et participer, sans création de compte obligatoire.</p>
+<span class="card-cta">Découvrir →</span>
+</a>
+<a class="module-card card-link" href="logiciel-gestion-requetes-citoyennes.html">
+<figure class="card-media card-media--module"><img alt="Illustration de la gestion des demandes GéoClic" height="510" loading="lazy" src="screenshots/v14-module-demandes.webp" width="691"/></figure>
+<h3>Gestion des demandes</h3>
+<p>Centralisez, assignez, priorisez et suivez chaque demande jusqu’à sa résolution.</p>
+<span class="card-cta">Découvrir →</span>
+</a>
+<a class="module-card card-link" href="fonctionnalites.html#sig">
+<figure class="card-media card-media--module"><img alt="Illustration du SIG et du relevé terrain GéoClic" height="510" loading="lazy" src="screenshots/v14-module-sig.webp" width="691"/></figure>
+<h3>SIG &amp; relevé terrain</h3>
+<p>Cartographie, couches métier, inventaires, photos terrain et données géolocalisées.</p>
+<span class="card-cta">Découvrir →</span>
+</a>
+<a class="module-card card-link" href="fonctionnalites.html#city-hero">
+<figure class="card-media card-media--module"><img alt="Illustration de l'application citoyenne GéoClic City" height="510" loading="lazy" src="screenshots/v14-module-city.webp" width="691"/></figure>
+<h3>GéoClic City</h3>
+<p>L’application citoyenne de la commune : actualités, agenda, notifications et services.</p>
+<span class="card-cta">Découvrir →</span>
+</a>
+<a class="module-card card-link" href="assistant-ia-mairie.html">
+<figure class="card-media card-media--module"><img alt="Illustration de l'assistant IA multilingue GéoClic" height="510" loading="lazy" src="screenshots/v14-module-ia.webp" width="691"/></figure>
+<h3>Assistant IA multilingue</h3>
+<p>Un assistant disponible 24/7 pour orienter habitants, touristes et agents.</p>
+<span class="card-cta">Découvrir →</span>
+</a>
+<a class="module-card card-link" href="conformite-reglementaire-erp-commune.html">
+<figure class="card-media card-media--module"><img alt="Illustration du module expert conformité GéoClic" height="510" loading="lazy" src="screenshots/v14-module-conformite.webp" width="691"/></figure>
+<h3>Module Expert Conformité</h3>
+<p>Suivi des contrôles réglementaires, réserves, bâtiments, archives et obligations.</p>
+<span class="card-cta">Découvrir →</span>
+</a>
+<a class="module-card card-link" href="securite-commerces/">
+<figure class="card-media card-media--module"><img alt="Illustration du module GéoClic Alerte" height="510" loading="lazy" src="screenshots/v14-module-alerte.webp" width="691"/></figure>
+<h3>GéoClic Alerte</h3>
+<span class="module-badge-standalone">Module indépendant, disponible sans la plateforme</span>
+<p>Un dispositif discret pour commerces et accueils municipaux, relié à la Police municipale.</p>
+<span class="card-cta">Découvrir →</span>
+</a>
+<a class="module-card card-link" href="fonctionnalites.html#innovations">
+<figure class="card-media card-media--module"><img alt="Illustration des sondages citoyens QCM dans GéoClic" height="510" loading="lazy" src="screenshots/v14-module-sondages.webp" width="691"/></figure>
+<h3>Sondages citoyens QCM</h3>
+<p>Recueillez l’avis des habitants avec des sondages simples, anonymes et exploitables.</p>
+<span class="card-cta">Découvrir →</span>
+</a>
+</div>
+</section>
+<section class="modern-section connected">
+<div class="connected-copy">
+<p class="eyebrow">Une seule donnée, plusieurs usages</p>
+<h2>Une plateforme qui travaille comme vos services</h2>
+<p class="connected-lead">Chaque module fonctionne avec les autres : les données circulent, les agents gagnent du temps.</p>
+<a class="btn btn-soft" href="fonctionnalites.html">Voir comment ça fonctionne</a>
+</div>
+<div aria-label="Vue illustrée de la plateforme GéoClic" class="connected-illustrated-map">
+<figure class="connected-illustrated-figure">
+<img alt="Schéma illustré de la plateforme GéoClic : un noyau central de données partagées et sécurisées relie le portail citoyen, la gestion des demandes, le SIG terrain, GéoClic City, l'assistant IA, la conformité, les alertes et les sondages QCM" height="675" loading="lazy" src="screenshots/connected-ecosystem-illustration.webp" width="900"/>
+</figure>
+</div>
+</section>
+<section class="modern-section before-after">
+<div class="section-heading">
+<p class="eyebrow">Moins d’outils dispersés, plus de suivi</p>
+<h2>Avant GéoClic / Avec GéoClic</h2>
+</div>
+<div class="comparison-grid">
+<div class="comparison-card comparison-card--before">
+<h3>Avant</h3>
+<ul>
+<li>Signalements par téléphone, mail ou accueil.</li>
+<li>Fichiers Excel dispersés entre services.</li>
+<li>Plans papier ou données SIG séparées.</li>
+<li>Suivi difficile des interventions terrain.</li>
+<li>Peu de retour visible pour les citoyens.</li>
+<li>Indicateurs manuels ou inexistants.</li>
+</ul>
+</div>
+<div class="comparison-card comparison-card--after">
+<h3>Avec GéoClic</h3>
+<ul>
+<li>Portail citoyen accessible 24h/24.</li>
+<li>Demandes centralisées et affectées.</li>
+<li>Carte SIG intégrée et toujours exploitable.</li>
+<li>Interventions suivies jusqu’à clôture.</li>
+<li>Citoyens informés de l’avancement.</li>
+<li>Tableaux de bord pour services et élus.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="modern-section seo-section" id="referencement">
+<div class="section-heading">
+<p class="eyebrow">Solution pour collectivités territoriales</p>
+<h2>Un logiciel de gestion de commune pensé pour le quotidien des services</h2>
+<p>GéoClic Collectivités répond aux besoins des communes, intercommunalités, services techniques, accueils mairie, élus, DGS, DST et police municipale.</p>
+</div>
+<div class="seo-grid">
+<article>
+<h3>Portail citoyen et signalement citoyen</h3>
+<p>Les habitants signalent un problème de voirie, d’éclairage public, de propreté, d’espaces verts ou de mobilier urbain depuis un portail citoyen simple, avec photo, description, géolocalisation et suivi de la demande.</p>
+<a href="logiciel-portail-citoyen.html">Découvrir le portail citoyen</a>
+</article>
+<article>
+<h3>Gestion des demandes et interventions terrain</h3>
+<p>La mairie centralise les requêtes citoyennes, affecte les demandes aux bons services, suit les statuts, échange avec les agents de terrain et conserve l’historique des interventions jusqu’à la clôture.</p>
+<a href="logiciel-gestion-requetes-citoyennes.html">Voir la gestion des demandes</a>
+</article>
+<article>
+<h3>SIG cartographique du patrimoine communal</h3>
+<p>Le SIG intégré permet de visualiser les signalements, les équipements communaux, les couches métier, les relevés terrain et les données patrimoniales sur une carte exploitable par les services.</p>
+<a href="logiciel-sig-commune.html">Explorer le SIG communal</a>
+</article>
+<article>
+<h3>Application citoyenne, IA municipale et conformité ERP</h3>
+<p>GéoClic City informe les habitants avec actualités, agenda, notifications, sondages QCM et assistant IA multilingue, tandis que le Module Expert Conformité accompagne le suivi des contrôles réglementaires des bâtiments communaux.</p>
+<a href="application-citoyenne-mairie.html">Découvrir l’application citoyenne</a> · <a href="conformite-reglementaire-erp-commune.html">Module conformité ERP</a>
+</article>
+</div>
+<div aria-label="Pages complémentaires" class="keyword-links">
+<a href="logiciel-ville-intelligente.html">Logiciel ville intelligente</a>
+<a href="logiciel-gestion-commune.html">Logiciel gestion commune</a>
+<a href="logiciel-sig-commune.html">Logiciel SIG commune</a>
+<a href="logiciel-services-techniques-mairie.html">Services techniques mairie</a>
+<a href="application-citoyenne-mairie.html">Application citoyenne mairie</a>
+<a href="conformite-reglementaire-erp-commune.html">Conformité ERP commune</a>
+<a href="comparatif.html">Comparatif solutions séparées</a>
+<a href="tarifs.html">Tarifs collectivités</a>
+<a href="assistant-ia-mairie.html">Assistant IA municipal</a>
+<a href="securite-commerces/">GéoClic Alerte</a>
+</div>
+</section>
+<section class="modern-section conformity" id="conformite">
+<div class="conformity-card">
+<div>
+<p class="eyebrow">Module expert</p>
+<h2>Conformité réglementaire</h2>
+<p>Suivez les contrôles périodiques obligatoires de vos bâtiments, les réserves, les documents, les échéances et les actions correctives dans un espace structuré.</p>
+<ul class="clean-list">
+<li>Contrôles périodiques par bâtiment et équipement.</li>
+<li>Analyse assistée des rapports PDF.</li>
+<li>Levée de réserves avec suivi terrain.</li>
+<li>Registres et exports pour vos dossiers ERP.</li>
+</ul>
+</div>
+<div class="conformity-visual">
+<img alt="Tableau de bord conformité GéoClic" height="743" loading="lazy" src="screenshots/dashboard_conformite.webp" width="1918"/>
+<div class="option-price">+99 € HT / mois<br/><span>en option</span></div>
+</div>
+</div>
+</section>
+<section class="modern-section pricing" id="tarifs">
+<div class="section-heading">
+<p class="eyebrow">Tarification lisible</p>
+<h2>Le tarif dépend de la taille de votre commune</h2>
+<p>Utilisateurs illimités · Outils inclus · Données hébergées en France</p>
+</div>
+<div class="pricing-grid">
+<article class="price-card">
+<h3>Essentiel</h3>
+<p class="population">&lt; 1 000 habitants</p>
+<p class="price">199 € <span>HT/mois</span></p>
+<p class="annual">1 990 € HT la 1ère année</p>
+<ul><li>Utilisateurs illimités</li><li>Outils inclus</li><li>Support inclus</li></ul>
+</article>
+<article class="price-card">
+<h3>Standard</h3>
+<p class="population">1 000 à 3 500 habitants</p>
+<p class="price">299 € <span>HT/mois</span></p>
+<p class="annual">2 990 € HT la 1ère année</p>
+<ul><li>Utilisateurs illimités</li><li>Outils inclus</li><li>Support inclus</li></ul>
+</article>
+<article class="price-card featured">
+<div class="price-badge">Formule fréquente</div>
+<h3>Premium</h3>
+<p class="population">3 500 à 10 000 habitants</p>
+<p class="price">449 € <span>HT/mois</span></p>
+<p class="annual">4 490 € HT la 1ère année</p>
+<ul><li>Utilisateurs illimités</li><li>Outils inclus</li><li>Support inclus</li></ul>
+</article>
+<article class="price-card">
+<h3>Métropole</h3>
+<p class="population">10 000 à 25 000 habitants</p>
+<p class="price">649 € <span>HT/mois</span></p>
+<p class="annual">6 490 € HT la 1ère année</p>
+<ul><li>Utilisateurs illimités</li><li>Outils inclus</li><li>Support inclus</li></ul>
+</article>
+<article class="price-card option-card">
+<h3>Option</h3>
+<p class="population">Module Expert Conformité</p>
+<p class="price">+99 € <span>HT/mois</span></p>
+<p class="annual">En option pour toutes les communes</p>
+<a class="btn btn-soft" href="tarifs.html">Voir le détail</a>
+</article>
+</div>
+<p class="pricing-note">Au-delà de 25 000 habitants ? Contactez-nous pour une offre adaptée à votre territoire.</p>
+</section>
+<section class="modern-section faq-section" id="faq">
+<div class="section-heading">
+<p class="eyebrow">Questions fréquentes</p>
+<h2>Les points importants pour une commune</h2>
+</div>
+<div class="faq-grid">
+<details open="">
+<summary>GéoClic remplace-t-il un simple formulaire de signalement ?</summary>
+<p>Oui. GéoClic ne se limite pas à recevoir un signalement citoyen : la demande est qualifiée, affectée, suivie sur carte, transmise au terrain et exploitée dans des tableaux de bord.</p>
+</details>
+<details>
+<summary>Les agents doivent-ils tous avoir un compte payant ?</summary>
+<p>Non. Les formules sont présentées avec utilisateurs illimités : le tarif dépend de la taille de la commune, pas du nombre d’agents ou d’élus.</p>
+</details>
+<details>
+<summary>Le logiciel convient-il aux petites communes ?</summary>
+<p>Oui. L’offre est structurée par strate de population, avec une formule Essentiel pour les communes de moins de 1 000 habitants.</p>
+</details>
+</div>
+</section>
+<section class="demo-band" id="demo">
+<div>
+<p class="eyebrow">Démonstration personnalisée</p>
+<h2>Découvrez GéoClic Collectivités en action</h2>
+<p>Voyez comment un signalement devient une intervention suivie, cartographiée et pilotée par vos services.</p>
+</div>
+<a class="btn btn-light btn-large" href="contact.html">Demander une démo <span aria-hidden="true">→</span></a>
+</section>
+</main>
+<section class="modern-section" id="expertise-geoclic"><div class=""><div class="section-heading"><span class="eyebrow">Pourquoi GéoClic</span><h2>Un logiciel métier pensé par quelqu’un du métier</h2><p>Après 25 ans comme responsable de services techniques, Frédéric Lopez a créé GéoClic par lassitude face aux logiciels séparés, complexes, difficiles à faire évoluer et jamais totalement adaptés aux besoins réels. La démarche a été inversée : partir du métier et des usages réels, puis construire la technologie autour d’eux.</p><p><strong>Le métier d’abord. La technologie ensuite.</strong></p></div><div class="hero-actions" style="justify-content:center;margin-top:24px"><a class="btn btn-primary" href="a-propos-geoclic.html">Découvrir l’histoire de GéoClic</a><a class="btn btn-outline" href="guide-choisir-logiciel-mairie.html">Comment choisir un logiciel mairie ?</a></div></div></section>
+<section class="home-resources" id="conseils-terrain"><div class="home-resources__inner"><div class="home-resources__head"><div><p class="eyebrow">Conseils &amp; terrain</p><h2>Le quotidien des collectivités, avant le logiciel</h2><p>Des articles écrits à partir de 25 ans d’expérience des services techniques : demandes qui se perdent, fichiers Excel qui débordent, terrain mal relié au bureau et patrimoine difficile à suivre.</p></div><a class="btn btn-soft" href="conseils-terrain.html">Voir toutes les ressources</a></div><div class="home-resources__grid"><a class="home-resource-card" href="conseils-terrain/service-technique-depasse-excel.html"><span>Services techniques</span><strong>7 signes que votre service technique a dépassé Excel</strong><em>Lire l’article →</em></a><a class="home-resource-card" href="conseils-terrain/signalement-citoyen-apres-signalement.html"><span>Citoyens &amp; demandes</span><strong>Signalement citoyen : le vrai problème commence souvent après le signalement</strong><em>Lire l’article →</em></a><a class="home-resource-card" href="conseils-terrain/patrimoine-communal-carte-plutot-tableur.html"><span>Cartographie &amp; terrain</span><strong>Patrimoine communal : pourquoi une carte vaut souvent mieux qu’un tableau</strong><em>Lire l’article →</em></a></div></div></section>
+<footer class="modern-footer">
+<div class="modern-footer__grid">
+<div>
+<a class="footer-logo" href="index.html"><img alt="" height="36" src="screenshots/logo-nav.webp?v=2026.07-logo" width="36"/> GéoClic Collectivités</a>
+<p>Pour les communes et intercommunalités. | <a href="conseils-terrain.html">Conseils &amp; terrain</a></p>
+<p class="footer-hosting">Données hébergées en France 🇫🇷</p>
+</div>
+<div>
+<h4>Navigation</h4>
+<a href="fonctionnalites.html">Fonctionnalités</a>
+<a href="#modules">Modules</a>
+<a href="tarifs.html">Tarifs</a>
+<a href="video.html">Vidéos</a>
+<a href="contact.html">Démo</a>
+<a href="a-propos-geoclic.html">À propos</a><a href="guide-choisir-logiciel-mairie.html">Guide de choix</a></div>
+<div>
+<h4>Modules</h4>
+<a href="logiciel-portail-citoyen.html">Portail citoyen</a>
+<a href="logiciel-gestion-requetes-citoyennes.html">Gestion des demandes</a>
+<a href="assistant-ia-mairie.html">Assistant IA</a>
+<a href="securite-commerces/">GéoClic Alerte</a>
+</div>
+<div>
+<h4>Solutions</h4>
+<a href="logiciel-mairie.html">Logiciel mairie</a>
+<a href="logiciel-collectivite-territoriale.html">Collectivité territoriale</a>
+<a href="logiciel-gestion-commune.html">Gestion de commune</a>
+<a href="logiciel-services-techniques-mairie.html">Services techniques</a>
+<a href="logiciel-sig-commune.html">SIG communal</a>
+<a href="logiciel-ville-intelligente.html">Ville intelligente</a>
+</div>
+<div>
+<h4>Contact</h4>
+<a href="mailto:contact@geoclic.ovh">contact@geoclic.ovh</a>
+<a href="tel:+33756132665">07 56 13 26 65</a>
+<a href="mentions-legales.html">Mentions légales</a>
+<a href="accessibilite.html">Accessibilité</a>
+</div>
+</div>
+<div class="footer-bottom"><p>© 2026 GéoClic Collectivités, Solution numérique pour collectivités territoriales. | <a href="logiciel-grc-mairie.html">GRC mairie</a></p></div>
+</footer>
+<script data-tenant-id="c011ea00-0000-4000-8000-000000000002" src="https://geoclic.fr/api/city/assistant/widget.js"></script>
 </body>
 </html>

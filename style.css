@@ -1,5 +1,5 @@
 /* ============================================================
-   GéoClic Suite — Design moderne 2026
+   GéoClic Collectivités — Design moderne 2026
    Override + extensions du CSS inline existant
    ============================================================ */
 
@@ -1307,4 +1307,248 @@ footer {
     .city-phone { width: 220px; }
     .city-callout { display: none; }
     .city-phone-stage { min-height: 420px; }
+}
+
+/* ============================================================
+   Polissage global 2026 — pages intérieures GéoClic
+   Objectif : moins "plaquette", plus SaaS clair et premium
+   ============================================================ */
+:root {
+    --gc-polish-blue: #0b63ce;
+    --gc-polish-navy: #072a61;
+    --gc-polish-soft: #f4f8ff;
+    --gc-polish-border: rgba(12, 44, 89, .12);
+}
+body:not(.home-modern) {
+    background:
+        radial-gradient(circle at 12% 6%, rgba(11,99,206,.08), transparent 28%),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 42%, #f7fbff 100%);
+}
+body:not(.home-modern) nav {
+    background: rgba(255,255,255,.86) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(12,44,89,.08);
+}
+body:not(.home-modern) .hero,
+body:not(.home-modern) .page-hero,
+body:not(.home-modern) .pricing-hero,
+body:not(.home-modern) .hero-section {
+    background:
+        radial-gradient(circle at 82% 16%, rgba(11,99,206,.12), transparent 32%),
+        linear-gradient(135deg, #f7fbff 0%, #ffffff 55%, #eef6ff 100%) !important;
+}
+body:not(.home-modern) .section,
+body:not(.home-modern) .content-section {
+    position: relative;
+}
+body:not(.home-modern) .feature-card,
+body:not(.home-modern) .solution-card,
+body:not(.home-modern) .pricing-card,
+body:not(.home-modern) .module-card,
+body:not(.home-modern) .advantage-item,
+body:not(.home-modern) .faq-item,
+body:not(.home-modern) .case-study,
+body:not(.home-modern) .contact-card,
+body:not(.home-modern) .step,
+body:not(.home-modern) .card {
+    border: 1px solid var(--gc-polish-border) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 14px 38px rgba(7, 27, 58, .07) !important;
+}
+body:not(.home-modern) .feature-card:hover,
+body:not(.home-modern) .solution-card:hover,
+body:not(.home-modern) .pricing-card:hover,
+body:not(.home-modern) .module-card:hover,
+body:not(.home-modern) .advantage-item:hover,
+body:not(.home-modern) .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 60px rgba(7, 27, 58, .11) !important;
+}
+body:not(.home-modern) .btn,
+body:not(.home-modern) .btn-primary,
+body:not(.home-modern) .btn-accent,
+body:not(.home-modern) .btn-outline {
+    border-radius: 13px !important;
+    font-weight: 800 !important;
+}
+body:not(.home-modern) .btn-primary {
+    background: linear-gradient(135deg, #0b63ce, #0757bd) !important;
+    box-shadow: 0 14px 30px rgba(11, 99, 206, .22);
+}
+body:not(.home-modern) .btn-accent {
+    background: linear-gradient(135deg, #f59e0b, #f97316) !important;
+    box-shadow: 0 14px 30px rgba(249, 115, 22, .20);
+}
+body:not(.home-modern) .section-title h2,
+body:not(.home-modern) h1,
+body:not(.home-modern) h2 {
+    letter-spacing: -.035em;
+}
+body:not(.home-modern) img {
+    max-width: 100%;
+}
+
+
+/* ============================================================
+   V15 — Header premium, aéré et cohérent avec GéoClic Collectivités
+   ============================================================ */
+nav,
+.home-modern .site-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  width: 100% !important;
+  background: rgba(255,255,255,.88) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid rgba(12,44,89,.08) !important;
+  box-shadow: 0 12px 40px rgba(7,27,58,.055) !important;
+}
+nav .nav-container,
+.home-modern .nav-container {
+  max-width: 1220px !important;
+  min-height: 76px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+}
+nav .logo,
+.home-modern .logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  flex: 0 0 auto !important;
+  color: #072a61 !important;
+  text-decoration: none !important;
+  font-size: 1.08rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1 !important;
+}
+nav .logo img,
+.home-modern .logo img {
+  width: 40px !important;
+  height: 40px !important;
+  object-fit: contain !important;
+  flex: 0 0 auto !important;
+}
+nav .logo span,
+.home-modern .logo span,
+.brand-wordmark {
+  color: #072a61 !important;
+  white-space: nowrap !important;
+}
+nav .logo span,
+.home-modern .logo span {
+  font-weight: 900 !important;
+}
+nav .logo span::first-letter { color: inherit; }
+.brand-wordmark strong,
+nav .logo span,
+.home-modern .logo span {
+  text-decoration: none !important;
+}
+/* Lot nav (juil. 2026) : la barre des pages intérieures est désormais
+   unifiée dans site.css §10 (pilules + burger <=860px). Ce bloc ne doit
+   styler que l'accueil — sinon ses display:flex !important cassent le
+   panneau déroulant mobile des pages intérieures. */
+.home-modern .nav-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.home-modern .nav-links a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  color: #17365f !important;
+  text-decoration: none !important;
+  font-size: .92rem !important;
+  font-weight: 760 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+.home-modern .nav-links a:not(.btn)::after {
+  display: none !important;
+  content: none !important;
+}
+.home-modern .nav-links a:not(.btn):hover,
+.home-modern .nav-links a.current {
+  background: rgba(11,99,206,.08) !important;
+  color: #0b63ce !important;
+  transform: translateY(-1px) !important;
+}
+.home-modern .nav-links .btn,
+.home-modern .nav-links .btn-primary {
+  min-height: 42px !important;
+  padding: 0 18px !important;
+  margin-left: 10px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg,#0b63ce,#072a61) !important;
+  color: #fff !important;
+  box-shadow: 0 14px 32px rgba(11,99,206,.24) !important;
+  font-weight: 900 !important;
+  text-decoration: none !important;
+}
+.home-modern .nav-links .btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 18px 42px rgba(11,99,206,.32) !important;
+}
+.nav-toggle {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(12,44,89,.12) !important;
+  background: #fff !important;
+  box-shadow: 0 10px 24px rgba(7,27,58,.06) !important;
+  color: #072a61 !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+@media (max-width: 1120px) {
+  nav .nav-container,
+  .home-modern .nav-container {
+    gap: 18px !important;
+    padding: 0 18px !important;
+  }
+  .home-modern .nav-links a {
+    padding: 0 10px !important;
+    font-size: .88rem !important;
+  }
+  .home-modern .nav-links .btn {
+    padding: 0 15px !important;
+    margin-left: 6px !important;
+  }
+}
+@media (max-width: 860px) {
+  .home-modern .nav-toggle { display: inline-flex !important; }
+  .home-modern .nav-links {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 16px !important;
+    right: 16px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 14px !important;
+    border-radius: 22px !important;
+    background: rgba(255,255,255,.97) !important;
+    border: 1px solid rgba(12,44,89,.10) !important;
+    box-shadow: 0 24px 70px rgba(7,27,58,.16) !important;
+  }
+  .home-modern .nav-links.is-open { display: flex !important; }
+  .home-modern .nav-links a { justify-content: flex-start !important; padding: 0 14px !important; }
+  .home-modern .nav-links .btn { justify-content: center !important; margin-left: 0 !important; }
 }

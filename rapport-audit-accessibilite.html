@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Rapport d'audit d'accessibilité — GéoClic Suite (RGAA 4.1)</title>
+<meta name="description" content="Rapport d'audit d'accessibilité de la GéoClic Suite : méthodologie, taux de conformité estimé (~83 %), résultats par application, contrôle automatisé axe-core (0 violation), non-conformités et alternatives. Auto-évaluation éditeur, RGAA 4.1."/>
+<link href="https://geoclic.fr/rapport-audit-accessibilite.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="https://geoclic.fr/rapport-audit-accessibilite.html" property="og:url"/>
+<meta content="Rapport d'audit d'accessibilité — GéoClic Suite (RGAA 4.1)" property="og:title"/>
+<meta content="Rapport d'audit d'accessibilité de la GéoClic Suite : méthodologie, taux de conformité estimé (~83 %), résultats par application et non-conformités. Auto-évaluation éditeur, RGAA 4.1." property="og:description"/>
+<meta content="https://geoclic.fr/screenshots/dashboard.webp" property="og:image"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="index, follow" name="robots"/>
+<style>
+  :root{
+    --navy:#1a237e; --navy-d:#0d1442; --ink:#1f2430; --muted:#4a4f5e;
+    --line:#e3e6ef; --bg:#f6f7fb; --green:#1b7a3d; --green-bg:#e7f4ec;
+    --amber:#8a5a00; --red:#b3261e; --chip:#eef0fa;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  a{color:var(--navy)}
+  /* En-tête */
+  header.cover{
+    background:linear-gradient(135deg,var(--navy),var(--navy-d));
+    color:#fff;padding:48px 0 40px;
+  }
+  header.cover .wrap{display:block}
+  .doc-kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
+  header.cover h1{font-size:2rem;line-height:1.2;margin:0 0 8px;color:#fff}
+  header.cover .sub{font-size:1.05rem;opacity:.92;margin:0 0 22px}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:8px}
+  .meta-card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px}
+  .meta-card .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8;margin:0 0 4px}
+  .meta-card .v{font-size:.98rem;font-weight:600;margin:0}
+  /* Bandeau synthèse */
+  .synthese{margin-top:-26px}
+  .synthese .card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 8px 30px rgba(20,30,80,.08);padding:24px;
+    display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;
+  }
+  .gauge{text-align:center}
+  .gauge .num{font-size:3.2rem;font-weight:800;color:var(--navy);line-height:1}
+  .gauge .pct{font-size:1.4rem;font-weight:700;color:var(--navy)}
+  .gauge .state{display:inline-block;margin-top:8px;background:#fff3e0;color:var(--amber);
+    border:1px solid #f0d9b0;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.82rem}
+  .bar-track{height:14px;border-radius:8px;background:#eceef6;overflow:hidden;border:1px solid var(--line)}
+  .bar-fill{height:100%;background:linear-gradient(90deg,#2e7d32,#5fae46);width:83%}
+  .scale{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:6px}
+  .threshold{margin-top:14px;font-size:.92rem;color:var(--muted)}
+  .threshold strong{color:var(--ink)}
+  /* Sections */
+  main{padding:28px 0 10px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:18px 0}
+  h2{font-size:1.3rem;color:var(--navy);margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--chip)}
+  h3{font-size:1.05rem;color:var(--navy-d);margin:20px 0 6px}
+  p{margin:.5rem 0}
+  .lead{color:var(--muted)}
+  ul{margin:.4rem 0 .6rem;padding-left:1.25rem}
+  li{margin:.28rem 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}
+  caption{text-align:left;font-weight:600;color:var(--muted);margin-bottom:8px;font-size:.86rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#f3f4fb;color:var(--navy-d);font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+  tbody tr:nth-child(even){background:#fafbff}
+  .tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .tag.ok{background:var(--green-bg);color:var(--green)}
+  .tag.part{background:#fff3e0;color:var(--amber)}
+  .tag.der{background:#eef0fa;color:var(--navy)}
+  /* mini barre par app */
+  .app-bar{display:flex;align-items:center;gap:10px;min-width:160px}
+  .app-bar .t{flex:1;height:9px;border-radius:6px;background:#eceef6;overflow:hidden}
+  .app-bar .f{height:100%;background:linear-gradient(90deg,#3949ab,#5fae46)}
+  .app-bar .p{font-weight:700;color:var(--navy);width:42px;text-align:right}
+  .callout{border-left:4px solid var(--navy);background:#f3f4fb;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0}
+  .callout.green{border-color:var(--green);background:var(--green-bg)}
+  .callout .big{font-size:1.05rem;font-weight:700;color:var(--navy-d);margin:0 0 4px}
+  .nc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}
+  .nc h4{margin:0 0 4px;font-size:1rem;color:var(--ink)}
+  .nc .crit{font-size:.78rem;color:var(--muted);font-weight:600}
+  .nc .alt{margin-top:6px;font-size:.92rem}
+  .nc .alt b{color:var(--green)}
+  footer{padding:26px 0 60px;color:var(--muted);font-size:.9rem}
+  footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+  .print-hint{font-size:.82rem;color:var(--muted);margin-top:6px}
+  @media (max-width:640px){
+    header.cover h1{font-size:1.6rem}
+    .synthese .card{grid-template-columns:1fr;text-align:center}
+    .gauge .num{font-size:2.6rem}
+  }
+  @media print{
+    body{background:#fff}
+    header.cover{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section,.synthese .card{box-shadow:none;break-inside:avoid}
+    .no-print{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <p class="doc-kicker">Rapport d'audit d'accessibilité numérique</p>
+    <h1>GéoClic Suite — Conformité au RGAA 4.1</h1>
+    <p class="sub">Auto-évaluation de l'éditeur · Référentiel Général d'Amélioration de l'Accessibilité, version 4.1</p>
+    <div class="meta-grid">
+      <div class="meta-card"><p class="k">État de conformité</p><p class="v">Partiellement conforme</p></div>
+      <div class="meta-card"><p class="k">Taux global estimé</p><p class="v">≈ 83 %</p></div>
+      <div class="meta-card"><p class="k">Date du rapport</p><p class="v">23 juin 2026</p></div>
+      <div class="meta-card"><p class="k">Référentiel</p><p class="v">RGAA 4.1 (13 thématiques)</p></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap synthese">
+  <div class="card">
+    <div class="gauge" aria-hidden="false">
+      <div class="num">83<span class="pct"> %</span></div>
+      <div class="state">Partiellement conforme</div>
+    </div>
+    <div>
+      <p style="margin-top:0"><strong>Taux de conformité estimé : environ 83 %</strong> des critères RGAA 4.1 applicables.</p>
+      <div class="bar-track" role="img" aria-label="Jauge : 83 % sur 100 %. Seuil de conformité partielle à 50 %.">
+        <div class="bar-fill"></div>
+      </div>
+      <div class="scale"><span>0 %</span><span>seuil 50 %</span><span>100 %</span></div>
+      <p class="threshold">Le RGAA distingue trois états : <strong>totalement conforme</strong> (100 %),
+      <strong>partiellement conforme</strong> (au moins 50 % des critères respectés) et
+      <strong>non conforme</strong> (moins de 50 %). À ≈ 83 %, la GéoClic Suite se situe
+      <strong>très au‑dessus du seuil de 50 %</strong> sous lequel un service est déclaré non conforme.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <section aria-labelledby="s-objet">
+    <h2 id="s-objet">1. Objet et portée du document</h2>
+    <p>Ce rapport présente la base sur laquelle repose le taux de conformité d'environ <strong>83 %</strong>
+    affiché dans la <em>Déclaration d'accessibilité</em> de la GéoClic Suite. Il décrit la méthode
+    d'évaluation, le périmètre audité, les résultats par application, ce qui est conforme, les
+    non‑conformités résiduelles (avec leurs alternatives accessibles) et le cadre légal.</p>
+    <p class="lead">Il s'agit d'une <strong>auto‑évaluation réalisée par l'éditeur</strong>
+    (GéoClic — Frédéric Lopez EI). Conformément au décret n° 2019‑768, l'auto‑évaluation est une
+    méthode <strong>autorisée</strong> : le RGAA <strong>n'impose pas</strong> le recours à un organisme
+    tiers. Le taux indiqué est une <strong>estimation</strong> issue d'une revue de code systématique,
+    complétée par un contrôle automatisé.</p>
+  </section>
+
+  <section aria-labelledby="s-methode">
+    <h2 id="s-methode">2. Méthodologie</h2>
+    <p>L'évaluation combine deux approches complémentaires :</p>
+    <h3>2.1 — Revue de code systématique (manuelle)</h3>
+    <ul>
+      <li>Examen des 13 thématiques du RGAA 4.1, restreint aux critères vérifiables par revue de code
+      (langue, structure, alternatives, ARIA, navigation, formulaires, focus, contrastes, etc.).</li>
+      <li>Couverture : pages <code>index.html</code>, layouts et vues Vue 3, composants partagés et
+      fondations CSS communes (<code>design‑system.css</code>) — soit la base mutualisée par les
+      8 applications.</li>
+      <li>Chaque correction d'accessibilité revendiquée a été vérifiée comme effectivement présente
+      dans le code (attributs, points de repère, alternatives).</li>
+    </ul>
+    <h3>2.2 — Contrôle automatisé <span style="font-weight:600">axe‑core 4.10</span> (outillé)</h3>
+    <p>Un contrôle automatisé a été exécuté en conditions réelles, en pleine page, sur les écrans clés.
+    L'outil <strong>axe‑core</strong> (moteur d'<em>axe DevTools</em>) vérifie les règles WCAG 2.1
+    niveaux A et AA <em>automatisables</em>.</p>
+    <div class="callout green">
+      <p class="big">Résultat du contrôle automatisé — 23 juin 2026 : 0 violation</p>
+      <p style="margin:0">Aucune violation détectée sur les écrans audités en pleine page :
+      <strong>portail citoyen (signalement)</strong>, <strong>SIG cartographique (application entière)</strong>,
+      <strong>les 14 écrans du module Conformité</strong> et la <strong>page d'accessibilité publique</strong>.</p>
+    </div>
+    <p class="lead">À noter — pour rester honnête : un outil automatisé ne couvre qu'une partie des
+    critères RGAA (ceux mécanisables, de l'ordre de 30 à 40 %). « 0 violation » signifie donc que la
+    part <strong>outillable</strong> est entièrement satisfaite. La part restante relève de critères qui
+    s'apprécient <strong>manuellement</strong> (elle constitue l'essentiel des non‑conformités du
+    chapitre 5).</p>
+  </section>
+
+  <section aria-labelledby="s-perimetre">
+    <h2 id="s-perimetre">3. Périmètre audité</h2>
+    <p>La GéoClic Suite regroupe <strong>8 applications</strong> front‑end servies sous geoclic.fr.
+    Une seule est réellement grand public (le portail citoyen) ; les autres sont des outils internes
+    aux agents de la collectivité.</p>
+    <table>
+      <caption>Applications couvertes par l'évaluation</caption>
+      <thead><tr><th scope="col">Application</th><th scope="col">Chemin</th><th scope="col">Public</th></tr></thead>
+      <tbody>
+        <tr><td>Portail citoyen</td><td><code>/</code> <code>/portail</code></td><td>Grand public (citoyens)</td></tr>
+        <tr><td>GéoClic Data (administration)</td><td><code>/admin</code></td><td>Agents / administrateurs</td></tr>
+        <tr><td>Gestion des demandes</td><td><code>/demandes</code></td><td>Agents back‑office</td></tr>
+        <tr><td>SIG cartographique</td><td><code>/sig</code></td><td>Agents SIG</td></tr>
+        <tr><td>Services techniques (bureau)</td><td><code>/services</code></td><td>Agents services techniques</td></tr>
+        <tr><td>Services terrain (mobile)</td><td><code>/terrain</code></td><td>Agents terrain</td></tr>
+        <tr><td>Relevé terrain (mobile)</td><td><code>/mobile</code></td><td>Agents terrain</td></tr>
+        <tr><td>Conformité patrimoine</td><td><code>/conformite</code></td><td>Agents</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">La console de supervision interne de l'éditeur (Fleet Manager, <code>/fleet</code>)
+    est exclue : jamais exposée à une collectivité ni à un citoyen, elle ne relève d'aucune obligation RGAA.</p>
+  </section>
+
+  <section aria-labelledby="s-resultats">
+    <h2 id="s-resultats">4. Résultats par application</h2>
+    <p>Taux estimés (auto‑évaluation par revue de code). Le portail citoyen — la seule application
+    réellement grand public, donc la plus exposée juridiquement — est aussi la mieux notée.</p>
+    <table>
+      <caption>Taux de conformité estimé par application</caption>
+      <thead><tr><th scope="col">Application</th><th scope="col">Taux estimé</th><th scope="col">Points forts vérifiés</th></tr></thead>
+      <tbody>
+        <tr><td>Portail citoyen</td>
+          <td><span class="app-bar"><span class="t"><span class="f" style="width:82%"></span></span><span class="p">82 %</span></span></td>
+          <td>Messages dynamiques annoncés, titres de page dynamiques, recherche d'adresse (alternative clavier à la carte), page d'accessibilité publiée</td></tr>
+        <tr><td>Gestion des demandes</td>
+          <td><span class="app-bar"><span class="t"><span class="f" style="width:82%"></span></span><span class="p">82 %</span></span></td>
+          <td>22 fenêtres modales sémantiques, en‑têtes de tableaux (<code>scope</code>, <code>caption</code>), messages dynamiques annoncés</td></tr>
+        <tr><td>SIG cartographique</td>
+          <td><span class="app-bar"><span class="t"><span class="f" style="width:85%"></span></span><span class="p">85 %</span></span></td>
+          <td>Carte en région nommée ; <strong>liste accessible des éléments</strong> pilotable au clavier ; modales nommées ; <strong>0 violation au contrôle automatisé pleine page</strong></td></tr>
+        <tr><td>Conformité patrimoine</td>
+          <td><span class="app-bar"><span class="t"><span class="f" style="width:85%"></span></span><span class="p">85 %</span></span></td>
+          <td>Liens d'évitement, navigation et titres dynamiques, modales nommées + fermeture clavier, libellés de champs ; <strong>0 violation sur 14 écrans au contrôle automatisé</strong></td></tr>
+        <tr><td>Services techniques (bureau)</td>
+          <td><span class="app-bar"><span class="t"><span class="f" style="width:80%"></span></span><span class="p">80 %</span></span></td>
+          <td>Modales sémantiques, en‑têtes de tableaux, messages dynamiques annoncés, indication de page courante</td></tr>
+        <tr><td>GéoClic Data (administration)</td>
+          <td><span class="app-bar"><span class="t"><span class="f" style="width:78%"></span></span><span class="p">78 %</span></span></td>
+          <td>Liens d'évitement, indication de page courante, ARIA natif du cadre d'interface</td></tr>
+        <tr><td>Services terrain (mobile)</td>
+          <td><span class="app-bar"><span class="t"><span class="f" style="width:76%"></span></span><span class="p">76 %</span></span></td>
+          <td>Messages dynamiques annoncés, indication de page courante, titres dynamiques</td></tr>
+        <tr><td>Relevé terrain (mobile)</td>
+          <td><span class="app-bar"><span class="t"><span class="f" style="width:76%"></span></span><span class="p">76 %</span></span></td>
+          <td>Modales sémantiques, messages dynamiques annoncés, liens d'évitement</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Le taux global d'environ 83 % est une estimation d'ensemble ; les valeurs ci‑dessus
+    en donnent la répartition. SIG et Conformité, initialement les plus en retrait, ont été remédiés
+    en juin 2026 puis confirmés à 0 violation au contrôle automatisé.</p>
+  </section>
+
+  <section aria-labelledby="s-conforme">
+    <h2 id="s-conforme">5. Ce qui est conforme (fondations vérifiées)</h2>
+    <p>Les bases de l'accessibilité sont en place et <strong>homogènes</strong> sur les 8 applications,
+    grâce à des fondations mutualisées (CSS et composants partagés).</p>
+    <table>
+      <caption>Conformités vérifiées dans le code</caption>
+      <thead><tr><th scope="col">Critère RGAA</th><th scope="col">Constat (preuve)</th><th scope="col">Statut</th></tr></thead>
+      <tbody>
+        <tr><td>8.3 — Langue de la page</td><td><code>lang="fr"</code> sur toutes les applications</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>10.11 / 13.x — Zoom</td><td>Aucune désactivation du zoom (<code>user-scalable=no</code> proscrit)</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>12.7 — Lien d'évitement</td><td>Lien « Aller au contenu principal » présent dans chaque application</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>13.8 — Mouvement</td><td>Respect de « réduire les animations » (<code>prefers-reduced-motion</code>)</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>10.7 — Prise de focus visible</td><td>Focus visible renforcé, y compris en thème sombre</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>10.x / 11.x — Cibles tactiles</td><td>Zones tactiles d'au moins 44 px sur écrans tactiles</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>8.5 / 12.2 — Titre &amp; page courante</td><td>Titre de page dynamique et indication de page courante sur les 8 applications</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>7.4 / 9.x — Messages dynamiques</td><td>Annonces aux lecteurs d'écran (régions « live », rôles status/alert)</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>5.x — Tableaux de données</td><td>Légendes et en‑têtes de colonnes associés</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>3.2 — Contrastes</td><td>Contrastes des textes portés au seuil AA (campagne juin 2026)</td><td><span class="tag ok">Conforme</span></td></tr>
+        <tr><td>12.x — Fenêtres modales</td><td>Rôle « dialogue » + modalité sur les modales personnalisées</td><td><span class="tag part">Partiel*</span></td></tr>
+      </tbody>
+    </table>
+    <p class="lead">* Les modales sont sémantiquement correctes, mais le maintien systématique du focus à
+    l'intérieur (« piège de focus » explicite) n'est pas généralisé — voir non‑conformité n° 3.</p>
+  </section>
+
+  <section aria-labelledby="s-nc">
+    <h2 id="s-nc">6. Non‑conformités résiduelles et alternatives</h2>
+    <p>Les points restants (l'écart d'environ 17 %) relèvent surtout de critères <strong>manuels</strong>.
+    Pour chacun, une <strong>alternative accessible</strong> est fournie, ou une <strong>dérogation</strong>
+    est justifiée.</p>
+
+    <div class="nc">
+      <h4>1. Consultation cartographique <span class="crit">— critères 1.1 / 7.1</span></h4>
+      <p>Le rendu cartographique visuel n'a pas d'équivalent textuel exhaustif <em>au sein de la carte</em>.</p>
+      <p class="alt"><b>Alternative :</b> le SIG propose une <strong>liste accessible des éléments</strong>
+      (navigable au clavier, chaque ligne sélectionne l'élément et recentre la carte) ; le portail propose
+      une <strong>recherche d'adresse</strong> ; listes et fiches restituent l'information en texte.</p>
+    </div>
+
+    <div class="nc">
+      <h4>2. Tracé / édition de géométrie au clavier (SIG) <span class="crit">— critère 7.3</span> <span class="tag der">Dérogation</span></h4>
+      <p>Le dessin d'une ligne ou d'un polygone sommet par sommet, à main levée, n'est pas réalisable
+      sans dispositif de pointage (<strong>dérogation pour charge disproportionnée</strong>).</p>
+      <p class="alt"><b>Alternatives :</b> import de fichiers géographiques (GeoJSON, Shapefile, GeoPackage),
+      édition des attributs séparée de la géométrie, et liste accessible pour consulter/sélectionner.</p>
+    </div>
+
+    <div class="nc">
+      <h4>3. Maintien du focus dans les modales <span class="crit">— critères 7.x / 12.x</span></h4>
+      <p>Les modales portent le rôle « dialogue » et la modalité (piège de focus natif des navigateurs
+      récents), mais le piège de focus explicite et la restitution du focus au déclencheur ne sont pas
+      généralisés. La modale carte plein écran du portail n'a pas encore la sémantique « dialogue ».</p>
+      <p class="alt"><b>Impact limité :</b> sur navigateurs récents, la modalité native confine déjà
+      l'essentiel des interactions.</p>
+    </div>
+
+    <div class="nc">
+      <h4>4. Champs de recherche à suggestions (combobox) <span class="crit">— critère 11.x</span></h4>
+      <p>Les champs à autocomplétion (adresse, filtres) n'implémentent pas le motif ARIA « combobox »
+      complet (le plus délicat de la spécification).</p>
+      <p class="alt"><b>Alternative :</b> saisie au clavier pleinement fonctionnelle, résultats annoncés
+      aux lecteurs d'écran.</p>
+    </div>
+
+    <div class="nc">
+      <h4>5. Graphiques statistiques <span class="crit">— critères 1.1 / 4.x</span></h4>
+      <p>Les graphiques des tableaux de bord n'ont pas d'équivalent textuel exhaustif.</p>
+      <p class="alt"><b>Alternative :</b> données disponibles en <strong>export PDF / Excel</strong> et en tableaux.</p>
+    </div>
+
+    <div class="nc">
+      <h4>6. Contenus saisis par la collectivité <span class="crit">— critères 1.1 / 9.1</span></h4>
+      <p>Libellés, descriptions et photos importés par les services peuvent présenter des défauts ponctuels
+      (alternative d'image, hiérarchie de titres). Ce point relève de la saisie côté collectivité.</p>
+    </div>
+
+    <div class="nc">
+      <h4>7. Cadre d'interface d'administration (composant tiers) <span class="crit">— critères 3.x / 11.x</span></h4>
+      <p>Le cadre d'interface de l'application d'administration génère son ARIA à l'exécution ; le contrôle
+      fin de certains libellés et contrastes de thème reste à affiner.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-derog">
+    <h2 id="s-derog">7. Contenus non soumis &amp; dérogations</h2>
+    <ul>
+      <li><strong>Non soumis à l'obligation :</strong> fonds de carte et services tiers (OpenStreetMap,
+      IGN Géoplateforme, Base Adresse Nationale), liens externes et navigation GPS — ils relèvent de la
+      responsabilité de leurs éditeurs.</li>
+      <li><strong>Dérogation pour charge disproportionnée :</strong> le tracé / l'édition de géométrie à
+      main levée dans le SIG (alternatives accessibles fournies, voir non‑conformité n° 2).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s-points">
+    <h2 id="s-points">8. Points forts</h2>
+    <ul>
+      <li>Fondations d'accessibilité <strong>mutualisées et homogènes</strong> sur 8 applications.</li>
+      <li>Application publique (portail citoyen) <strong>la mieux notée</strong>, avec une alternative au
+      pointage sur la carte (recherche d'adresse).</li>
+      <li><strong>Contrôle automatisé à 0 violation</strong> sur le portail, le SIG entier, les 14 écrans
+      du module Conformité et la page d'accessibilité.</li>
+      <li>Respect du « réduire les animations », focus visible renforcé, cibles tactiles de 44 px.</li>
+      <li><strong>Déclaration d'accessibilité publiée</strong> et lien « Accessibilité » présent en pied
+      de page du site et dans chacune des applications.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s-legal">
+    <h2 id="s-legal">9. Cadre légal &amp; voies de recours</h2>
+    <p>Base légale : article 47 de la loi n° 2005‑102 du 11 février 2005 et décret n° 2019‑768 du
+    24 juillet 2019. La méthode retenue (auto‑évaluation interne) est <strong>conforme</strong> à la
+    réglementation, qui n'exige pas d'audit par un organisme tiers.</p>
+    <p>Si un usager constate un défaut d'accessibilité l'empêchant d'accéder à un contenu et ne parvient
+    pas à obtenir de réponse, il peut saisir le <strong>Défenseur des droits</strong>
+    (<a href="https://formulaire.defenseurdesdroits.fr/">formulaire en ligne</a>).</p>
+    <p class="lead">Ce rapport accompagne la <em>Déclaration d'accessibilité</em> publiée sur
+    <a href="accessibilite.html">la page Accessibilité</a> du site. Chaque collectivité cliente publie
+    ensuite sa propre déclaration, personnalisée, pour le service qu'elle met à disposition.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>GéoClic Suite — Rapport d'audit d'accessibilité (RGAA 4.1).</strong>
+    Auto‑évaluation de l'éditeur · Revue de code systématique + contrôle automatisé axe‑core 4.10.</p>
+    <p>Évaluation : 22 juin 2026 · Remédiation SIG &amp; Conformité : juin 2026 · Contrôle automatisé :
+    23 juin 2026 (0 violation sur les écrans audités) · Édition du présent rapport : 23 juin 2026.</p>
+    <p>Éditeur : GéoClic — Frédéric Lopez EI · Contact : <a href="mailto:contact@geoclic.ovh">contact@geoclic.ovh</a></p>
+    <p class="print-hint no-print">Astuce : pour obtenir une version PDF, utilisez « Imprimer » puis
+    « Enregistrer au format PDF » dans votre navigateur.</p>
+  </div>
+</footer>
+
+</body>
+</html>
