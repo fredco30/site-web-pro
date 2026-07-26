@@ -285,18 +285,30 @@
         .pricing-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
         .pricing-card.featured { border-color: var(--primary); }
         .pricing-card.featured::before {
-            content: "Le plus demandé";
+            content: "Le plus complet pour être visible localement";
             position: absolute;
-            top: -12px;
+            top: -14px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 4px 16px;
+            padding: 6px 18px;
             border-radius: 20px;
-            font-size: 0.8em;
-            font-weight: 600;
+            font-size: 0.78em;
+            font-weight: 700;
             white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 12px rgba(21,101,192,.25);
+        }
+        @media (max-width: 540px) {
+            .pricing-card.featured::before {
+                font-size: .68em;
+                padding: 5px 12px;
+                white-space: normal;
+                text-align: center;
+                max-width: 90%;
+            }
         }
         .pricing-card h3 { color: var(--secondary); font-size: 1.2em; margin-bottom: 14px; }
         .pricing-card .price { margin-bottom: 8px; }
@@ -568,32 +580,913 @@
             .section { padding: 60px 18px; }
             .process { grid-template-columns: 1fr; }
         }
+
+        /* =========================================================
+           REFONTE 2026 — Sub-brand GéoClic Suite Pro
+           ========================================================= */
+
+        /* Sub-brand : logo + barre top-bar */
+        .pro-topbar {
+            background: #FAFBFC;
+            border-bottom: 1px solid var(--border);
+            font-size: .85em;
+            color: var(--text-light);
+            padding: 6px 0;
+            text-align: center;
+        }
+        .pro-topbar a { color: var(--primary); font-weight: 600; }
+
+        .logo-pro {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            line-height: 1.1;
+        }
+        .logo-pro img { height: 38px; }
+        .logo-pro .brand-main { color: var(--secondary); }
+        .logo-pro .brand-suite { color: var(--secondary); font-weight: 500; }
+        .logo-pro .brand-pro {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: .65em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-left: 4px;
+            position: relative;
+            top: -2px;
+        }
+
+        /* =========== HERO v2 : split layout + device mockup =========== */
+        .hero-pro {
+            background: linear-gradient(180deg, #F4F8FD 0%, #ffffff 100%);
+            padding: 110px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-pro::before {
+            content: "";
+            position: absolute;
+            right: -200px; top: -100px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(21,101,192,.08), transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .hero-pro__grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-pro__badge {
+            display: inline-block;
+            background: rgba(21,101,192,.1);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: .85em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .hero-pro__title {
+            font-size: clamp(2em, 4vw, 3em);
+            line-height: 1.1;
+            color: var(--secondary);
+            margin-bottom: 18px;
+            letter-spacing: -.5px;
+        }
+        .hero-pro__title .accent { color: var(--accent); }
+        .hero-pro__subtitle {
+            font-size: 1.1em;
+            color: var(--text-light);
+            margin-bottom: 28px;
+            max-width: 540px;
+            line-height: 1.55;
+        }
+        .hero-pro__cta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .hero-pro__cta .btn-large {
+            padding: 14px 26px;
+        }
+        .btn-outline-primary {
+            background: #fff;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 14px 26px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all .2s;
+        }
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* 3 trust badges sous les CTAs */
+        .hero-pro__trust {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            max-width: 540px;
+        }
+        .hero-pro__trust-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .hero-pro__trust-icon {
+            flex-shrink: 0;
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: rgba(21,101,192,.12);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+        }
+        .hero-pro__trust-text {
+            font-size: .85em;
+            line-height: 1.35;
+            color: var(--secondary);
+        }
+        .hero-pro__trust-text strong { display: block; color: var(--secondary); font-weight: 700; }
+        .hero-pro__trust-text span { color: var(--text-light); }
+
+        /* Device mockup : laptop + phone */
+        .hero-pro__device {
+            position: relative;
+            width: 100%;
+        }
+        .device-laptop {
+            background: #2a2a2a;
+            border-radius: 12px 12px 0 0;
+            padding: 12px 12px 6px;
+            box-shadow: 0 25px 60px rgba(10,30,60,.18);
+            position: relative;
+        }
+        .device-laptop__bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            padding: 0 4px;
+        }
+        .device-laptop__bar .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #555;
+        }
+        .device-laptop__bar .dot:nth-child(1) { background: #ff5f56; }
+        .device-laptop__bar .dot:nth-child(2) { background: #ffbd2e; }
+        .device-laptop__bar .dot:nth-child(3) { background: #27c93f; }
+        .device-laptop__bar .url {
+            margin-left: auto;
+            background: #1a1a1a;
+            color: #aaa;
+            font-size: .68em;
+            padding: 3px 12px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+        }
+        .device-laptop__screen {
+            border-radius: 4px;
+            overflow: hidden;
+            background: #fff;
+            position: relative;
+        }
+        .device-laptop__screen img {
+            display: block;
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            object-position: top;
+        }
+        .device-laptop__base {
+            height: 14px;
+            background: linear-gradient(180deg, #c0c5cb 0%, #8e95a0 100%);
+            border-radius: 0 0 10px 10px;
+            margin: 0 -7%;
+            box-shadow: 0 8px 16px rgba(0,0,0,.1);
+            position: relative;
+        }
+        .device-laptop__base::after {
+            content: "";
+            position: absolute;
+            left: 42%; top: 0;
+            width: 16%; height: 4px;
+            background: #6b7280;
+            border-radius: 0 0 6px 6px;
+        }
+
+        .device-phone {
+            position: absolute;
+            right: -10px; bottom: -30px;
+            width: 26%;
+            background: #1a1a1a;
+            border-radius: 22px;
+            padding: 8px;
+            box-shadow: 0 18px 36px rgba(10,30,60,.25);
+        }
+        .device-phone__screen {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            aspect-ratio: 9/19;
+        }
+        .device-phone__screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+        .device-phone::before {
+            content: "";
+            position: absolute;
+            top: 6px; left: 50%; transform: translateX(-50%);
+            width: 32%; height: 14px;
+            background: #1a1a1a;
+            border-radius: 0 0 10px 10px;
+            z-index: 1;
+        }
+
+        /* =========== Outcome section "Votre site doit vous rapporter" =========== */
+        .outcome-section {
+            padding: 80px 20px;
+            background: #fff;
+        }
+        .outcome-section__inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .outcome-section h2 {
+            text-align: center;
+            font-size: 1.9em;
+            color: var(--secondary);
+            margin-bottom: 50px;
+            letter-spacing: -.4px;
+        }
+        .outcome-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .outcome-card {
+            text-align: left;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+        .outcome-card__icon {
+            flex-shrink: 0;
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(21,101,192,.15), rgba(21,101,192,.05));
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6em;
+        }
+        .outcome-card h3 {
+            font-size: 1.15em;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+        .outcome-card p {
+            color: var(--text-light);
+            font-size: .95em;
+            line-height: 1.55;
+        }
+        .outcome-tagline {
+            background: linear-gradient(135deg, #F4F8FD 0%, #E8F1FA 100%);
+            border-radius: 14px;
+            padding: 32px 40px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .outcome-tagline__icon {
+            font-size: 2.4em;
+        }
+        .outcome-tagline__text {
+            text-align: left;
+        }
+        .outcome-tagline__text h3 {
+            font-size: 1.2em;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+        .outcome-tagline__text p {
+            color: var(--text);
+            font-size: 1em;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Responsive — refonte */
+        @media (max-width: 980px) {
+            .hero-pro__grid { grid-template-columns: 1fr; gap: 60px; }
+            .hero-pro__device { order: -1; max-width: 460px; margin: 0 auto; }
+            .hero-pro__trust { max-width: none; }
+            .outcome-grid { grid-template-columns: 1fr; gap: 24px; }
+            .outcome-tagline { flex-direction: column; gap: 14px; text-align: center; }
+            .outcome-tagline__text { text-align: center; }
+        }
+        @media (max-width: 540px) {
+            .hero-pro { padding: 90px 18px 60px; }
+            .hero-pro__trust { grid-template-columns: 1fr; gap: 12px; }
+            .device-phone { width: 32%; right: -5px; bottom: -20px; }
+        }
+
+        /* =========== Apps métier — version refondue =========== */
+        .apps-pro {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+        }
+        .apps-pro::before {
+            content: "";
+            position: absolute;
+            left: -40px; top: -20px;
+            width: 100px; height: 100px;
+            background-image: radial-gradient(circle, rgba(21,101,192,.15) 1.5px, transparent 1.5px);
+            background-size: 14px 14px;
+            opacity: .6;
+            pointer-events: none;
+        }
+        .apps-pro::after {
+            content: "";
+            position: absolute;
+            right: -40px; bottom: -20px;
+            width: 120px; height: 120px;
+            background-image: radial-gradient(circle, rgba(255,111,0,.15) 1.5px, transparent 1.5px);
+            background-size: 14px 14px;
+            opacity: .6;
+            pointer-events: none;
+        }
+
+        .apps-pro__illu-col {
+            position: relative;
+            z-index: 1;
+        }
+        .apps-pro__illu {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            display: block;
+            margin: 0 auto 28px;
+        }
+        .apps-pro__illu-col h3 {
+            font-size: 1.5em;
+            color: var(--secondary);
+            margin-bottom: 14px;
+            position: relative;
+            padding-bottom: 10px;
+            letter-spacing: -.3px;
+        }
+        .apps-pro__illu-col h3::after {
+            content: "";
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 50px; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        .apps-pro__illu-col p {
+            color: var(--text-light);
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+        .apps-pro__approach {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: #FAFBFC;
+            border-left: 3px solid var(--primary);
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+        }
+        .apps-pro__approach-icon {
+            flex-shrink: 0;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: rgba(21,101,192,.12);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+        }
+        .apps-pro__approach-text {
+            font-size: .92em;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .apps-pro__approach-text strong {
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 2px;
+        }
+        .apps-pro__price-tag {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            background: linear-gradient(135deg, #FFF4E5 0%, #FFE9CC 100%);
+            border-radius: 12px;
+            padding: 18px 22px;
+            border: 1px solid rgba(255,111,0,.2);
+        }
+        .apps-pro__price-tag-icon {
+            flex-shrink: 0;
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+        .apps-pro__price-tag-text strong {
+            color: var(--accent-dark);
+            font-size: 1.05em;
+            display: block;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .apps-pro__price-tag-text span {
+            color: #5a3e10;
+            font-size: .85em;
+        }
+
+        /* 2 cartes empilées à droite */
+        .apps-pro__cards-col {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            position: relative;
+            z-index: 1;
+        }
+        .apps-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 26px 28px;
+            box-shadow: 0 6px 22px rgba(0,0,0,.06);
+            border: 1px solid var(--border);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .apps-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,.1);
+        }
+        .apps-card__header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .apps-card__icon {
+            flex-shrink: 0;
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+        }
+        .apps-card__title {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--secondary);
+            line-height: 1.2;
+        }
+        .apps-card__price {
+            display: block;
+            font-size: .85em;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+        .apps-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .apps-card li {
+            padding: 7px 0 7px 28px;
+            position: relative;
+            font-size: .95em;
+            color: var(--text);
+            line-height: 1.45;
+        }
+        .apps-card li::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 11px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 10px 10px;
+        }
+
+        /* Variante orange : Petits utilitaires */
+        .apps-card--utils .apps-card__icon {
+            background: rgba(255,111,0,.12);
+            color: var(--accent);
+        }
+        .apps-card--utils .apps-card__title { color: var(--accent-dark); }
+        .apps-card--utils .apps-card__price { color: var(--accent); }
+        .apps-card--utils li::before {
+            background-color: var(--accent);
+            -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z'/></svg>") center/contain no-repeat;
+                    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z'/></svg>") center/contain no-repeat;
+            background-image: none;
+            border-radius: 0;
+        }
+
+        /* Variante bleue : Applications métier */
+        .apps-card--metier .apps-card__icon {
+            background: rgba(21,101,192,.12);
+            color: var(--primary);
+        }
+        .apps-card--metier .apps-card__title { color: var(--primary-dark); }
+        .apps-card--metier .apps-card__price { color: var(--primary); }
+        .apps-card--metier li::before {
+            background-color: var(--primary);
+            -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z'/></svg>") center/contain no-repeat;
+                    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z'/></svg>") center/contain no-repeat;
+            background-image: none;
+            border-radius: 0;
+        }
+
+        @media (max-width: 980px) {
+            .apps-pro { grid-template-columns: 1fr; gap: 40px; }
+            .apps-pro__illu-col { max-width: 600px; margin: 0 auto; text-align: center; }
+            .apps-pro__illu-col h3::after { left: 50%; transform: translateX(-50%); }
+            .apps-pro__approach { text-align: left; max-width: 500px; margin-left: auto; margin-right: auto; }
+            .apps-pro__price-tag { text-align: left; max-width: 500px; margin: 0 auto; }
+        }
+
+        /* =========== Services Pro — refonte cartes 'Deux savoir-faire' =========== */
+
+        /* Section avec pattern décoratif */
+        .services-pro-section {
+            position: relative;
+            overflow: hidden;
+        }
+        .services-pro-section::before {
+            content: "";
+            position: absolute;
+            left: -60px; top: 40px;
+            width: 180px; height: 180px;
+            background-image: radial-gradient(circle, rgba(21,101,192,.13) 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
+            opacity: .7;
+            pointer-events: none;
+        }
+        .services-pro-section::after {
+            content: "";
+            position: absolute;
+            right: -60px; bottom: 40px;
+            width: 220px; height: 220px;
+            background-image: radial-gradient(circle, rgba(255,111,0,.13) 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
+            opacity: .7;
+            pointer-events: none;
+        }
+
+        /* Eyebrow avec dashes "NOTRE EXPERTISE, VOTRE PERFORMANCE" */
+        .section-eyebrow-pro {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: .8em;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+        }
+        .section-eyebrow-pro::before,
+        .section-eyebrow-pro::after {
+            content: "";
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 1px;
+            opacity: .6;
+        }
+
+        /* Grille 2 colonnes pour les cartes Pro */
+        .services-pro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Une carte Pro */
+        .service-card-pro {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(0,0,0,.07);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 32px 32px;
+            position: relative;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .service-card-pro:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(0,0,0,.12);
+        }
+
+        /* Barre d'accent en haut (pleine largeur) */
+        .service-card-pro::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+        }
+        .service-card-pro--sites::before { background: linear-gradient(90deg, var(--primary), var(--primary-light)); }
+        .service-card-pro--apps::before  { background: linear-gradient(90deg, var(--accent), var(--accent-dark)); }
+
+        /* Header de la carte : icône + texte + illustration */
+        .service-card-pro__top {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .service-card-pro__icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.4em;
+            margin-bottom: 14px;
+        }
+        .service-card-pro--sites .service-card-pro__icon { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+        .service-card-pro--apps  .service-card-pro__icon { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
+
+        .service-card-pro__title {
+            font-size: 1.45em;
+            font-weight: 700;
+            color: var(--secondary);
+            line-height: 1.15;
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .service-card-pro__desc {
+            color: var(--text-light);
+            font-size: .96em;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .service-card-pro__illu {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Liste de features avec checkmarks dans cercles colorés */
+        .service-card-pro__features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 22px;
+        }
+        .service-card-pro__features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: .95em;
+            color: var(--text);
+            line-height: 1.45;
+            border-bottom: 1px solid var(--border);
+        }
+        .service-card-pro__features li:last-child { border-bottom: 0; }
+        .service-card-pro__features li::before {
+            content: "";
+            flex-shrink: 0;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 11px 11px;
+            margin-top: 2px;
+        }
+        .service-card-pro--sites .service-card-pro__features li::before {
+            background-color: var(--primary);
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z'/></svg>");
+        }
+        .service-card-pro--apps .service-card-pro__features li::before {
+            background-color: var(--accent);
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z'/></svg>");
+        }
+
+        /* Tag prix dans encart soft coloré */
+        .service-card-pro__price-tag {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+        }
+        .service-card-pro--sites .service-card-pro__price-tag {
+            background: linear-gradient(135deg, #E3F2FD 0%, #D6EBFB 100%);
+        }
+        .service-card-pro--apps .service-card-pro__price-tag {
+            background: linear-gradient(135deg, #FFF4E5 0%, #FFE9CC 100%);
+        }
+        .service-card-pro__price-icon {
+            flex-shrink: 0;
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+        }
+        .service-card-pro--sites .service-card-pro__price-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+        .service-card-pro--apps .service-card-pro__price-icon {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        }
+        .service-card-pro__price-text {
+            font-size: 1.05em;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .service-card-pro--sites .service-card-pro__price-text strong { color: var(--primary-dark); font-size: 1.1em; }
+        .service-card-pro--apps  .service-card-pro__price-text strong { color: var(--accent-dark); font-size: 1.1em; }
+        .service-card-pro__price-text span {
+            display: block;
+            font-size: .82em;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* CTA bouton */
+        .service-card-pro__cta {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1em;
+            color: #fff;
+            transition: transform .15s, box-shadow .2s;
+            box-shadow: 0 4px 14px rgba(0,0,0,.12);
+        }
+        .service-card-pro--sites .service-card-pro__cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+        .service-card-pro--apps .service-card-pro__cta {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        }
+        .service-card-pro__cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+        }
+
+        @media (max-width: 980px) {
+            .services-pro { grid-template-columns: 1fr; gap: 22px; }
+            .service-card-pro__top { grid-template-columns: 1.2fr 1fr; }
+        }
+        @media (max-width: 540px) {
+            .service-card-pro { padding: 26px 22px 28px; }
+            .service-card-pro__top { grid-template-columns: 1fr; gap: 12px; }
+            .service-card-pro__illu { max-width: 200px; margin: 0 auto; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Navigation -->
+    <!-- Bandeau de bascule vers GéoClic Suite Collectivités -->
+    <div class="pro-topbar">
+        Vous cherchez la suite pour les <strong>collectivités</strong> ? <a href="index.html">Cliquez ici →</a>
+    </div>
+
+    <!-- Navigation Pro -->
     <nav>
         <div class="nav-container">
-            <a href="index.html" class="logo"><img src="screenshots/logo.png" alt="GéoClic">GéoClic<span>Suite</span></a>
+            <a href="creations-web.html" class="logo-pro">
+                <img src="screenshots/logo.png" alt="GéoClic" />
+                <span><span class="brand-main">GéoClic</span> <span class="brand-suite">Suite</span><span class="brand-pro">Pro</span></span>
+            </a>
             <div class="nav-links">
-                <a href="fonctionnalites.html">Fonctionnalités</a>
-                <a href="comparatif.html">Comparatif</a>
-                <a href="tarifs.html">Tarifs</a>
-                <a href="creations-web.html" style="color: var(--accent); font-weight: 600;">🌐 Sites &amp; Apps</a>
-                <a href="contact.html" class="btn btn-primary">Demander une démo</a>
+                <a href="#hero">Accueil</a>
+                <a href="#services">Solutions</a>
+                <a href="#tarifs-sites">Tarifs</a>
+                <a href="#realisations">Réalisations</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact-pro" class="btn btn-primary">Discuter d'un projet</a>
             </div>
         </div>
     </nav>
 
-    <!-- Page header -->
-    <header class="page-header">
-        <span class="page-header__badge">Nouveau · Offre Pro 2026</span>
-        <h1>Sites internet &amp; applications<br/><span class="accent">sur mesure</span> pour votre activité</h1>
-        <p>Au-delà des collectivités, nous concevons aussi des sites vitrines pour artisans, commerçants et indépendants, ainsi que des applications métier sur demande pour les PME et professions libérales.</p>
-        <div class="page-header__cta">
-            <a href="#tarifs-sites" class="btn btn-accent btn-large">Voir les tarifs</a>
-            <a href="#contact-pro" class="btn btn-outline-white btn-large" style="background: transparent; color: white; border: 2px solid white;">Discuter d'un projet</a>
+    <!-- HERO — split layout : texte + device mockup HIPOLEM -->
+    <header class="hero-pro" id="hero">
+        <div class="hero-pro__grid">
+            <div class="hero-pro__text">
+                <span class="hero-pro__badge">Nouveau · Offre Pro 2026</span>
+                <h1 class="hero-pro__title">Sites internet &amp; applications <span class="accent">sur mesure</span> pour votre activité</h1>
+                <p class="hero-pro__subtitle">
+                    Au-delà des collectivités, nous concevons aussi des sites vitrines pour artisans, commerçants et indépendants, ainsi que des applications métier sur demande.
+                </p>
+                <div class="hero-pro__cta">
+                    <a href="#tarifs-sites" class="btn btn-accent btn-large">Voir les tarifs</a>
+                    <a href="#contact-pro" class="btn-outline-primary">Discuter d'un projet</a>
+                </div>
+
+                <!-- 3 trust badges -->
+                <div class="hero-pro__trust">
+                    <div class="hero-pro__trust-item">
+                        <div class="hero-pro__trust-icon">✓</div>
+                        <div class="hero-pro__trust-text">
+                            <strong>Accompagnement</strong>
+                            <span>personnalisé</span>
+                        </div>
+                    </div>
+                    <div class="hero-pro__trust-item">
+                        <div class="hero-pro__trust-icon">⚡</div>
+                        <div class="hero-pro__trust-text">
+                            <strong>Livraison rapide</strong>
+                            <span>2 à 3 semaines</span>
+                        </div>
+                    </div>
+                    <div class="hero-pro__trust-item">
+                        <div class="hero-pro__trust-icon">🇫🇷</div>
+                        <div class="hero-pro__trust-text">
+                            <strong>Expertise locale</strong>
+                            <span>100 % française</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Device mockup : laptop + phone (HIPOLEM screenshot) -->
+            <div class="hero-pro__device">
+                <div class="device-laptop">
+                    <div class="device-laptop__bar">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="url">hipolem-batiment.fr</span>
+                    </div>
+                    <div class="device-laptop__screen">
+                        <img src="screenshots/hipolem-site-preview.png" alt="Exemple de site livré : HIPOLEM Bâtiment, artisan rénovation et CVC" loading="eager" />
+                    </div>
+                </div>
+                <div class="device-laptop__base"></div>
+                <div class="device-phone">
+                    <div class="device-phone__screen">
+                        <img src="screenshots/hipolem-site-preview.png" alt="Version mobile du site HIPOLEM" loading="eager" />
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -616,20 +1509,31 @@
         </div>
     </section>
 
-    <!-- 2 offres principales -->
-    <section class="section">
+    <!-- 2 offres principales — version refondue -->
+    <section class="section services-pro-section" id="services">
         <div class="section-container">
             <div class="section-title">
+                <div class="section-eyebrow-pro">Notre expertise, votre performance</div>
                 <h2>Deux savoir-faire, une même exigence</h2>
-                <p>Que vous ayez besoin d'une vitrine claire pour attirer des clients ou d'un outil métier qui vous fait gagner des heures, nous concevons sur mesure.</p>
+                <p>Que vous ayez besoin d'une vitrine claire pour attirer des clients ou d'un outil métier qui vous fait gagner du temps, nous concevons des solutions sur mesure.</p>
             </div>
 
-            <div class="services-2col">
-                <article class="service-card">
-                    <div class="service-card__icon">🌐</div>
-                    <h3>Sites vitrines pour pros</h3>
-                    <p>Des sites clairs, rapides et bien référencés, conçus pour que vos clients vous contactent.</p>
-                    <ul>
+            <div class="services-pro">
+                <!-- Carte 1 : Sites vitrines (accent bleu) -->
+                <article class="service-card-pro service-card-pro--sites">
+                    <div class="service-card-pro__top">
+                        <div>
+                            <div class="service-card-pro__icon">🌐</div>
+                            <h3 class="service-card-pro__title">Sites vitrines<br/>pour pros</h3>
+                            <p class="service-card-pro__desc">Des sites clairs, rapides et bien référencés, conçus pour que vos clients vous contactent.</p>
+                        </div>
+                        <img src="screenshots/illustration-sites-vitrines.png"
+                             alt="Mockup d'un site web responsive sur navigateur et smartphone"
+                             class="service-card-pro__illu"
+                             loading="lazy" />
+                    </div>
+
+                    <ul class="service-card-pro__features">
                         <li>Design moderne et responsive (mobile, tablette, desktop)</li>
                         <li>SEO technique optimisé pour Google</li>
                         <li>Formulaire de devis intégré</li>
@@ -637,30 +1541,50 @@
                         <li>Conforme RGPD &amp; accessibilité</li>
                         <li>Hébergement sécurisé en France</li>
                     </ul>
-                    <div class="service-card__price">
-                        <span class="amount">à partir de 300 €</span>
-                        <span class="label">HT — livré en 2-3 semaines</span>
+
+                    <div class="service-card-pro__price-tag">
+                        <div class="service-card-pro__price-icon">🏷️</div>
+                        <div class="service-card-pro__price-text">
+                            <strong>à partir de 300 € <span style="font-size:.7em;color:var(--text-light);font-weight:700;">HT</span></strong>
+                            <span>livré en 2-3 semaines</span>
+                        </div>
                     </div>
-                    <a href="#tarifs-sites" class="btn btn-primary">Voir les tarifs détaillés</a>
+
+                    <a href="#tarifs-sites" class="service-card-pro__cta">Voir les tarifs détaillés →</a>
                 </article>
 
-                <article class="service-card app">
-                    <div class="service-card__icon">⚙️</div>
-                    <h3>Applications métier sur mesure</h3>
-                    <p>Outils internes, applications de gestion, suivis terrain, automatisations : pensés pour vos process réels.</p>
-                    <ul>
+                <!-- Carte 2 : Applications métier (accent orange) -->
+                <article class="service-card-pro service-card-pro--apps">
+                    <div class="service-card-pro__top">
+                        <div>
+                            <div class="service-card-pro__icon">⚙️</div>
+                            <h3 class="service-card-pro__title">Applications métier<br/>sur mesure</h3>
+                            <p class="service-card-pro__desc">Outils internes, applications de gestion, suivis terrain, automatisations : pensés pour vos process réels.</p>
+                        </div>
+                        <img src="screenshots/illustration-apps-card.png"
+                             alt="Illustration d'une application métier avec tableaux de bord et icônes"
+                             class="service-card-pro__illu"
+                             loading="lazy" />
+                    </div>
+
+                    <ul class="service-card-pro__features">
                         <li>Étude de vos besoins métier</li>
                         <li>Web app, mobile (PWA) ou logiciel desktop</li>
                         <li>Interfaces simples pour vos équipes</li>
-                        <li>Connexion à vos outils existants (Excel, ERP...)</li>
+                        <li>Connexion à vos outils existants (Excel, ERP…)</li>
                         <li>Hébergement &amp; maintenance inclus</li>
-                        <li>Code source vous appartient</li>
+                        <li>Maintenance et évolutions sur le long terme</li>
                     </ul>
-                    <div class="service-card__price">
-                        <span class="amount">Sur devis personnalisé</span>
-                        <span class="label">— étude offerte</span>
+
+                    <div class="service-card-pro__price-tag">
+                        <div class="service-card-pro__price-icon">📋</div>
+                        <div class="service-card-pro__price-text">
+                            <strong>Sur devis personnalisé</strong>
+                            <span>— étude offerte</span>
+                        </div>
                     </div>
-                    <a href="#contact-pro" class="btn btn-accent">Décrire mon projet</a>
+
+                    <a href="#contact-pro" class="service-card-pro__cta">Décrire mon projet →</a>
                 </article>
             </div>
         </div>
@@ -759,6 +1683,47 @@
         </div>
     </section>
 
+    <!-- ===== Outcome section : "Votre site doit vous rapporter des contacts" ===== -->
+    <section class="outcome-section">
+        <div class="outcome-section__inner">
+            <h2>Votre site doit vous rapporter des contacts, pas juste exister</h2>
+
+            <div class="outcome-grid">
+                <div class="outcome-card">
+                    <div class="outcome-card__icon">📍</div>
+                    <div>
+                        <h3>Être trouvé localement</h3>
+                        <p>Un site bien structuré et optimisé pour aider vos futurs clients à vous trouver sur Google.</p>
+                    </div>
+                </div>
+
+                <div class="outcome-card">
+                    <div class="outcome-card__icon">🛡️</div>
+                    <div>
+                        <h3>Donner confiance</h3>
+                        <p>Un site professionnel rassure immédiatement et valorise votre savoir-faire dès la première visite.</p>
+                    </div>
+                </div>
+
+                <div class="outcome-card">
+                    <div class="outcome-card__icon">🚀</div>
+                    <div>
+                        <h3>Générer des demandes</h3>
+                        <p>Formulaire de devis, appel rapide, boutons visibles : le site est pensé pour convertir vos visiteurs en clients.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="outcome-tagline">
+                <div class="outcome-tagline__icon">📈</div>
+                <div class="outcome-tagline__text">
+                    <h3>Un bon site web n'est pas une dépense de plus.</h3>
+                    <p>C'est un outil qui travaille pour vous, même quand vous êtes sur le terrain.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Applications sur mesure -->
     <section class="section">
         <div class="section-container">
@@ -767,35 +1732,71 @@
                 <p>Quand un site vitrine ne suffit pas, nous concevons l'outil qui vous fait gagner du temps tous les jours.</p>
             </div>
 
-            <div class="apps-info">
-                <div>
+            <div class="apps-pro">
+                <!-- Colonne gauche : illustration + texte explicatif + fourchette -->
+                <div class="apps-pro__illu-col">
+                    <img src="screenshots/illustration-apps-metier.png"
+                         alt="Illustration d'une application métier avec tableaux de bord, graphiques et engrenages"
+                         class="apps-pro__illu" loading="lazy" />
+
                     <h3>Un outil qui parle votre métier</h3>
                     <p>Du petit utilitaire qui vous fait gagner une heure par jour à l'application métier complète qui structure votre activité : nous concevons l'outil qui colle exactement à votre fonctionnement.</p>
-                    <p><strong>Approche :</strong> 1 atelier de cadrage gratuit, maquette validée avant développement, livraison itérative, maintenance incluse 6 mois.</p>
-                    <p style="margin-top: 18px;">
-                        <strong style="color: var(--accent-dark); font-size: 1.1em;">Fourchette indicative : 500 € à 15 000 € HT</strong><br>
-                        <span style="font-size: .9em; color: #5a3e10;">selon complexité, étude gratuite avant tout engagement</span>
-                    </p>
+
+                    <div class="apps-pro__approach">
+                        <div class="apps-pro__approach-icon">◎</div>
+                        <div class="apps-pro__approach-text">
+                            <strong>Approche</strong>
+                            1 atelier de cadrage gratuit, maquette validée avant développement, livraison itérative, maintenance incluse 6 mois.
+                        </div>
+                    </div>
+
+                    <div class="apps-pro__price-tag">
+                        <div class="apps-pro__price-tag-icon">€</div>
+                        <div class="apps-pro__price-tag-text">
+                            <strong>Fourchette indicative : 500 € à 15 000 € HT</strong>
+                            <span>selon complexité, étude gratuite avant tout engagement</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="examples">
-                    <h4>Petits utilitaires (500 € — 1 500 €)</h4>
-                    <ul>
-                        <li>Convertisseur JPEG vers MP4 (image en vidéo)</li>
-                        <li>Outils PDF (fusion, découpage, compression)</li>
-                        <li>Redimensionneur d'images en masse</li>
-                        <li>Convertisseur de formats audio / vidéo</li>
-                        <li>Petit script d'automatisation métier</li>
-                    </ul>
-                    <h4 style="margin-top: 16px;">Applications métier (3 000 € — 15 000 €)</h4>
-                    <ul>
-                        <li>Gestion de planning &amp; interventions</li>
-                        <li>Suivi de chantier multi-équipes</li>
-                        <li>Application terrain avec photos géolocalisées</li>
-                        <li>Outil de devis &amp; facturation simplifié</li>
-                        <li>Tableau de bord temps réel pour dirigeants</li>
-                        <li>Module métier connecté à votre logiciel actuel</li>
-                    </ul>
+                <!-- Colonne droite : 2 cartes empilées (gammes par budget) -->
+                <div class="apps-pro__cards-col">
+                    <!-- Carte 1 : Petits utilitaires (accent orange) -->
+                    <article class="apps-card apps-card--utils">
+                        <header class="apps-card__header">
+                            <div class="apps-card__icon">🔧</div>
+                            <div>
+                                <div class="apps-card__title">Petits utilitaires</div>
+                                <span class="apps-card__price">500 € — 1 500 € HT</span>
+                            </div>
+                        </header>
+                        <ul>
+                            <li>Convertisseur JPEG vers MP4 (image en vidéo)</li>
+                            <li>Outils PDF (fusion, découpage, compression)</li>
+                            <li>Redimensionneur d'images en masse</li>
+                            <li>Convertisseur de formats audio / vidéo</li>
+                            <li>Petit script d'automatisation métier</li>
+                        </ul>
+                    </article>
+
+                    <!-- Carte 2 : Applications métier (accent bleu) -->
+                    <article class="apps-card apps-card--metier">
+                        <header class="apps-card__header">
+                            <div class="apps-card__icon">💼</div>
+                            <div>
+                                <div class="apps-card__title">Applications métier</div>
+                                <span class="apps-card__price">3 000 € — 15 000 € HT</span>
+                            </div>
+                        </header>
+                        <ul>
+                            <li>Gestion de planning &amp; interventions</li>
+                            <li>Suivi de chantier multi-équipes</li>
+                            <li>Application terrain avec photos géolocalisées</li>
+                            <li>Outil de devis &amp; facturation simplifié</li>
+                            <li>Tableau de bord temps réel pour dirigeants</li>
+                            <li>Module métier connecté à votre logiciel actuel</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </div>
@@ -840,7 +1841,7 @@
     </section>
 
     <!-- Cas client HIPOLEM -->
-    <section class="section">
+    <section class="section" id="realisations">
         <div class="section-container">
             <div class="section-title">
                 <h2>Ils nous ont fait confiance</h2>
@@ -884,51 +1885,8 @@
         </div>
     </section>
 
-    <!-- Why us -->
-    <section class="section" style="background: var(--surface);">
-        <div class="section-container">
-            <div class="section-title">
-                <h2>Pourquoi GéoClic Suite Pro ?</h2>
-                <p>Le sérieux d'une société qui équipe déjà des collectivités, pour vos projets pro.</p>
-            </div>
-
-            <div class="why-grid">
-                <div class="why-card">
-                    <div class="why-card__icon">💰</div>
-                    <h4>Tarif annoncé, tarif livré</h4>
-                    <p>Aucun coût caché, aucune option imposée. Le devis est ferme.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-card__icon">🚀</div>
-                    <h4>Livraison rapide</h4>
-                    <p>2 à 3 semaines pour un site vitrine, jalons clairs pour les applications.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-card__icon">📱</div>
-                    <h4>Mobile first</h4>
-                    <p>80 % de vos visiteurs sont sur smartphone. Le site est pensé pour eux d'abord.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-card__icon">🔍</div>
-                    <h4>Référencement inclus</h4>
-                    <p>Code propre, balises, sitemap : votre site est trouvable dès le jour 1.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-card__icon">🇫🇷</div>
-                    <h4>100 % France</h4>
-                    <p>Hébergement souverain, RGPD respecté, support en français.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-card__icon">🤝</div>
-                    <h4>Interlocuteur unique</h4>
-                    <p>Pas de commercial, pas de jargon. Vous parlez directement au concepteur.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- FAQ -->
-    <section class="section">
+    <section class="section" id="faq">
         <div class="section-container">
             <div class="section-title">
                 <h2>Questions fréquentes</h2>
@@ -980,7 +1938,7 @@
         <p>Que vous soyez prêt à lancer votre site ou que vous vouliez juste explorer une idée d'application, le premier échange est toujours gratuit et sans engagement.</p>
         <div class="cta-section__buttons">
             <a href="contact.html" class="btn btn-accent btn-large">Demander un devis</a>
-            <a href="mailto:contact@geoclic.fr" class="btn btn-outline-white btn-large">contact@geoclic.fr</a>
+            <a href="mailto:contact@geoclic.ovh" class="btn btn-outline-white btn-large">contact@geoclic.ovh</a>
         </div>
         <p style="margin-top: 30px; font-size: .95em; opacity: .85;">
             Réponse sous 24 h ouvrées · Étude offerte · Sans engagement
