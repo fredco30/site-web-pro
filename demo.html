@@ -10,6 +10,7 @@
 <title>Démonstrations GéoClic : signalement citoyen et application City avec l'assistant IA Géo</title>
 <meta content="Regardez GéoClic en action : le signalement citoyen suivi pas à pas jusqu'à la clôture, et l'application City avec l'assistant IA Géo, l'urgence géolocalisée et les sondages. Deux démonstrations en moins de 2 minutes chacune." name="description"/>
 <link href="https://geoclic.fr/demo.html" rel="canonical"/>
+<link as="image" fetchpriority="high" href="assets/demo/demo-civic-network-hero.webp" rel="preload" type="image/webp"/>
 <meta content="video.other" property="og:type"/>
 <meta content="https://geoclic.fr/demo.html" property="og:url"/>
 <meta content="Démonstrations GéoClic : signalement citoyen et application City avec l'assistant IA Géo" property="og:title"/>
@@ -131,70 +132,42 @@
         .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.7); }
         .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
 
-        /* HERO avec vidéo horizontale 16:9 + fond poster flouté */
+        /* Zone de démonstration vidéo */
         .video-hero {
             position: relative;
-            min-height: auto;
-            padding: 110px 20px 60px;
+            padding: 118px 20px 72px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             overflow: hidden;
-            background: linear-gradient(135deg, #08285a 0%, #0b63ce 50%, #37474F 100%);
+            isolation: isolate;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(25, 118, 210, 0.3), transparent 28%),
+                radial-gradient(circle at 88% 32%, rgba(0, 188, 212, 0.14), transparent 26%),
+                linear-gradient(145deg, #031126 0%, #062550 52%, #020a17 100%);
         }
         .video-hero::before {
             content: "";
             position: absolute;
-            top: -40px; left: -40px; right: -40px; bottom: -40px;
-            background-image: url('videos/demo-geoclic-collectivite-poster.jpg');
-            background-size: cover;
-            background-position: center;
-            filter: blur(40px) brightness(0.45) saturate(1.2);
-            transform: scale(1.1);
-            z-index: 0;
-        }
-        .video-hero > * { position: relative; z-index: 1; }
-        .video-hero::after {
-            content: "";
-            position: absolute;
-            left: 0; right: 0; bottom: 0;
-            height: 120px;
-            background: linear-gradient(180deg, transparent, var(--background, #FAFAFA));
-            z-index: 1;
-            pointer-events: none;
-        }
-        .scroll-hint {
-            position: absolute;
-            bottom: 18px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-            width: 30px;
-            height: 30px;
-            border-right: 3px solid rgba(8, 40, 90, 0.55);
-            border-bottom: 3px solid rgba(8, 40, 90, 0.55);
-            rotate: 45deg;
-            animation: scrollBounce 2s ease-in-out infinite;
-            pointer-events: none;
-        }
-        @keyframes scrollBounce {
-            0%, 100% { translate: 0 0; opacity: 0.55; }
-            50% { translate: 0 10px; opacity: 1; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .scroll-hint { animation: none; }
+            inset: 0;
+            z-index: -1;
+            opacity: 0.3;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 52px 52px;
+            mask-image: linear-gradient(to bottom, black, transparent 84%);
         }
 
         .video-intro {
             text-align: center;
             color: white;
-            max-width: 760px;
-            margin-bottom: 36px;
+            max-width: 880px;
+            margin-bottom: 34px;
             text-shadow: 0 2px 12px rgba(0,0,0,0.4);
         }
         .video-intro h1 {
-            font-size: clamp(1.8em, 4vw, 2.6em);
+            font-size: clamp(2rem, 4vw, 3rem);
             margin-bottom: 16px;
             line-height: 1.15;
             font-weight: 700;
@@ -209,11 +182,11 @@
         .video-frame {
             position: relative;
             width: 100%;
-            max-width: 960px;
+            max-width: 1020px;
             aspect-ratio: 16 / 9;
-            border-radius: 18px;
+            border-radius: 22px;
             overflow: hidden;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+            box-shadow: 0 34px 80px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.14);
             background: #000;
         }
         .video-frame video {
@@ -224,70 +197,197 @@
             background: #000;
         }
 
-        /* Étapes du parcours sous la vidéo */
+        /* Parcours citoyen sur le fond municipal fourni */
+        .journey-section {
+            position: relative;
+            padding: 78px 20px 88px;
+            overflow: hidden;
+            isolation: isolate;
+            background: #03142c url('assets/demo/demo-civic-network-hero.webp') center center / cover no-repeat;
+        }
+        .journey-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(90deg, rgba(1,14,34,0.32), rgba(1,14,34,0.2) 45%, rgba(1,14,34,0.34)),
+                linear-gradient(180deg, rgba(1,12,29,0.22), rgba(1,12,29,0.52));
+        }
+        .journey-inner { max-width: 1120px; margin: 0 auto; text-align: center; }
         .video-keys {
-            margin-top: 46px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
-            max-width: 960px;
+            max-width: 980px;
             width: 100%;
+            margin: 0 auto;
         }
         .video-key {
-            background: rgba(255,255,255,0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 14px;
-            padding: 20px;
+            display: flex;
+            min-height: 220px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(6, 32, 70, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(184, 218, 255, 0.35);
+            border-radius: 18px;
+            padding: 28px 24px;
             color: white;
             text-align: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 40px rgba(0,0,0,0.2);
         }
-        .video-key .icon { font-size: 1.9em; margin-bottom: 8px; }
-        .video-key h3 { font-size: 1.02em; margin-bottom: 6px; font-weight: 600; }
-        .video-key p { font-size: 0.9em; opacity: 0.85; line-height: 1.4; }
+        .video-key .icon {
+            display: grid;
+            width: 64px;
+            height: 64px;
+            place-items: center;
+            margin-bottom: 16px;
+            color: #70b9ff;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            background: rgba(13, 101, 220, 0.18);
+            box-shadow: 0 0 26px rgba(21, 126, 255, 0.16);
+        }
+        .video-key:nth-child(2) .icon { color: #f4f8ff; }
+        .video-key:nth-child(3) .icon { color: #ffb21c; background: rgba(255, 145, 0, 0.12); }
+        .video-key .icon svg { width: 30px; height: 30px; }
+        .video-key h3 { font-size: 1.08rem; margin-bottom: 8px; font-weight: 700; }
+        .video-key p { max-width: 270px; font-size: 0.94rem; opacity: 0.9; line-height: 1.55; }
 
         .video-cta {
-            margin-top: 40px;
+            margin-top: 32px;
             display: flex;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
             justify-content: center;
+        }
+        .journey-section .btn {
+            display: inline-flex;
+            min-height: 56px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 999px;
+        }
+        .journey-section .btn svg { width: 21px; height: 21px; }
+        .journey-section .btn-primary {
+            border: 1px solid #74d9ff;
+            background: linear-gradient(135deg, #1159db, #0877ff);
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset, 0 0 30px rgba(0, 139, 255, 0.52);
+        }
+        .journey-section .btn-outline { border: 1px solid rgba(255,255,255,0.72); }
+        .scroll-hint {
+            width: 15px;
+            height: 15px;
+            margin: 28px auto 0;
+            border-right: 2px solid #7fc5ff;
+            border-bottom: 2px solid #7fc5ff;
+            rotate: 45deg;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+        @keyframes scrollBounce {
+            0%, 100% { translate: 0 0; opacity: 0.55; }
+            50% { translate: 0 8px; opacity: 1; }
         }
 
         /* Section "Aller plus loin" */
         .next-steps {
-            padding: 70px 20px;
-            background: var(--surface);
+            padding: 66px 24px 76px;
+            background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
             text-align: center;
         }
-        .next-steps h2 { font-size: 1.8em; color: var(--secondary); margin-bottom: 12px; }
-        .next-steps p { color: var(--text-light); max-width: 640px; margin: 0 auto 30px; }
+        .next-steps h2 {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 14px;
+            color: #092449;
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            line-height: 1.15;
+        }
+        .next-steps h2::after {
+            content: "";
+            position: absolute;
+            width: 54px;
+            height: 3px;
+            left: 50%;
+            bottom: -9px;
+            border-radius: 999px;
+            background: #1476f2;
+            translate: -50% 0;
+        }
+        .next-steps > p { color: #63728c; max-width: 720px; margin: 6px auto 34px; }
         .next-steps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
-            max-width: 980px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1280px;
             margin: 0 auto;
         }
         .next-step-card {
-            display: block;
-            padding: 24px;
-            background: var(--background);
-            border-radius: 12px;
-            border: 1px solid var(--border);
+            display: flex;
+            position: relative;
+            min-height: 430px;
+            flex-direction: column;
+            padding: 0 22px 26px;
+            overflow: hidden;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e9f4;
             text-decoration: none;
             color: var(--text);
-            transition: all 0.25s;
+            box-shadow: 0 12px 34px rgba(20, 62, 116, 0.08);
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
         }
         .next-step-card:hover {
             border-color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(21,101,192,0.12);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 42px rgba(20, 88, 176, 0.15);
         }
-        .next-step-card .ns-icon { font-size: 1.8em; margin-bottom: 10px; }
-        .next-step-card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.1em; }
-        .next-step-card p { color: var(--text-light); font-size: 0.92em; margin: 0; }
+        .next-step-card:focus-visible { outline: 3px solid #ff9a1f; outline-offset: 4px; }
+        .next-step-visual {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            margin: 0 -22px 14px;
+            overflow: hidden;
+            background: #fafdff;
+        }
+        .next-step-visual img { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .duration-badge {
+            position: absolute;
+            right: 14px;
+            bottom: 12px;
+            display: grid;
+            width: 52px;
+            height: 52px;
+            place-items: center;
+            color: #17314d;
+            border: 3px solid #ff9800;
+            border-radius: 50%;
+            background: #fff5dc;
+            box-shadow: 0 6px 16px rgba(255, 143, 0, 0.22);
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+        .next-step-card h3 { color: #075fd7; margin-bottom: 8px; font-size: 1.08rem; }
+        .next-step-card p { color: #65748c; font-size: 0.94rem; margin: 0; line-height: 1.55; }
+        .card-arrow {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            margin: auto 0 0 auto;
+            color: #082c58;
+            border: 1px solid #dfe7f1;
+            border-radius: 50%;
+            background: white;
+            transition: color 0.2s, background 0.2s, translate 0.2s;
+        }
+        .next-step-card:hover .card-arrow { color: white; background: #126de8; translate: 3px 0; }
+        .card-arrow svg { width: 17px; height: 17px; }
 
         /* FOOTER (identique aux autres pages) */
         footer { background: var(--secondary); color: white; padding: 50px 20px 25px; }
@@ -305,38 +405,39 @@
         .video-picker {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            max-width: 960px;
+            gap: 20px;
+            max-width: 1020px;
             width: 100%;
-            margin-bottom: 26px;
+            margin-bottom: 28px;
         }
         .video-pick {
             display: flex;
             flex-direction: column;
             gap: 10px;
             text-align: left;
-            background: rgba(255,255,255,0.07);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 2px solid rgba(255,255,255,0.18);
-            border-radius: 14px;
-            padding: 14px;
+            background: rgba(255,255,255,0.075);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(190,220,255,0.32);
+            border-radius: 18px;
+            padding: 15px;
             cursor: pointer;
             color: white;
             font-family: inherit;
-            transition: border-color 0.25s, transform 0.25s, background 0.25s;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.16);
+            transition: border-color 0.25s, transform 0.25s, background 0.25s, box-shadow 0.25s;
         }
         .video-pick:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.5); }
         .video-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
         .video-pick.active {
-            border-color: var(--accent);
+            border-color: #ff9a1f;
             background: rgba(255,255,255,0.13);
-            box-shadow: 0 8px 24px rgba(255,111,0,0.25);
+            box-shadow: 0 14px 38px rgba(255,111,0,0.2);
         }
         .video-pick .vp-thumb {
             width: 100%;
             aspect-ratio: 16 / 9;
-            border-radius: 8px;
+            border-radius: 12px;
             object-fit: cover;
             display: block;
             background: #000;
@@ -378,12 +479,38 @@
         .video-frame:fullscreen { border-radius: 0; max-width: none; }
         .video-frame:fullscreen video { object-fit: contain; }
 
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-hint { animation: none; }
+            .next-step-card, .video-pick, .card-arrow { transition: none; }
+        }
+
+        @media (max-width: 1080px) {
+            .next-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+        }
+
         @media (max-width: 768px) {
             .nav-links { gap: 12px; font-size: 0.85em; }
             .nav-links a:not(.btn) { display: none; }
             .nav-links a.btn { display: inline-block; }
-            .video-hero { padding: 100px 16px 60px; }
+            .video-hero { padding: 98px 16px 54px; }
             .video-picker { grid-template-columns: 1fr; }
+            .journey-section { padding: 52px 16px 64px; background-position: 35% center; }
+            .video-keys { grid-template-columns: 1fr; max-width: 520px; }
+            .video-key { min-height: 0; padding: 24px 20px; }
+            .video-cta { flex-direction: column; align-items: stretch; max-width: 420px; margin-left: auto; margin-right: auto; }
+            .next-steps { padding: 54px 16px 62px; }
+            .next-steps-grid { grid-template-columns: 1fr; max-width: 460px; }
+            .next-step-card { min-height: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 1.08rem; }
+            .logo img { height: 34px; }
+            .nav-container { padding: 0 12px; }
+            .nav-links .btn { padding: 10px 13px; font-size: 0.76rem; white-space: nowrap; }
+            .video-intro h1 { font-size: 1.85rem; }
+            .video-pick { padding: 11px; }
+            .btn-fullscreen { top: 7px; right: 7px; padding: 7px 9px; font-size: 0.76rem; }
         }
     </style>
 <link href="site.css?v=2026.07-nav" rel="stylesheet"/>
@@ -433,52 +560,60 @@
             </video>
 <button type="button" class="btn-fullscreen" id="btn-fullscreen" aria-label="Agrandir la vidéo en plein écran" title="Agrandir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Agrandir</button>
 </div>
+</section>
+<section class="journey-section" aria-label="Le parcours d'un signalement">
+<div class="journey-inner">
 <div class="video-keys">
 <div class="video-key">
-<div class="icon">📱</div>
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2" width="11" height="20" rx="2"/><path d="M10 5h4M10.5 18.5h3"/><path d="M9 9h6v6H9z"/></svg></div>
 <h3>Le citoyen signale</h3>
 <p>Une photo, une catégorie, la localisation : le signalement part en moins de 30 secondes.</p>
 </div>
 <div class="video-key">
-<div class="icon">🏛️</div>
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M5 9v9M9 9v9M15 9v9M19 9v9M3 21h18M2 6l10-4 10 4H2z"/></svg></div>
 <h3>La collectivité traite</h3>
 <p>Réception, qualification, affectation au bon service, planification de l'intervention.</p>
 </div>
 <div class="video-key">
-<div class="icon">🔔</div>
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
 <h3>Tout le monde est informé</h3>
 <p>Le citoyen suit l'avancement en temps réel jusqu'à la résolution.</p>
 </div>
 </div>
 <div class="video-cta">
-<a class="btn btn-primary" href="contact.html">Demander une démo personnalisée</a>
-<a class="btn btn-outline" href="fonctionnalites.html">Voir les fonctionnalités</a>
+<a class="btn btn-primary" href="contact.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Demander une démo personnalisée</a>
+<a class="btn btn-outline" href="fonctionnalites.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>Voir les fonctionnalités</a>
 </div>
 <div aria-hidden="true" class="scroll-hint"></div>
+</div>
 </section>
 <section class="next-steps">
 <h2>Envie d'aller plus loin ?</h2>
 <p>La démonstration montre le parcours citoyen. Voici comment approfondir selon votre besoin.</p>
 <div class="next-steps-grid">
 <a class="next-step-card" href="fonctionnalites.html">
-<div class="ns-icon">🧰</div>
+<div class="next-step-visual"><img alt="" decoding="async" height="720" loading="lazy" src="assets/demo/demo-card-features.webp" width="960"/></div>
 <h3>Toutes les fonctionnalités</h3>
 <p>Le détail des 8 outils connectés et les 7 templates métiers prêts à l'emploi.</p>
+<span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="next-step-card" href="video.html">
-<div class="ns-icon">🎬</div>
+<div class="next-step-visual"><img alt="" decoding="async" height="720" loading="lazy" src="assets/demo/demo-card-video.webp" width="960"/><span class="duration-badge">42 s</span></div>
 <h3>Le pitch en 42 secondes</h3>
 <p>La présentation rapide de la plateforme GéoClic Collectivités.</p>
+<span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="next-step-card" href="demo-ia.html">
-<div class="ns-icon">🤖</div>
+<div class="next-step-visual"><img alt="" decoding="async" height="720" loading="lazy" src="assets/demo/demo-card-assistant.webp" width="960"/></div>
 <h3>Tester l'assistant IA</h3>
 <p>Posez vos questions au widget IA municipal sur du contenu réel d'une commune.</p>
+<span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a>
 <a class="next-step-card" href="contact.html">
-<div class="ns-icon">📞</div>
+<div class="next-step-visual"><img alt="" decoding="async" height="720" loading="lazy" src="assets/demo/demo-card-personalized.webp" width="960"/></div>
 <h3>Démo personnalisée</h3>
 <p>30 minutes en visio, adapté à la taille et aux besoins de votre collectivité.</p>
+<span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a>
 </div>
 </section>
