@@ -434,13 +434,42 @@
             background: rgba(255,255,255,0.13);
             box-shadow: 0 14px 38px rgba(255,111,0,0.2);
         }
+        .video-pick .vp-visual {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+        }
         .video-pick .vp-thumb {
             width: 100%;
             aspect-ratio: 16 / 9;
-            border-radius: 12px;
             object-fit: cover;
             display: block;
-            background: #000;
+            transition: transform 0.25s, filter 0.25s;
+        }
+        .video-pick:hover .vp-thumb { transform: scale(1.015); filter: brightness(0.82); }
+        .video-pick .vp-play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: grid;
+            place-items: center;
+            width: 58px;
+            height: 58px;
+            padding-left: 4px;
+            border-radius: 50%;
+            color: #fff;
+            background: linear-gradient(145deg, #2186ff, #0757d6);
+            border: 2px solid rgba(255,255,255,0.9);
+            box-shadow: 0 10px 28px rgba(0,59,160,0.45);
+            font-size: 1.35rem;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .video-pick:hover .vp-play {
+            transform: translate(-50%, -50%) scale(1.08);
+            box-shadow: 0 12px 34px rgba(0,103,255,0.62);
         }
         .video-pick .vp-tag {
             font-size: 0.72em;
@@ -451,10 +480,55 @@
         }
         .video-pick h3 { font-size: 1.02em; font-weight: 600; margin: 0; }
         .video-pick p { font-size: 0.85em; opacity: 0.85; margin: 0; line-height: 1.35; }
-        .video-pick .vp-cta { font-size: 0.8em; font-weight: 600; color: #fff; opacity: 0.9; }
+        .video-pick .vp-cta {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 2px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.8em;
+            font-weight: 700;
+            color: #fff;
+            background: rgba(10, 91, 206, 0.62);
+            border: 1px solid rgba(130,190,255,0.55);
+        }
+        .video-pick.active .vp-cta { background: #0b6ee8; border-color: #61b6ff; }
+
+        .now-playing {
+            width: 100%;
+            max-width: 1020px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 0 0 12px;
+            color: #fff;
+            scroll-margin-top: 92px;
+        }
+        .now-playing-label {
+            flex: 0 0 auto;
+            color: #7fc3ff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .now-playing strong { font-size: 1.05rem; }
 
         /* Bouton agrandir sur le lecteur */
-        .video-frame { position: relative; }
+        .video-frame {
+            position: relative;
+            transition: box-shadow 0.25s;
+        }
+        .video-frame.is-launching {
+            animation: video-focus-pulse 0.85s ease-out;
+        }
+        @keyframes video-focus-pulse {
+            0% { box-shadow: 0 34px 80px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.14); }
+            45% { box-shadow: 0 34px 80px rgba(0,0,0,0.52), 0 0 0 4px rgba(67,164,255,0.95), 0 0 34px rgba(31,133,255,0.6); }
+            100% { box-shadow: 0 34px 80px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.14); }
+        }
         .btn-fullscreen {
             position: absolute;
             top: 12px;
@@ -480,7 +554,7 @@
         .video-frame:fullscreen video { object-fit: contain; }
 
         @media (prefers-reduced-motion: reduce) {
-            .scroll-hint { animation: none; }
+            .scroll-hint, .video-frame.is-launching { animation: none; }
             .next-step-card, .video-pick, .card-arrow { transition: none; }
         }
 
@@ -494,6 +568,7 @@
             .nav-links a.btn { display: inline-block; }
             .video-hero { padding: 98px 16px 54px; }
             .video-picker { grid-template-columns: 1fr; }
+            .now-playing { align-items: flex-start; flex-direction: column; gap: 3px; }
             .journey-section { padding: 52px 16px 64px; background-position: 35% center; }
             .video-keys { grid-template-columns: 1fr; max-width: 520px; }
             .video-key { min-height: 0; padding: 24px 20px; }
@@ -538,19 +613,23 @@
 </div>
 <div class="video-picker" role="group" aria-label="Choisir la démonstration">
 <button type="button" class="video-pick active" data-video="signalement" aria-pressed="true">
-<img class="vp-thumb" src="videos/demo-geoclic-collectivite-poster.jpg" alt="Aperçu de la démonstration signalement citoyen"/>
+<span class="vp-visual"><img class="vp-thumb" src="videos/demo-geoclic-collectivite-poster.jpg" alt="Aperçu de la démonstration signalement citoyen"/><span class="vp-play" aria-hidden="true">&#9654;</span></span>
 <span class="vp-tag">Collectivité</span>
 <h3>Le signalement de bout en bout</h3>
 <p>De la photo du citoyen à la clôture par le service technique, en 1 min 55.</p>
-<span class="vp-cta">&#9654; Regarder</span>
+<span class="vp-cta">&#9654; Lancer la démonstration · 1 min 55</span>
 </button>
 <button type="button" class="video-pick" data-video="city" aria-pressed="false">
-<img class="vp-thumb" src="videos/geoclic-city-presentation-poster.jpg" alt="Aperçu de la démonstration application City et assistant Géo"/>
+<span class="vp-visual"><img class="vp-thumb" src="videos/geoclic-city-presentation-poster.jpg" alt="Aperçu de la démonstration application City et assistant Géo"/><span class="vp-play" aria-hidden="true">&#9654;</span></span>
 <span class="vp-tag">Citoyen</span>
 <h3>L'application citoyenne &amp; l'assistant Géo</h3>
 <p>PWA, urgence géolocalisée, sondages et assistant IA en 6 langues, en 1 min 57.</p>
-<span class="vp-cta">&#9654; Regarder</span>
+<span class="vp-cta">&#9654; Lancer la démonstration · 1 min 57</span>
 </button>
+</div>
+<div class="now-playing" id="now-playing" aria-live="polite">
+<span class="now-playing-label" id="now-playing-status">Vous regardez</span>
+<strong id="now-playing-title">Le signalement de bout en bout</strong>
 </div>
 <div class="video-frame" id="video-frame">
 <video id="demo-video" controls="" playsinline="" poster="videos/demo-geoclic-collectivite-poster.jpg" preload="metadata">
@@ -654,11 +733,13 @@
     var videos = {
         signalement: {
             src: "videos/geoclic-collectivite-signalement.mp4",
-            poster: "videos/demo-geoclic-collectivite-poster.jpg"
+            poster: "videos/demo-geoclic-collectivite-poster.jpg",
+            title: "Le signalement de bout en bout"
         },
         city: {
             src: "videos/geoclic-city-presentation.mp4",
-            poster: "videos/geoclic-city-presentation-poster.jpg"
+            poster: "videos/geoclic-city-presentation-poster.jpg",
+            title: "L'application citoyenne & l'assistant Géo"
         }
     };
     var frame = document.getElementById("video-frame");
@@ -666,6 +747,9 @@
     var source = document.getElementById("demo-video-src");
     var dl = document.getElementById("demo-video-dl");
     var btnFs = document.getElementById("btn-fullscreen");
+    var nowPlaying = document.getElementById("now-playing");
+    var nowPlayingStatus = document.getElementById("now-playing-status");
+    var nowPlayingTitle = document.getElementById("now-playing-title");
     var picks = Array.prototype.slice.call(document.querySelectorAll(".video-pick"));
 
     function select(key) {
@@ -676,6 +760,7 @@
             p.classList.toggle("active", active);
             p.setAttribute("aria-pressed", active ? "true" : "false");
         });
+        if (nowPlayingTitle) { nowPlayingTitle.textContent = conf.title; }
         if (source.getAttribute("src") !== conf.src) {
             video.pause();
             source.setAttribute("src", conf.src);
@@ -683,12 +768,39 @@
             if (dl) { dl.setAttribute("href", conf.src); }
             video.load();
         }
+        return conf;
+    }
+
+    function launch(key) {
+        var conf = select(key);
+        if (!conf) { return; }
+
+        if (nowPlayingStatus) { nowPlayingStatus.textContent = "Lancement de la vidéo"; }
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (nowPlaying && nowPlaying.scrollIntoView) {
+            nowPlaying.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        }
+
+        frame.classList.remove("is-launching");
+        void frame.offsetWidth;
+        frame.classList.add("is-launching");
+
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () {
+                if (nowPlayingStatus) { nowPlayingStatus.textContent = "Vidéo prête — appuyez sur Lecture"; }
+            });
+        }
     }
 
     picks.forEach(function (p) {
         p.addEventListener("click", function () {
-            select(p.getAttribute("data-video"));
+            launch(p.getAttribute("data-video"));
         });
+    });
+
+    video.addEventListener("play", function () {
+        if (nowPlayingStatus) { nowPlayingStatus.textContent = "Lecture en cours"; }
     });
 
     function requestFs(el) {
