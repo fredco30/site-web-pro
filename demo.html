@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Démonstrations GéoClic : signalement citoyen et application City avec l'assistant IA Géo</title>
+<meta content="Regardez GéoClic en action : le signalement citoyen suivi pas à pas jusqu'à la clôture, et l'application City avec l'assistant IA Géo, l'urgence géolocalisée et les sondages. Deux démonstrations en moins de 2 minutes chacune." name="description"/>
+<link href="https://geoclic.fr/demo.html" rel="canonical"/>
+<meta content="video.other" property="og:type"/>
+<meta content="https://geoclic.fr/demo.html" property="og:url"/>
+<meta content="Démonstrations GéoClic : signalement citoyen et application City avec l'assistant IA Géo" property="og:title"/>
+<meta content="Deux démonstrations vidéo : le signalement citoyen de bout en bout, et l'application City avec l'assistant IA Géo." property="og:description"/>
+<meta content="https://geoclic.fr/videos/demo-geoclic-collectivite-poster.jpg" property="og:image"/>
+<meta content="https://geoclic.fr/videos/demo-geoclic-collectivite.mp4" property="og:video"/>
+<meta content="video/mp4" property="og:video:type"/>
+<meta content="1920" property="og:video:width"/>
+<meta content="1080" property="og:video:height"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="player" name="twitter:card"/>
+<meta content="Démonstrations GéoClic : signalement citoyen et application City avec l'assistant IA Géo" name="twitter:title"/>
+<meta content="Regardez GéoClic Collectivité en action : un signalement citoyen suivi pas à pas, de la photo du citoyen jusqu'à la clôture par le service technique." name="twitter:description"/>
+<meta content="https://geoclic.fr/videos/demo-geoclic-collectivite-poster.jpg" name="twitter:image"/>
+<meta content="https://geoclic.fr/demo.html" name="twitter:player"/>
+<meta content="1920" name="twitter:player:width"/>
+<meta content="1080" name="twitter:player:height"/>
+<meta content="index, follow" name="robots"/>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://geoclic.fr/demo.html",
+          "name": "Démonstrations GéoClic",
+          "description": "Deux démonstrations vidéo : le signalement citoyen suivi de bout en bout jusqu'à la clôture, et l'application City avec l'assistant IA Géo, le bouton urgence géolocalisé et les sondages municipaux.",
+          "url": "https://geoclic.fr/demo.html",
+          "isPartOf": { "@id": "https://geoclic.fr/#website" },
+          "primaryImageOfPage": "https://geoclic.fr/videos/demo-geoclic-collectivite-poster.jpg",
+          "breadcrumb": { "@id": "https://geoclic.fr/demo.html#breadcrumb" },
+          "mainEntity": [
+            { "@id": "https://geoclic.fr/demo.html#video-signalement" },
+            { "@id": "https://geoclic.fr/demo.html#video-city" }
+          ],
+          "inLanguage": "fr"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://geoclic.fr/demo.html#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geoclic.fr/" },
+            { "@type": "ListItem", "position": 2, "name": "Démonstrations", "item": "https://geoclic.fr/demo.html" }
+          ]
+        },
+        {
+          "@type": "VideoObject",
+          "@id": "https://geoclic.fr/demo.html#video-signalement",
+          "name": "GéoClic Collectivité — démonstration du signalement citoyen de bout en bout",
+          "description": "Démonstration produit de 1 minute 53. Un citoyen signale un nid-de-poule depuis l'application, l'assistant le guide, et la collectivité traite la demande jusqu'à la clôture : réception, qualification, affectation au service, planification, traitement et information du citoyen en temps réel.",
+          "thumbnailUrl": "https://geoclic.fr/videos/demo-geoclic-collectivite-poster.jpg",
+          "uploadDate": "2026-07-25T00:00:00+02:00",
+          "duration": "PT113S",
+          "contentUrl": "https://geoclic.fr/videos/demo-geoclic-collectivite.mp4",
+          "embedUrl": "https://geoclic.fr/demo.html",
+          "width": 1920,
+          "height": 1080,
+          "inLanguage": "fr",
+          "isFamilyFriendly": true,
+          "publisher": { "@id": "https://geoclic.fr/#organization" },
+          "potentialAction": { "@type": "WatchAction", "target": "https://geoclic.fr/demo.html" }
+        },
+        {
+          "@type": "VideoObject",
+          "@id": "https://geoclic.fr/demo.html#video-city",
+          "name": "GéoClic City — l'application citoyenne et l'assistant IA Géo",
+          "description": "Démonstration de 1 minute 57. L'application citoyenne GéoClic City : installation instantanée en PWA, bouton urgence géolocalisé, sondages municipaux, et l'assistant IA Géo qui répond en 6 langues depuis le contenu officiel de la commune.",
+          "thumbnailUrl": "https://geoclic.fr/videos/geoclic-city-presentation-poster.jpg",
+          "uploadDate": "2026-07-26T00:00:00+02:00",
+          "duration": "PT117S",
+          "contentUrl": "https://geoclic.fr/videos/geoclic-city-presentation.mp4",
+          "embedUrl": "https://geoclic.fr/demo.html",
+          "width": 1920,
+          "height": 1080,
+          "inLanguage": "fr",
+          "isFamilyFriendly": true,
+          "publisher": { "@id": "https://geoclic.fr/#organization" },
+          "potentialAction": { "@type": "WatchAction", "target": "https://geoclic.fr/demo.html" }
+        }
+      ]
+    }
+    </script>
+<style>
+        :root {
+            --primary: #1565C0;
+            --primary-dark: #0D47A1;
+            --primary-light: #1976D2;
+            --secondary: #37474F;
+            --accent: #FF6F00;
+            --success: #2E7D32;
+            --background: #FAFAFA;
+            --surface: #FFFFFF;
+            --text: #212121;
+            --text-light: #757575;
+            --border: #E0E0E0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        nav { background: var(--surface); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 1.5em; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .logo img { height: 40px; }
+        .logo span { color: var(--secondary); }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: var(--secondary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a.current { color: var(--primary); }
+        .btn { display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none; font-size: 1em; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(21,101,192,0.3); }
+        .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.7); }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+        /* HERO avec vidéo horizontale 16:9 + fond poster flouté */
+        .video-hero {
+            position: relative;
+            min-height: auto;
+            padding: 110px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #08285a 0%, #0b63ce 50%, #37474F 100%);
+        }
+        .video-hero::before {
+            content: "";
+            position: absolute;
+            top: -40px; left: -40px; right: -40px; bottom: -40px;
+            background-image: url('videos/demo-geoclic-collectivite-poster.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(40px) brightness(0.45) saturate(1.2);
+            transform: scale(1.1);
+            z-index: 0;
+        }
+        .video-hero > * { position: relative; z-index: 1; }
+        .video-hero::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 120px;
+            background: linear-gradient(180deg, transparent, var(--background, #FAFAFA));
+            z-index: 1;
+            pointer-events: none;
+        }
+        .scroll-hint {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 30px;
+            height: 30px;
+            border-right: 3px solid rgba(8, 40, 90, 0.55);
+            border-bottom: 3px solid rgba(8, 40, 90, 0.55);
+            rotate: 45deg;
+            animation: scrollBounce 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes scrollBounce {
+            0%, 100% { translate: 0 0; opacity: 0.55; }
+            50% { translate: 0 10px; opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-hint { animation: none; }
+        }
+
+        .video-intro {
+            text-align: center;
+            color: white;
+            max-width: 760px;
+            margin-bottom: 36px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+        .video-intro h1 {
+            font-size: clamp(1.8em, 4vw, 2.6em);
+            margin-bottom: 16px;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+        .video-intro .lead {
+            font-size: clamp(1em, 1.6vw, 1.2em);
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        /* Conteneur de la vidéo horizontale (ratio 16:9) */
+        .video-frame {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            aspect-ratio: 16 / 9;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+            background: #000;
+        }
+        .video-frame video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            background: #000;
+        }
+
+        /* Étapes du parcours sous la vidéo */
+        .video-keys {
+            margin-top: 46px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            max-width: 960px;
+            width: 100%;
+        }
+        .video-key {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 14px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+        .video-key .icon { font-size: 1.9em; margin-bottom: 8px; }
+        .video-key h3 { font-size: 1.02em; margin-bottom: 6px; font-weight: 600; }
+        .video-key p { font-size: 0.9em; opacity: 0.85; line-height: 1.4; }
+
+        .video-cta {
+            margin-top: 40px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Section "Aller plus loin" */
+        .next-steps {
+            padding: 70px 20px;
+            background: var(--surface);
+            text-align: center;
+        }
+        .next-steps h2 { font-size: 1.8em; color: var(--secondary); margin-bottom: 12px; }
+        .next-steps p { color: var(--text-light); max-width: 640px; margin: 0 auto 30px; }
+        .next-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+        .next-step-card {
+            display: block;
+            padding: 24px;
+            background: var(--background);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.25s;
+        }
+        .next-step-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(21,101,192,0.12);
+        }
+        .next-step-card .ns-icon { font-size: 1.8em; margin-bottom: 10px; }
+        .next-step-card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.1em; }
+        .next-step-card p { color: var(--text-light); font-size: 0.92em; margin: 0; }
+
+        /* FOOTER (identique aux autres pages) */
+        footer { background: var(--secondary); color: white; padding: 50px 20px 25px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 35px; }
+        .footer-section h4 { margin-bottom: 12px; color: var(--accent); font-size: 1em; }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section ul li { margin-bottom: 6px; }
+        .footer-section a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.92em; }
+        .footer-section a:hover { color: white; }
+        .footer-bottom { text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); font-size: 0.85em; max-width: 1200px; margin-left: auto; margin-right: auto; }
+        .footer-bottom a { color: rgba(255,255,255,0.7); text-decoration: none; }
+
+
+        /* Selecteur de video : deux cartes-colonnes */
+        .video-picker {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            max-width: 960px;
+            width: 100%;
+            margin-bottom: 26px;
+        }
+        .video-pick {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.18);
+            border-radius: 14px;
+            padding: 14px;
+            cursor: pointer;
+            color: white;
+            font-family: inherit;
+            transition: border-color 0.25s, transform 0.25s, background 0.25s;
+        }
+        .video-pick:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.5); }
+        .video-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        .video-pick.active {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.13);
+            box-shadow: 0 8px 24px rgba(255,111,0,0.25);
+        }
+        .video-pick .vp-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+        .video-pick .vp-tag {
+            font-size: 0.72em;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .video-pick h3 { font-size: 1.02em; font-weight: 600; margin: 0; }
+        .video-pick p { font-size: 0.85em; opacity: 0.85; margin: 0; line-height: 1.35; }
+        .video-pick .vp-cta { font-size: 0.8em; font-weight: 600; color: #fff; opacity: 0.9; }
+
+        /* Bouton agrandir sur le lecteur */
+        .video-frame { position: relative; }
+        .btn-fullscreen {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(8, 40, 90, 0.72);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s;
+        }
+        .btn-fullscreen:hover { background: rgba(8, 40, 90, 0.92); }
+        .btn-fullscreen:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        .video-frame:fullscreen { border-radius: 0; max-width: none; }
+        .video-frame:fullscreen video { object-fit: contain; }
+
+        @media (max-width: 768px) {
+            .nav-links { gap: 12px; font-size: 0.85em; }
+            .nav-links a:not(.btn) { display: none; }
+            .nav-links a.btn { display: inline-block; }
+            .video-hero { padding: 100px 16px 60px; }
+            .video-picker { grid-template-columns: 1fr; }
+        }
+    </style>
+<link href="site.css?v=2026.07-nav" rel="stylesheet"/>
+<script defer="" src="animations.js?v=2026.06-mobile3"></script>
+</head>
+<body>
+<nav>
+<div class="nav-container">
+<a class="logo" href="index.html"><img alt="GéoClic" src="screenshots/logo.png?v=2026.07-logo"/>GéoClic<span>Collectivités</span></a>
+<div class="nav-links">
+<a href="fonctionnalites.html">Fonctionnalités</a>
+<a href="video.html">Vidéos</a>
+<a href="demo.html">Démo</a>
+<a href="tarifs.html">Tarifs</a>
+<a href="conformite-reglementaire-erp-commune.html">Conformité</a>
+<a href="securite-commerces/">Alerte</a>
+<a href="assistant-ia-mairie.html">Assistant IA</a>
+<a href="conseils-terrain.html">Ressources</a><a class="btn btn-primary" href="contact.html">Demander une démo</a>
+</div>
+</div>
+</nav>
+<section class="video-hero">
+<div class="video-intro">
+<h1>Voyez GéoClic en action, côté citoyen et côté collectivité</h1>
+<p class="lead">Deux démonstrations complémentaires : l'application citoyenne City et son assistant Géo, et le signalement suivi de bout en bout jusqu'à la clôture. Choisissez votre parcours.</p>
+</div>
+<div class="video-picker" role="group" aria-label="Choisir la démonstration">
+<button type="button" class="video-pick active" data-video="signalement" aria-pressed="true">
+<img class="vp-thumb" src="videos/demo-geoclic-collectivite-poster.jpg" alt="Aperçu de la démonstration signalement citoyen"/>
+<span class="vp-tag">Collectivité</span>
+<h3>Le signalement de bout en bout</h3>
+<p>De la photo du citoyen à la clôture par le service technique, en 1 min 53.</p>
+<span class="vp-cta">&#9654; Regarder</span>
+</button>
+<button type="button" class="video-pick" data-video="city" aria-pressed="false">
+<img class="vp-thumb" src="videos/geoclic-city-presentation-poster.jpg" alt="Aperçu de la démonstration application City et assistant Géo"/>
+<span class="vp-tag">Citoyen</span>
+<h3>L'application citoyenne &amp; l'assistant Géo</h3>
+<p>PWA, urgence géolocalisée, sondages et assistant IA en 6 langues, en 1 min 57.</p>
+<span class="vp-cta">&#9654; Regarder</span>
+</button>
+</div>
+<div class="video-frame" id="video-frame">
+<video id="demo-video" controls="" playsinline="" poster="videos/demo-geoclic-collectivite-poster.jpg" preload="metadata">
+<source id="demo-video-src" src="videos/demo-geoclic-collectivite.mp4" type="video/mp4"/>
+                Votre navigateur ne supporte pas la lecture vidéo HTML5.
+                <a id="demo-video-dl" href="videos/demo-geoclic-collectivite.mp4">Télécharger la vidéo</a>.
+            </video>
+<button type="button" class="btn-fullscreen" id="btn-fullscreen" aria-label="Agrandir la vidéo en plein écran" title="Agrandir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Agrandir</button>
+</div>
+<div class="video-keys">
+<div class="video-key">
+<div class="icon">📱</div>
+<h3>Le citoyen signale</h3>
+<p>Une photo, une catégorie, la localisation : le signalement part en moins de 30 secondes.</p>
+</div>
+<div class="video-key">
+<div class="icon">🏛️</div>
+<h3>La collectivité traite</h3>
+<p>Réception, qualification, affectation au bon service, planification de l'intervention.</p>
+</div>
+<div class="video-key">
+<div class="icon">🔔</div>
+<h3>Tout le monde est informé</h3>
+<p>Le citoyen suit l'avancement en temps réel jusqu'à la résolution.</p>
+</div>
+</div>
+<div class="video-cta">
+<a class="btn btn-primary" href="contact.html">Demander une démo personnalisée</a>
+<a class="btn btn-outline" href="fonctionnalites.html">Voir les fonctionnalités</a>
+</div>
+<div aria-hidden="true" class="scroll-hint"></div>
+</section>
+<section class="next-steps">
+<h2>Envie d'aller plus loin ?</h2>
+<p>La démonstration montre le parcours citoyen. Voici comment approfondir selon votre besoin.</p>
+<div class="next-steps-grid">
+<a class="next-step-card" href="fonctionnalites.html">
+<div class="ns-icon">🧰</div>
+<h3>Toutes les fonctionnalités</h3>
+<p>Le détail des 8 outils connectés et les 7 templates métiers prêts à l'emploi.</p>
+</a>
+<a class="next-step-card" href="video.html">
+<div class="ns-icon">🎬</div>
+<h3>Le pitch en 42 secondes</h3>
+<p>La présentation rapide de la plateforme GéoClic Collectivités.</p>
+</a>
+<a class="next-step-card" href="demo-ia.html">
+<div class="ns-icon">🤖</div>
+<h3>Tester l'assistant IA</h3>
+<p>Posez vos questions au widget IA municipal sur du contenu réel d'une commune.</p>
+</a>
+<a class="next-step-card" href="contact.html">
+<div class="ns-icon">📞</div>
+<h3>Démo personnalisée</h3>
+<p>30 minutes en visio, adapté à la taille et aux besoins de votre collectivité.</p>
+</a>
+</div>
+</section>
+<footer>
+<div class="footer-container">
+<div class="footer-section">
+<h4>GéoClic Collectivités</h4>
+<p style="opacity: 0.8; font-size: 0.9em;">Solution française tout-en-un pour les collectivités : participation citoyenne, SIG et gestion terrain. | <a href="conseils-terrain.html">Conseils &amp; terrain</a></p>
+</div>
+<div class="footer-section">
+<h4>Produit</h4>
+<ul>
+<li><a href="fonctionnalites.html">Fonctionnalités</a></li>
+<li><a href="video.html">Vidéo de présentation</a></li>
+<li><a href="demo.html">Démonstration</a></li>
+<li><a href="comparatif.html">Comparatif</a></li>
+<li><a href="tarifs.html">Tarifs</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h4>Contact</h4>
+<ul>
+<li><a href="mailto:contact@geoclic.ovh">contact@geoclic.ovh</a></li>
+<li><a href="tel:+33756132665">07 56 13 26 65</a></li>
+<li><a href="contact.html">Formulaire de contact</a></li>
+<li><a href="contact.html">Demander une démo</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 GéoClic Collectivités - Solution française pour les collectivités - <a href="mentions-legales.html">Mentions légales</a>
+<a href="accessibilite.html">Accessibilité</a> | <a href="contact.html">Contact</a></p>
+<p style="margin-top: 8px; font-size: 0.8em;"><a href="logiciel-gestion-commune.html" style="color: rgba(255,255,255,0.5);">Logiciel gestion commune</a> | <a href="logiciel-gestion-requetes-citoyennes.html" style="color: rgba(255,255,255,0.5);">Gestion requêtes citoyennes</a> | <a href="fonctionnalites.html" style="color: rgba(255,255,255,0.5);">Fonctionnalités</a> | <a href="video.html" style="color: rgba(255,255,255,0.5);">Vidéo</a> | <a href="demo.html" style="color: rgba(255,255,255,0.5);">Démo</a> | <a href="comparatif.html" style="color: rgba(255,255,255,0.5);">Comparatif</a> | <a href="tarifs.html" style="color: rgba(255,255,255,0.5);">Tarifs</a></p>
+</div>
+</footer>
+<script>
+(function () {
+    var videos = {
+        signalement: {
+            src: "videos/demo-geoclic-collectivite.mp4",
+            poster: "videos/demo-geoclic-collectivite-poster.jpg"
+        },
+        city: {
+            src: "videos/geoclic-city-presentation.mp4",
+            poster: "videos/geoclic-city-presentation-poster.jpg"
+        }
+    };
+    var frame = document.getElementById("video-frame");
+    var video = document.getElementById("demo-video");
+    var source = document.getElementById("demo-video-src");
+    var dl = document.getElementById("demo-video-dl");
+    var btnFs = document.getElementById("btn-fullscreen");
+    var picks = Array.prototype.slice.call(document.querySelectorAll(".video-pick"));
+
+    function select(key) {
+        var conf = videos[key];
+        if (!conf) { return; }
+        picks.forEach(function (p) {
+            var active = p.getAttribute("data-video") === key;
+            p.classList.toggle("active", active);
+            p.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (source.getAttribute("src") !== conf.src) {
+            video.pause();
+            source.setAttribute("src", conf.src);
+            video.setAttribute("poster", conf.poster);
+            if (dl) { dl.setAttribute("href", conf.src); }
+            video.load();
+        }
+    }
+
+    picks.forEach(function (p) {
+        p.addEventListener("click", function () {
+            select(p.getAttribute("data-video"));
+        });
+    });
+
+    function requestFs(el) {
+        if (el.requestFullscreen) { return el.requestFullscreen(); }
+        if (el.webkitRequestFullscreen) { return el.webkitRequestFullscreen(); }
+        if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); }
+        return Promise.resolve();
+    }
+    if (btnFs) {
+        btnFs.addEventListener("click", function () {
+            requestFs(frame);
+        });
+    }
+    video.addEventListener("dblclick", function () {
+        requestFs(frame);
+    });
+})();
+</script>
+<script data-tenant-id="c011ea00-0000-4000-8000-000000000002" defer="" src="https://geoclic.fr/api/city/assistant/widget.js"></script>
+</body>
+</html>
